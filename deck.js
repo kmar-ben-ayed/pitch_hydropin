@@ -392,6 +392,7 @@
         this.plants = [makePlant(300, this.gy, h, false), makePlant(660, this.gy, h, !healthy)];
         this.crack = [318, this.py]; this.blobMax = healthy ? 0 : 118;
       }
+      if (canvas.hasAttribute('data-noplants')) this.plants = [];
       // Classify every dot once.
       const off = document.createElement('canvas').getContext('2d');
       const d = this.dots = [];

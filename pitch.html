@@ -28,11 +28,22 @@ E: Dying of thirst…
 H: …and drowning.
 E: In the same field,
 H: from the same pipe.">
-  <div class="glow" style="left:10%;top:30%;width:50%;height:80%;background:radial-gradient(closest-side,#1F8A9A44,transparent)"></div>
-  <canvas class="scene" data-mode="trouble"></canvas>
-  <div class="scene-label appear flow" style="left:600px;top:870px;--d:2.2s">drowning</div>
-  <div class="scene-label appear" style="left:1320px;top:870px;--d:1.2s;color:#F2B8A2">thirst</div>
-  <div class="tag appear-f" style="left:48px;top:770px;--d:.6s">from the pump</div>
+  <div class="glow" style="left:0;top:20%;width:55%;height:90%;background:radial-gradient(closest-side,#1F8A9A44,transparent)"></div>
+  <div class="glow" style="right:0;top:20%;width:50%;height:90%;background:radial-gradient(closest-side,#F2B8A21a,transparent)"></div>
+  <div class="bigword" style="left:-60px;width:1000px;top:200px;font-size:250px;color:#7FE3E8;--d:.3s"><span class="i">drowning</span></div>
+  <div class="bigword" style="left:900px;width:1000px;top:240px;font-size:250px;color:#F2B8A2;--d:.9s"><span class="i">thirst</span></div>
+  <svg class="botanical" viewBox="0 0 1920 1080" aria-hidden="true">
+    <defs><radialGradient id="seep"><stop offset="0" stop-color="#7FE3E8" stop-opacity=".35"/><stop offset="1" stop-color="#7FE3E8" stop-opacity="0"/></radialGradient></defs>
+    <g data-plant="660,800,540,flood,3" data-reflect data-pool></g>
+    <ellipse class="bloom" style="--d:.8s" cx="685" cy="890" rx="230" ry="80" fill="url(#seep)"/>
+    <path d="M0 800H1920" stroke="#EEF0FF2e" stroke-width="2"/>
+    <path d="M-20 900H1720" stroke="#EEF0FF14" stroke-width="18" stroke-linecap="round"/><path d="M-20 900H1720" stroke="#EEF0FF55" stroke-width="2"/>
+    <path d="M678 886l12 9-9 8 12 10" fill="none" stroke="#F2B8A2" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="1400" cy="900" r="7" fill="#070A1F" stroke="#EEF0FF66" stroke-width="2"/>
+    <g data-plant="1400,800,500,wilted,11" data-dry></g>
+    <text x="40" y="950" fill="#A9AED6" font-size="30" style="font-family:'Hanken Grotesk',sans-serif">from the pump</text>
+  </svg>
+  <div class="plate-cap appear-f" style="--d:2.4s">same field · same pipe</div>
 </section>
 
 <section class="slide slide--teal" data-label="Hook · The question" data-notes="E: Somewhere under the mulch, a joint had cracked. But Ahmad walked his rows for TWO days to find it.
@@ -49,7 +60,10 @@ E + H (together): Where did the water go?">
 <section class="slide slide--teal" data-label="Problem · Found by damage" data-notes="0:48 · H: Ahmad isn't unlucky. On most farms, a leak is found by the damage it does, or… by chance.
 E: Today, someone walks the line. Kilometres of it. Checking by eye. Now… bury that line and try to check by eye. About one farmer in five already has. [UNSOURCED: find the source or cut the number]
 H: Large farms hire people to patrol, but they look for the same signs: a wet patch, a strip of weeds, a yellow plant. By then, the crop is already paying.">
-  <canvas class="scene" data-mode="buried"></canvas>
+  <canvas class="scene" data-mode="buried" data-noplants></canvas>
+  <svg class="botanical" viewBox="0 0 1920 1080" aria-hidden="true">
+    <g data-plant="760,636,200,lush,21"></g><g data-plant="1000,636,180,lush,22"></g><g data-plant="1240,636,210,lush,23"></g><g data-plant="1480,636,190,lush,24"></g><g data-plant="1720,636,205,lush,25"></g>
+  </svg>
   <div class="kicker" style="color:#F2B8A2">The problem</div>
   <div class="title-xl" style="left:120px;top:160px;width:1300px">Found by the damage it does, or by <span class="i">chance.</span></div>
   <div class="tag appear-f" style="left:120px;top:440px;--d:.8s">On the surface, every row looks fine.</div>
@@ -112,39 +126,43 @@ E: Three steps, three verbs.">
   <div class="glow" style="left:10%;top:-30%;width:80%;height:120%;background:radial-gradient(closest-side,#3B3F9E66,transparent)"></div>
   <div class="sheen" style="background:linear-gradient(115deg,transparent 42%,#8A5CFF22 50%,transparent 58%)"></div>
   <canvas class="field"></canvas>
-  <div class="dig">
-    <svg viewBox="0 34 256 180" aria-hidden="true" class="appear"><path fill="#EEF0FF" d="M36 41A11 11 0 0 0 36 63H220A11 11 0 0 0 220 41ZM114.67 52L76.03 108.39A63 63 0 1 0 179.97 108.39L141.33 52ZM128 71.46L161.82 120.83A41 41 0 1 1 94.18 120.83Z"/><path class="pin-pulse" fill="#7FE3E8" d="M109 144A19 19 0 1 0 147 144A19 19 0 1 0 109 144Z"/></svg>
-    <div class="dig__not appear" style="--d:.5s">Not a system that says <s>something is wrong</s></div>
-    <div class="dig__yes appear" style="--d:1.2s">A system that says <span class="i">dig here.</span></div>
-  </div>
+  <div class="dig2__not appear" style="--d:.2s">Not a system that says <s>something is wrong</s></div>
+  <svg class="botanical" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path d="M360 790H1560" stroke="#EEF0FF26" stroke-width="2"/>
+    <ellipse class="ripple" style="transform-origin:960px 790px;animation-delay:0s" cx="960" cy="790" rx="260" ry="34" fill="none" stroke="#7FE3E8" stroke-width="2"/>
+    <ellipse class="ripple" style="transform-origin:960px 790px;animation-delay:1.4s" cx="960" cy="790" rx="260" ry="34" fill="none" stroke="#7FE3E8" stroke-width="2"/>
+    <ellipse class="ripple" style="transform-origin:960px 790px;animation-delay:2.8s" cx="960" cy="790" rx="260" ry="34" fill="none" stroke="#7FE3E8" stroke-width="2"/>
+    <ellipse cx="960" cy="790" rx="16" ry="5" fill="#7FE3E8" class="pin-pulse"/>
+  </svg>
+  <div class="bigword" style="left:0;right:0;top:470px;font-size:360px;word-spacing:.55em;--d:.6s">dig <span class="i flow">here.</span></div>
+  <svg class="dig2__mark appear" style="--d:1.1s" viewBox="0 34 256 180" aria-hidden="true"><path fill="#EEF0FF" d="M36 41A11 11 0 0 0 36 63H220A11 11 0 0 0 220 41ZM114.67 52L76.03 108.39A63 63 0 1 0 179.97 108.39L141.33 52ZM128 71.46L161.82 120.83A41 41 0 1 1 94.18 120.83Z"/><path class="pin-pulse" fill="#7FE3E8" d="M109 144A19 19 0 1 0 147 144A19 19 0 1 0 109 144Z"/></svg>
 </section>
 
 <section class="slide" data-label="HydroPin · Detect" data-notes="E: Detect. Sensors on the pipes and a flow meter at the pump are compared, all day, with a digital twin: a virtual copy of the farm that knows what normal looks like.">
   <div class="glow" style="right:-10%;top:10%;width:70%;height:120%;background:radial-gradient(closest-side,#3B3F9E55,transparent)"></div>
-  <div class="glow" style="left:45%;top:45%;width:45%;height:70%;background:radial-gradient(closest-side,#F2B8A222,transparent)"></div>
+  <div class="glow" style="left:55%;top:40%;width:45%;height:70%;background:radial-gradient(closest-side,#F2B8A222,transparent)"></div>
   <canvas class="field"></canvas>
-  <div class="verb" style="width:640px">
-    <span class="verb__num">01</span>
-    <span class="verb__word">Detect<span class="i">.</span></span>
-  </div>
-  <div class="detect__text appear" style="--d:.2s">Pressure sensors on the pipes and a flow meter at the pump, compared all day with a <em>digital twin</em>: a virtual copy of the farm that knows what normal looks like.</div>
+  <div class="detect2__num">01</div>
+  <div class="bigword" style="left:80px;top:60px;font-size:440px;text-align:left">Detect<span class="flow">.</span></div>
   <svg class="signal" viewBox="0 0 1920 1080" aria-hidden="true">
     <defs>
-      <clipPath id="sigclip"><rect class="reveal" x="100" y="480" width="1740" height="520"/></clipPath>
-      <linearGradient id="gapG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2B8A2" stop-opacity=".05"/><stop offset="1" stop-color="#F2B8A2" stop-opacity=".28"/></linearGradient>
+      <clipPath id="sigclip"><rect class="reveal" x="80" y="200" width="1780" height="700"/></clipPath>
+      <linearGradient id="gapG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2B8A2" stop-opacity=".04"/><stop offset="1" stop-color="#F2B8A2" stop-opacity=".3"/></linearGradient>
     </defs>
     <g clip-path="url(#sigclip)">
-      <polygon fill="url(#gapG)" points="1160,640 1320,642 1500,634 1800,640 1800,876 1600,864 1380,872 1200,860"/>
-      <path fill="none" stroke="#B7A8FF" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 16" d="M120 640C320 620 520 660 720 640S1120 624 1320 642S1640 628 1800 640"/>
-      <path fill="none" stroke="#7FE3E8" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 19" d="M120 654C320 634 520 674 720 654S1040 642 1160 656L1200 860C1380 872 1600 864 1800 876"/>
+      <polygon fill="url(#gapG)" points="1270,350 1500,346 1840,350 1840,772 1700,764 1500,770 1300,760"/>
+      <path fill="none" stroke="#070A1F" stroke-width="40" stroke-linecap="round" opacity=".7" d="M100 356C400 340 700 372 1000 356S1220 348 1270 356"/>
+      <path fill="none" stroke="#B7A8FF" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 17" d="M100 344C400 328 700 360 1000 344S1500 332 1840 344"/>
+      <path fill="none" stroke="#7FE3E8" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 20" d="M100 360C400 344 700 376 1000 360S1220 352 1270 360L1300 760C1500 770 1700 764 1840 772"/>
     </g>
-    <circle class="bloom" style="--d:2.4s" cx="1200" cy="860" r="60" fill="none" stroke="#7FE3E8" stroke-width="2" opacity=".5"/>
-    <circle class="bloom" style="--d:2.2s" cx="1200" cy="860" r="34" fill="none" stroke="#7FE3E8" stroke-width="2"/>
-    <circle class="appear-f" style="--d:2.1s;filter:drop-shadow(0 0 14px #7FE3E8)" cx="1200" cy="860" r="14" fill="#7FE3E8"/>
-    <text class="appear-f" style="--d:1s" x="1290" y="596" fill="#B7A8FF" font-size="34">digital twin: what normal looks like</text>
-    <text class="appear-f" style="--d:.6s" x="120" y="730" fill="#7FE3E8" font-size="34">sensors, live</text>
-    <text class="appear-f" x="1250" y="975" fill="#7FE3E8" font-size="70" font-style="italic" style="font-family:Newsreader,serif;--d:2.4s">not normal: a leak</text>
+    <circle class="bloom" style="--d:2.4s" cx="1300" cy="760" r="66" fill="none" stroke="#7FE3E8" stroke-width="2" opacity=".5"/>
+    <circle class="bloom" style="--d:2.2s" cx="1300" cy="760" r="36" fill="none" stroke="#7FE3E8" stroke-width="2"/>
+    <circle class="appear-f" style="--d:2.1s;filter:drop-shadow(0 0 16px #7FE3E8)" cx="1300" cy="760" r="15" fill="#7FE3E8"/>
+    <text class="appear-f" style="--d:.8s;font-family:'Hanken Grotesk',sans-serif" x="100" y="430" fill="#7FE3E8" font-size="32">sensors, live</text>
+    <text class="appear-f" style="--d:1.2s;font-family:'Hanken Grotesk',sans-serif" x="1360" y="420" fill="#B7A8FF" font-size="32">digital twin: what normal looks like</text>
+    <text class="appear-f" style="--d:2.4s;font-family:Newsreader,serif" x="1360" y="900" fill="#7FE3E8" font-size="120" font-style="italic">a leak.</text>
   </svg>
+  <div class="detect2__text appear" style="--d:.4s">Pressure sensors on the pipes and a flow meter at the pump, compared all day with a <em>digital twin</em>: a virtual copy of the farm that knows what normal looks like.</div>
 </section>
 
 <section class="slide" data-label="HydroPin · Locate" data-notes="H: Locate. Two AI models read those signals: a graph neural network that sees the farm as a web of connected pipes, and a model that learns its healthy pressure pattern and flags what breaks it. Their answers are combined into one decision, so a single bad reading never sends a farmer out for nothing.">
@@ -478,11 +496,15 @@ H: One message. One pin. One place to dig.">
 <section class="slide slide--teal" data-label="Close · To the roots" data-notes="E: At the far end of the field, the plants drink. In the middle, the roots breathe.
 H: Where did the water go?
 E: To the roots.">
-  <div class="glow" style="left:20%;top:40%;width:60%;height:70%;background:radial-gradient(closest-side,#1F8A9A44,transparent)"></div>
-  <canvas class="scene" data-mode="healthy"></canvas>
-  <div class="title-xl" style="left:0;right:0;top:100px;text-align:center;font-size:120px">To the <span class="i">roots.</span></div>
-  <div class="scene-label appear flow" style="left:600px;top:900px;--d:.6s">the roots breathe</div>
-  <div class="scene-label appear flow" style="left:1320px;top:900px;--d:1.1s">the plants drink</div>
+  <div class="glow" style="left:50%;top:20%;width:60%;height:90%;background:radial-gradient(closest-side,#1F8A9A55,transparent)"></div>
+  <div class="soil-dots" style="top:760px"></div>
+  <div class="bigword" style="left:150px;top:130px;font-size:110px;text-align:left;--d:.1s">To the</div>
+  <div class="bigword" style="left:110px;top:250px;font-size:520px;text-align:left;color:#7FE3E8;--d:.4s"><span class="i">roots.</span></div>
+  <svg class="botanical" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path d="M0 760H1920" stroke="#EEF0FF33" stroke-width="2"/>
+    <g data-plant="1520,760,600,lush,5" data-roots="250"></g>
+  </svg>
+  <div class="plate-cap appear-f" style="--d:2s">the plants drink · the roots breathe</div>
 </section>
 
 <section class="slide" data-label="Close · HydroPin" data-notes="E + H: HydroPin. Because every drop matters. [Pick one tagline for the whole pitch]">
@@ -506,6 +528,7 @@ E: To the roots.">
   <button class="reset" aria-label="Back to first slide">Reset <kbd>R</kbd></button>
 </nav>
 
+<script src="botanical.js"></script>
 <script src="deck.js"></script>
 </body>
 </html>
