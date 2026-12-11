@@ -43,8 +43,8 @@
 .scene-cap { position: absolute; left: 0; right: 0; bottom: 64px; text-align: center; font-size: 34px; font-weight: 300; color: var(--mist); }
 
 /* 30% */
-.drops { position: absolute; left: 1010px; top: 250px; display: grid; grid-template-columns: repeat(5, 130px); gap: 60px 44px; }
-.drops svg { width: 130px; height: 130px; }
+.drops { position: absolute; left: 990px; top: 190px; display: grid; grid-template-columns: repeat(5, 140px); gap: 50px 36px; }
+.drops svg { width: 140px; height: 140px; }
 .drops .lost { opacity: .22; }
 .is-in .drops .lost { animation: lose 1.2s ease both; animation-delay: var(--d); }
 @keyframes lose { from { opacity: 1; } }
@@ -255,3 +255,31 @@
 .detect2__num { position: absolute; right: 120px; top: 100px; font-size: 28px; font-weight: 500; color: var(--flow); }
 .detect2__text { position: absolute; left: 120px; top: 640px; width: 900px; font-size: 38px; font-weight: 300; line-height: 1.45; color: var(--mist); }
 .detect2__text em { font-family: var(--serif); font-style: italic; color: var(--starlight); }
+
+/* ── Running header: section number · section name · HydroPin ── */
+.kicker {
+  left: 120px; right: 120px; top: 52px; display: flex; align-items: baseline; gap: 18px;
+  padding-bottom: 18px; border-bottom: 1px solid #ffffff22; font-size: 28px; font-weight: 400; letter-spacing: .01em;
+}
+.kicker::before { content: attr(data-n); font-family: var(--serif); font-style: italic; font-size: 40px; font-weight: 300; color: var(--flow); line-height: 1; }
+.kicker::after { content: 'HydroPin'; margin-left: auto; font-family: var(--serif); font-size: 30px; font-weight: 300; color: var(--starlight); opacity: .8; }
+
+/* ── What exists: each card turns red as its miss appears ── */
+.gap__card { position: relative; overflow: hidden; border-color: #F2B8A2aa; box-shadow: 0 0 0 1px #F2B8A244, 0 0 60px #F2B8A21f; }
+.gap__card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #F2B8A2, #F2B8A266); transform-origin: 0 50%; }
+.is-in .gap__card { animation: rise .9s cubic-bezier(.2, .8, .2, 1) var(--d) both, miss 1s ease var(--m) both; }
+.is-in .gap__card::before { animation: growx .9s cubic-bezier(.2, .8, .2, 1) var(--m) both; }
+.is-in .gap__miss { animation: rise .8s cubic-bezier(.2, .8, .2, 1) var(--m) both; }
+.is-in .gap__card svg .sign { animation: turn-dawn 1s ease var(--m) both; }
+.gap__card svg .sign { stroke: var(--dawn); }
+@keyframes miss { from { border-color: #ffffff1a; box-shadow: none; } }
+@keyframes turn-dawn { from { stroke: #7FE3E8; } }
+
+/* Hook plate punchline and pump */
+.plate-punch { position: absolute; left: 0; right: 0; bottom: 48px; text-align: center; font-family: var(--serif); font-style: italic; font-size: 64px; font-weight: 300; color: var(--starlight); }
+.plate-punch .flow { color: var(--flow); }
+
+/* 30% */
+.pct__num { position: absolute; left: 100px; top: 210px; font-family: var(--serif); font-weight: 300; font-size: 420px; line-height: .8; letter-spacing: -.04em; color: var(--flow); }
+.pct__line { position: absolute; left: 120px; right: 120px; top: 760px; padding-top: 40px; border-top: 1px solid #7FE3E855; font-family: var(--serif); font-size: 66px; font-weight: 300; line-height: 1.15; letter-spacing: -.01em; }
+.pct__line .i { color: var(--flow); }
