@@ -76,8 +76,7 @@
       [['H', 'In our three-year plan, that gives 15 GDAs in year three and an operating profit of 51,317 dinars.']]
     ],
     grow: [
-      [['E', 'We grow from proof, not from promises: a free first check for each GDA, the water and energy saved measured and published, then the next GDA.']],
-      [['H', 'Because leaks come back every season…'], ['E', '…so do we.']]
+      [['E', 'We grow from proof, not from promises: a free first check for each GDA, the water and energy saved measured and published, then the next GDA.'], ['H', 'Because leaks come back every season…'], ['E', '…so do we.']]
     ],
     cut: [
       [['E', 'Now the twist: our first-year launch budget is cut in half, from 28,589 to 14,295 dinars.']],
@@ -108,6 +107,9 @@
       [['H', 'We won’t claim to solve them.'], ['E', 'We will measure our part, in cubic metres and kilowatt-hours, on every site we equip.']]
     ],
     back: [[['E', 'So let’s go back to Ahmad.']]],
+    'b-tech': [[['H', 'Backup: the technical pipeline. Build and train offline once per farm, monitor online with three methods fused, then decide and verify.']]],
+    'b-bmc': [[['E', 'Backup: the business model canvas.']]],
+    'b-swot': [[['E', 'Backup: SWOT, from the farmer’s point of view.']]],
     phone: [[['E', 'Same field. Same pipe. But this time, his phone lights up before the leaves turn yellow.'], ['H', 'One message. One pin. One place to dig.']]],
     close: [
       [['E', 'At the far end of the field, the plants drink. In the middle, the roots breathe.']],

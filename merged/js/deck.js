@@ -53,7 +53,7 @@
     },
     { id: 'payback', bg: 'bg-01', beats: [QUIET] },
     { id: 'returns', bg: 'bg-02', beats: [QUIET, {}] },
-    { id: 'grow', bg: 'bg-01', beats: [QUIET, {}] },
+    { id: 'grow', bg: 'bg-01', beats: [QUIET] },
     { id: 'cut', bg: 'bg-05', beats: [QUIET, {}] },
     { id: 'plan', bg: 'bg-02', beats: [QUIET, {}, {}, {}] },
     { id: 'listened', bg: 'bg-01', beats: [QUIET, {}] },
@@ -76,8 +76,11 @@
     { id: 'logo', bg: 'bg-03', beats: [QUIET] },
     { id: 'thanks', bg: 'bg-03', p0: { drops: 0, dust: 1 }, beats: [{ f: 'water', cam: WATERCAM }] },
     { id: 'b-how', bg: 'bg-04', p0: { q: 0.6 }, beats: [QUIET] },
+    { id: 'b-tech', bg: 'bg-02', p0: { q: 0.4 }, beats: [QUIET] },
+    { id: 'b-bmc', bg: 'bg-02', p0: { q: 0.4 }, beats: [QUIET] },
     { id: 'b-price', bg: 'bg-04', p0: { q: 0.6 }, beats: [QUIET] },
     { id: 'b-market', bg: 'bg-04', p0: { q: 0.6 }, beats: [QUIET] },
+    { id: 'b-swot', bg: 'bg-02', p0: { q: 0.4 }, beats: [QUIET] },
     { id: 'b-fund', bg: 'bg-04', p0: { q: 0.6 }, beats: [QUIET] },
     { id: 'b-test', bg: 'bg-04', p0: { q: 0.6 }, beats: [QUIET] }
   ];
@@ -98,6 +101,10 @@
   const clip = $('#clip');
   clip.addEventListener('loadeddata', () => { hasVideo = true; document.body.classList.add('has-video'); });
   clip.addEventListener('error', () => { hasVideo = false; document.body.classList.remove('has-video'); });
+  const markVideo = () => { if (clip.readyState >= 2 && !hasVideo) { hasVideo = true; document.body.classList.add('has-video'); } };
+  markVideo();
+  clip.addEventListener('canplay', markVideo);
+  clip.addEventListener('playing', markVideo);
   // When the real clip exists it replaces the bench schematic. The app follows this timeline (seconds into the beat).
   HP.APP_TIMELINE = { watch: 1.0, leak: 2.4, healthy: 9.4, loop: 10 };
 
@@ -207,7 +214,7 @@
     el.classList.toggle('has-act', st.act != null);
     setBg(slide.bg);
     if (slide.id === 'proto') {
-      if (hasVideo && enteringSlide) { try { clip.currentTime = 0; clip.play(); } catch (e) { /* ignore */ } }
+      if (enteringSlide) { try { clip.currentTime = 0; const pr = clip.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { /* ignore */ } }
     } else if (!clip.paused) clip.pause();
     if (slide.id === 'logo' || slide.id === 'reveal') el.classList.toggle('play', true);
     si = newSi; beat = newBeat;

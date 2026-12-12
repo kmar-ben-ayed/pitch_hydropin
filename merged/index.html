@@ -331,7 +331,6 @@
       <div class="tr-lab au r" data-b="0" data-d="1900" style="left:69%"><b>+40%</b><span>target margin</span></div>
       <div class="tr-lab fl end r" data-b="0" data-d="2500" style="right:0"><b>+5%</b><span>bad-debt reserve</span></div>
     </div>
-    <p class="tr-eq r" data-b="0" data-d="3300">Landed cost <span class="au">+ 40%</span> <span class="fl">+ 5%</span> = <em>our price.</em></p>
   </section>
 
   <section class="slide" id="returns" data-chapter="5">
@@ -361,7 +360,6 @@
       <li class="r" data-b="0" data-d="1400"><span class="grow__i">2</span><b>Savings, measured</b><span class="grow__d">water and energy, published</span></li>
       <li class="r" data-b="0" data-d="2200"><span class="grow__i">3</span><b>The next GDA</b><span class="grow__d">and the loop starts again</span></li>
     </ol>
-    <p class="again r" data-b="1" data-d="100">Leaks come back every season. <span class="r inl" data-b="1" data-d="1700">So do <em>we.</em></span></p>
   </section>
 
   <!-- ============ 6 · STRESS TEST ============ -->
@@ -432,7 +430,7 @@
     <h2 class="ttl r" data-b="0" data-d="120">The real thing, <em>live.</em></h2>
     <div class="clip2 r" data-b="0" data-d="400" id="clipBox">
       <div class="clip2__ph"><b>Prototype clip, 10 s</b>Save the video as media/prototype.mp4 next to this file</div>
-      <video id="clip" muted playsinline preload="auto" src="media/prototype.mp4"></video>
+      <video id="clip" muted loop playsinline preload="auto" src="media/prototype.mp4"></video>
     </div>
     <div class="states2">
       <div class="state2 r" data-b="0" data-d="700" style="--c:#7FE3E8"><b><i></i>Healthy</b><small>tap closed</small></div>
@@ -523,12 +521,78 @@
     </dl>
   </section>
 
+  <section class="slide backup" id="b-tech" data-chapter="10">
+    <p class="lbl r" data-b="0">Backup · Technical architecture</p>
+    <h2 class="bk-t r" data-b="0" data-d="120">Under the <em>hood.</em></h2>
+    <div class="tk r" data-b="0" data-d="300">
+      <div class="tk__band a">
+        <p class="tk__lab"><b>A · Build &amp; train</b>offline, once per farm</p>
+        <div class="tk__row">
+          <div class="tk__b"><b>Farm survey</b><span>layout, pipe materials, elevations, pump curve</span></div><i>→</i>
+          <div class="tk__b strong"><b>Digital twin</b><span>EPANET / WNTR steady state + MOC transient model</span></div><i>→</i>
+          <div class="tk__b"><b>Simulate leaks</b><span>location × size × open sector × pump, + sensor noise</span></div><i>→</i>
+          <div class="tk__b strong"><b>Synthetic dataset</b><span>thousands of labelled leaks</span></div><i>+</i>
+          <div class="tk__b dawn"><b>Field leak tests</b><span>calibrated valve openings at a few points: a small real dataset</span></div><i>→</i>
+          <div class="tk__b"><b>Outputs to Monitor</b><span>pre-trained GNN · PCA library · calibrated wave speed</span></div>
+        </div>
+      </div>
+      <div class="tk__band b">
+        <p class="tk__lab"><b>B · Monitor</b>online, continuous + on demand</p>
+        <div class="tk__row">
+          <div class="tk__b"><b>Sensors → LoRa / 4G → MQTT</b><span>flow + pressure, 1 sample/min; kHz pressure on demand</span></div><i>→</i>
+          <div class="tk__b"><b>Data pipeline + rules</b><span>drops filling and pump-start data · sensor health · instant burst alarm</span></div><i>→</i>
+          <div class="tk__ms">
+            <div class="tk__m m1"><b>M1 · Model-trained GNN</b><span>steady-state residuals on the pipe graph, fine-tuned on field leaks</span></div>
+            <div class="tk__m m2"><b>M2 · PCA / SVD subspace</b><span>healthy baseline; leak signatures projected on 2 components</span></div>
+            <div class="tk__m m3"><b>M3 · Transient / time reversal</b><span>a safe pressure wave and its echoes; finds old leaks too</span></div>
+          </div><i>→</i>
+          <div class="tk__b strong"><b>Quality gate → fusion</b><span>drop a method if its quality is low; weighted Bayesian log-odds + Monte Carlo</span></div><i>→</i>
+          <div class="tk__b out"><b>P(leak) ± uncertainty</b><span>and the suspect segment</span></div>
+        </div>
+      </div>
+      <div class="tk__band c">
+        <p class="tk__lab"><b>C · Decide &amp; verify</b></p>
+        <div class="tk__row">
+          <div class="tk__b strong"><b>Decision engine</b><span>two thresholds, τ1 and τ2</span></div><i>→</i>
+          <div class="tk__ds">
+            <div class="tk__d al"><b>P ≥ τ2 · Alert</b> farmer app, SMS</div>
+            <div class="tk__d wa"><b>τ1 ≤ P &lt; τ2 · Watch</b> trigger an M3 test, re-evaluate</div>
+            <div class="tk__d lo"><b>P &lt; τ1</b> log only</div>
+          </div><i>→</i>
+          <div class="tk__b"><b>Dispatch agent</b><span>plans a drone mission to the suspect segment</span></div><i>→</i>
+          <div class="tk__b"><b>Drone survey</b><span>RGB + thermal: wet soil, pooling</span></div><i>→</i>
+          <div class="tk__b out"><b>Leak?</b><span><em>yes</em>: pinpoint, repair · <em>no</em>: re-tune thresholds</span></div>
+        </div>
+        <p class="tk__loop">↺ Every confirmed leak becomes a new label: M1 and M2 retrain on the farm’s own data.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide backup" id="b-bmc" data-chapter="10">
+    <p class="lbl r" data-b="0">Backup · Business model canvas</p>
+    <h2 class="bk-t r" data-b="0" data-d="120">We sell water kept in the <em>pipe.</em></h2>
+    <p class="bk-s r" data-b="0" data-d="250">We own the hardware; customers pay per season.</p>
+    <div class="bmc r" data-b="0" data-d="400">
+      <div class="bmc__c"><h3>Key partners</h3><p class="k">Who helps us deliver</p><ul><li><b>APIA</b>: national water-saving programme, up to 60% equipment subsidy (to confirm)</li><li><b>CRDAs</b>: access to GDAs and network plans</li><li><b>Irrigation installers</b>: saddles, valve boxes, field installation</li><li><b>Component suppliers</b>: LoRaWAN modules, gateways, pressure sensors</li><li><b>Telecom operator</b>: 4G data for gateways</li></ul></div>
+      <div class="bmc__c bmc__split"><div><h3>Key activities</h3><p class="k">What we do</p><ul><li>Network mapping and digital twin</li><li>Sensor placement optimisation</li><li>Installation and calibration with staged leaks</li><li>Continuous detection and location</li><li>Maintenance, batteries, parts</li><li>R&amp;D: algorithms, low-cost hardware</li></ul></div><div><h3>Key resources</h3><p class="k">What we rely on</p><ul><li>Twin, placement and location software</li><li>Low-cost sensor node, 217 DT</li><li>A hardware fleet we own</li><li>Hydraulics, electronics and AI team</li><li>Data from every equipped network</li></ul></div></div>
+      <div class="bmc__c bmc__vp"><h3>Value propositions</h3><p class="k">What the customer gets</p><p class="g">For GDAs</p><ul><li>Water lost each day, from pump to hydrants</li><li>The leaking segment, and where to dig within metres</li><li><b>Pays for itself</b>: 3% recovered on 300 ha ≈ 6,750 DT, above the 4,850 DT fee</li></ul><p class="g">For farmers</p><ul><li>An alert before the end of the line suffers</li><li>Less pumping, no digging in the wrong place</li><li>No hardware to buy; half the fee after harvest</li></ul><p class="g">For Tunisia</p><ul><li>Less water lost, in a country below the scarcity threshold</li></ul></div>
+      <div class="bmc__c bmc__split"><div><h3>Relationships</h3><p class="k">How we work with them</p><ul><li>Free pilot season for the first GDA</li><li>Hands-on onboarding by our team</li><li>Alerts by SMS, WhatsApp and app; seasonal report</li><li>Maintenance and visits included</li></ul></div><div><h3>Channels</h3><p class="k">How we reach them</p><ul><li>Direct sales to GDAs, via CRDAs</li><li>Pilot results and field demos</li><li>SIAT fair, AVFA extension days</li><li>Installers and farmer groups as referrers</li><li>Word of mouth among GDA members</li></ul></div></div>
+      <div class="bmc__c"><h3>Customer segments</h3><p class="k">Who we serve</p><p class="g">B2B</p><ul><li><b>GDAs</b> with pressurised networks, on 250,500 ha of public irrigated perimeters</li><li><b>Medium and large farms</b> with buried networks and high-value crops, on 192,000 ha of private irrigated land</li></ul><p class="g">Early adopters</p><ul><li>GDAs with working meters and network plans</li><li>Export farms of 50 ha and more</li></ul></div>
+    </div>
+    <div class="bmc2 r" data-b="0" data-d="700">
+      <div class="bmc__c"><h3>Cost structure</h3><p class="k">What it costs us</p><ul><li><b>Hardware we own</b>, over 5 years: 3,521 DT (Monitor) · 4,466 DT (Pinpoint) · 6,620 DT (GDA) per site</li><li><b>Onboarding</b> 520 to 1,800 DT per site, covered by the activation fee</li><li><b>Running</b>: 10% of hardware a year for maintenance, cloud and 4G, visits</li><li><b>Financing</b> ≈ 384,000 DT over 3 years; each site pays back in about 2 seasons</li></ul></div>
+      <div class="bmc__c"><h3>Revenue streams</h3><p class="k">How we get paid</p>
+        <table class="bmc__t"><tr><th>Plan</th><th>Activation</th><th>Per season</th></tr><tr><td>GDA (300 ha)</td><td>1,800 DT</td><td class="fl">4,850 DT</td></tr><tr><td>Monitor (50 ha)</td><td>550 DT</td><td class="fl">2,650 DT</td></tr><tr><td>Pinpoint (50 ha)</td><td>650 DT</td><td class="fl">3,200 DT</td></tr></table>
+        <p class="bmc__n">Price = yearly cost + 40% margin + 5% reserve · Year 3: 15 GDAs, ~100 farms, ≈ 383,000 DT revenue</p></div>
+    </div>
+  </section>
+
   <section class="slide backup" id="b-price" data-chapter="10">
     <p class="lbl r" data-b="0">Backup · Pricing</p>
     <h2 class="ttl r" data-b="0" data-d="120">How we <em>price.</em></h2>
     <dl class="rows r" data-b="0" data-d="300">
       <dt>Activation + season</dt><dd>Half at the start of the season, half after the harvest. The hardware stays ours.</dd>
-      <dt>Two tiers for farms</dt><dd>Monitor: <span class="todo">[__ DT / season]</span> · Pinpoint: <span class="todo">[__ DT / season]</span></dd>
+      <dt>Two tiers for farms</dt><dd>Monitor: 2,650 DT a season (53 DT/ha) · Pinpoint: 3,200 DT a season (64 DT/ha), on a 50-ha farm</dd>
       <dt>Priced from cost</dt><dd>Components landed in Tunisia, plus a 40% margin and a 5% reserve for unpaid bills.</dd>
       <dt>48 DT per member farm</dt><dd>Assumes about 100 members on a 300-ha GDA. Fewer members, a higher share.</dd>
     </dl>
@@ -544,6 +608,17 @@
       <div><p class="n">About 30%</p><p class="d">of the water in irrigation pipes is lost.</p></div>
     </div>
     <p class="foot r" data-b="0" data-d="500">Sraieb (2025), citing MARHP 2023 · Observatoire tunisien de l’eau (2026)</p>
+  </section>
+
+  <section class="slide backup" id="b-swot" data-chapter="10">
+    <p class="lbl r" data-b="0">Backup · SWOT, the farmer’s view</p>
+    <h2 class="bk-t r" data-b="0" data-d="120">It protects water and crops. The risks: <em>setup, cost, trust.</em></h2>
+    <div class="swot r" data-b="0" data-d="400">
+      <div class="swot__q s"><div class="swot__h"><span class="swot__l">S</span><div><h3>Strengths</h3><p class="k">What the farmer gets</p></div></div><ol><li>Says <em>where</em>, not just that water is lost: the pipe segment, within a few metres.</li><li>Saves water where it costs most: wells, desalinated and treated wastewater.</li><li>Protects high-value crops from silent under- and over-irrigation.</li><li>Cuts pumping electricity and repair labour.</li><li>No hardware to buy; half the fee is paid after the harvest.</li><li>Learns from every confirmed alert, so it gets sharper each season.</li></ol></div>
+      <div class="swot__q w"><div class="swot__h"><span class="swot__l">W</span><div><h3>Weaknesses</h3><p class="k">What holds us back</p></div></div><ol><li>Results only after a full setup on each site: survey, digital twin, calibration.</li><li>Field hardware breaks and needs regular maintenance.</li><li>Depends on rural coverage; when the link drops, data waits on the gateway.</li><li>Renting means we fund the hardware up front, a heavy funding need.</li><li>Drone checks cost more and need permits.</li><li>No multi-season field track record yet.</li></ol></div>
+      <div class="swot__q o"><div class="swot__h"><span class="swot__l">O</span><div><h3>Opportunities</h3><p class="k">Where we can grow</p></div></div><ol><li>Agriculture uses about 80% of Tunisia’s water: the biggest lever there is.</li><li>The national water-saving programme subsidises drip kits (40 to 60%): every new network has to stay tight.</li><li>Pumping is often a GDA’s largest bill, and many owe STEG: every kWh saved is cash.</li><li>Export buyers (olive oil, dates, citrus) increasingly audit water use on farms.</li><li>Public support: APIA, PRIMEA, GIZ, and the new law authorising farm drones.</li><li>One GDA installation protects every member farm, and the model fits the rest of MENA.</li></ol></div>
+      <div class="swot__q t"><div class="swot__h"><span class="swot__l">T</span><div><h3>Threats</h3><p class="k">What could hurt us</p></div></div><ol><li>Too expensive for small farms, a large share of Tunisian agriculture.</li><li>Water is billed far below its real cost, so a lost cubic metre feels cheap.</li><li>Drought years bring quotas and cuts (2023): no water in the pipe, no season to sell.</li><li>Smart-irrigation and farm-data firms could add leak detection later.</li><li>GDAs with fragile finances, and customers short of cash between harvests, may pay late.</li><li>Imported electronics face duties and delays; theft, vandalism and distrust of new tech.</li></ol></div>
+    </div>
   </section>
 
   <section class="slide backup" id="b-fund" data-chapter="10">
