@@ -102,7 +102,7 @@
         { p: { fix: { to: 1, dur: 3.5 } }, cam: { p: [2.4, 2.8, -17], l: [0, 0, -37], fov: 40 }, camDur: 4 }
       ]
     },
-    { id: 'sdgs', safe: [[100, 120, 1820, 760, 0.8]], bg: 'bg-06', beats: [{ f: 'planet', cam: { p: [0, 3.2, 16], l: [0, 2.6, -12], fov: 38 } }, {}, {}] },
+    { id: 'sdgs', bg: 'bg-06', beats: [QUIET, {}, {}] },
     {
       id: 'phone', safe: [[100, 120, 1180, 1000, 0.8]], bg: 'bg-01', p0: Object.assign({}, FIELD0, { rot: 0.3, pipe: 0.3 }), beats: [
         { f: 'field', p: { pin: { to: 1, dur: 1, delay: 1.2 } }, cam: { p: [0, 2.3, 9.5], l: [0, 0.1, -18], fov: 40 } }
@@ -112,7 +112,7 @@
       id: 'close', safe: [[300, 760, 1620, 1010, 0.6]], bg: 'bg-01', p0: Object.assign({}, FIELD0, { rot: 0.3, pipe: 0.3, pin: 1 }), beats: [
         { f: 'field', p: { fix: { to: 1, dur: 3 }, pin: 0.35 }, cam: { p: [2.5, 3.6, 3], l: [0, 0, -24], fov: 40 } },
         { },
-        { p: { roots: { to: 1, dur: 2.5 }, pin: 0 }, cam: { p: [0.6, -1.3, -4], l: [0, -0.1, -22], fov: 48 }, camDur: 3.4 }
+        { f: 'quiet', cam: { p: [0, 0.6, 10], l: [0, -0.2, -6], fov: 36 } }
       ]
     },
     { id: 'logo', bg: 'bg-03', p0: { dust: 0.7 }, beats: [{ f: 'logo', cam: { p: [0, 0, 20], l: [0, 0, 0], fov: 35, ap: 0, sway: 0 }, camDur: 1.4 }] },

@@ -73,7 +73,7 @@
       return { x: this.cx + x, y: this.cy - y, z };
     }
 
-    enter(t, instant) { this.pins.length = 0; this.k = 0; this.next = t + (instant ? 0 : 0.6); }
+    enter(t, instant) { this.pins.length = 0; this.k = 0; this.t0 = instant ? -1e9 : t; this.next = t + (instant ? 0 : 2.6); }
 
     draw(t) {
       const g = this.g, { cx, cy, R } = this;
@@ -89,13 +89,15 @@
       // Atmosphere halo outside the rim
       const halo = g.createRadialGradient(cx, cy, R, cx, cy, R + 90);
       halo.addColorStop(0, 'rgba(138,92,255,.42)'); halo.addColorStop(.35, 'rgba(91,124,255,.14)'); halo.addColorStop(1, 'rgba(91,124,255,0)');
-      g.globalAlpha = 1; g.fillStyle = halo;
+      // The globe assembles: dots gather first, then the body, glow and rim fade in.
+      const a0 = t - (this.t0 || 0), shell = clamp01((a0 - 0.9) / 1.3);
+      g.globalAlpha = shell; g.fillStyle = halo;
       g.beginPath(); g.arc(cx, cy, R + 90, 0, TAU); g.arc(cx, cy, R, 0, TAU, true); g.fill();
 
       // Sphere body: dark core, violet glow toward the edge
       const body = g.createRadialGradient(cx, cy - 60, R * 0.55, cx, cy, R);
       body.addColorStop(0, '#070A1F'); body.addColorStop(.8, '#120F3A'); body.addColorStop(.96, '#3A2A8C'); body.addColorStop(1, '#8A6CFF');
-      g.fillStyle = body; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.fill();
+      g.globalAlpha = shell; g.fillStyle = body; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.fill(); g.globalAlpha = 1;
 
       // Land dots, fading toward the limb, breathing gently
       const land = g.createLinearGradient(0, cy - R, 0, H);
@@ -103,9 +105,12 @@
       g.fillStyle = land;
       const B = 5, buckets = Array.from({ length: B }, () => new Path2D());
       for (let i = 0; i < this.dots.length; i += 4) {
-        const x = this.dots[i], y = this.dots[i + 1], z = this.dots[i + 2];
-        const tw = 0.5 + 0.5 * Math.sin(t * 0.7 + this.dots[i + 3] + x * 0.01);
-        const al = clamp01(0.2 + z * 0.9) * (0.65 + 0.35 * tw);
+        const ph = this.dots[i + 3], z = this.dots[i + 2];
+        const q = clamp01((a0 - (ph / TAU) * 0.9) / 1.4), e = 1 - Math.pow(1 - q, 3);
+        const fx = Math.cos(ph * 7.3) * (260 + 200 * Math.sin(ph * 3.1) ** 2), fy = -Math.abs(Math.sin(ph * 5.7)) * 420 - 60;
+        const x = this.dots[i] + fx * (1 - e), y = this.dots[i + 1] + fy * (1 - e);
+        const tw = 0.5 + 0.5 * Math.sin(t * 0.7 + ph + x * 0.01);
+        const al = clamp01(0.2 + z * 0.9) * (0.65 + 0.35 * tw) * (0.25 + 0.75 * e);
         const r = 1.0 + z * 0.9;
         const bi = Math.min(B - 1, Math.floor(al * B));
         buckets[bi].moveTo(x + r, y); buckets[bi].arc(x, y, r, 0, TAU);
@@ -115,7 +120,7 @@
       // Rim: violet on the left fading into cyan on the right
       const rim = g.createLinearGradient(0, 0, W, 0);
       rim.addColorStop(0, '#8A5CFF'); rim.addColorStop(.5, '#B7A8FF'); rim.addColorStop(1, '#7FE3E8');
-      g.globalAlpha = 1; g.strokeStyle = rim; g.lineWidth = 2.2;
+      g.globalAlpha = shell; g.strokeStyle = rim; g.lineWidth = 2.2;
       g.shadowColor = '#8A6CFF'; g.shadowBlur = 24;
       g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.stroke();
       g.shadowBlur = 0;

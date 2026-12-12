@@ -55,8 +55,8 @@
         d += `M${f(bx)} ${f(by)}Q${f(bx + Math.sin(b) * bl * .5)} ${f(by + bl * .6)} ${f(bx + Math.sin(b) * bl)} ${f(by + Math.cos(b) * bl)}`;
       }
     }
-    return `<path d="${d}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" opacity=".12"/>`
-      + `<path class="${flow ? 'vein-flow' : ''}" d="${d}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" opacity="${flow ? .8 : .5}"/>`;
+    return `<path class="rootpath" pathLength="1" d="${d}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" opacity=".12"/>`
+      + `<path class="rootpath ${flow ? 'vein-flow' : ''}" pathLength="1" d="${d}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" opacity="${flow ? .8 : .5}"/>`;
   }
 
   let uid = 0;
