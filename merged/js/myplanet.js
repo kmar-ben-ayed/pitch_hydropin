@@ -8,7 +8,7 @@
   const setupCanvas = (c) => { c.width = W; c.height = H; return c.getContext('2d'); };
   const LAND = [
     // North Africa
-    [[-17, 21], [-17, 28], [-10, 30], [-9.6, 33], [-6, 35.8], [-2, 35.1], [3, 36.8], [8, 36.9], [10.3, 37.3], [11.1, 36.8], [10.4, 35.6], [11.1, 34.6], [10.1, 33.8], [11.5, 33.1], [15.2, 32.3], [19, 30.3], [20.1, 31.2], [20.1, 32.4], [22.5, 32.8], [25.1, 31.6], [29, 30.9], [32.3, 31.3], [34.2, 31.3], [34.9, 29.5], [33, 27.5], [35.7, 23], [38, 18], [43, 12], [51, 11.5], [42, -2], [20, -10], [-12, 8], [-17, 14]],
+    [[-17, 21], [-17, 28], [-10, 30], [-9.6, 33], [-6, 35.8], [-2, 35.1], [3, 36.8], [8, 36.9], [10.3, 37.3], [11.1, 36.8], [10.4, 35.6], [11.1, 34.6], [10.1, 33.8], [11.5, 33.1], [15.2, 32.3], [19, 30.3], [20.1, 31.2], [20.1, 32.4], [22.5, 32.8], [25.1, 31.6], [29, 30.9], [32.3, 31.3], [34.2, 31.3], [34.9, 29.5], [33, 27.5], [35.7, 23], [38, 18], [43, 12], [51, 11.5], [47, 5], [43.5, 2], [41, -1.5], [39.5, -5], [40.5, -10.5], [40.5, -15], [35.5, -21], [35.4, -24], [32.8, -26], [30, -31], [25.6, -34], [20, -34.8], [18.5, -34.3], [18, -31], [15.5, -27], [14.5, -22.5], [12, -17], [13.5, -11], [12, -5], [9, -1], [9.5, 3], [8.5, 4.5], [2, 6], [-4, 5], [-8, 4.5], [-12, 8], [-17, 14]],
     // Europe
     [[-9, 37], [-8.9, 43.1], [-1.8, 43.4], [-1.2, 46], [-4.6, 48.4], [1.6, 50.9], [8.6, 53.9], [8.3, 57], [10.6, 57.7], [12.5, 55.5], [14.2, 54], [20, 54.7], [23.5, 57.5], [23.5, 59.5], [30, 60], [42, 66], [60, 68], [60, 45], [40, 45], [36.6, 46.8], [33.5, 44.6], [30, 45.5], [28.6, 44], [28, 41.6], [26.2, 40.6], [24, 40.9], [22.8, 40.2], [24, 38], [22.4, 36.5], [21.3, 38.5], [19.4, 41.8], [16, 43.5], [13.6, 45.7], [12.3, 45.3], [12.4, 44.2], [13.8, 43.4], [14.2, 42.4], [16.1, 41.9], [18.5, 40.3], [17, 39], [16.6, 38], [15.7, 38], [16.1, 39.4], [15.6, 40.1], [12.6, 41.4], [10.5, 42.9], [8.8, 44.4], [6.6, 43.1], [3.1, 43.2], [3.2, 41.9], [0.8, 41], [-0.3, 39.4], [0.2, 38.7], [-0.7, 37.6], [-2.1, 36.7], [-5.4, 36.1], [-6.4, 36.8], [-7.5, 37.2]],
     // Scandinavia
@@ -24,6 +24,12 @@
     [[8.6, 41.4], [8.6, 42.6], [9.5, 43], [9.4, 41.4]],
     [[23.5, 35.3], [26.3, 35.3], [26.2, 34.9], [23.6, 35.1]],
     [[32.3, 34.6], [34.6, 35.7], [34, 34.6]],
+    // Further away, only seen on the full globe
+    [[44, -25], [47, -25], [50, -15], [49, -12], [44, -16]],
+    [[60, 68], [75, 72], [100, 77], [130, 72], [140, 60], [135, 45], [122, 40], [121, 31], [117, 24], [108, 21], [105, 9], [100, 13], [98, 16], [94, 18], [92, 22], [88, 22], [80, 15], [77, 8], [73, 17], [72, 21], [67, 25], [61, 25], [57, 27], [54, 37], [50, 37], [48, 38], [44, 40], [48, 45], [60, 45]],
+    [[-80, 10], [-72, 12], [-62, 11], [-52, 5], [-50, 0], [-44, -2], [-35, -5], [-37, -12], [-40, -20], [-48, -26], [-53, -34], [-58, -38], [-65, -41], [-68, -52], [-72, -50], [-73, -40], [-71, -30], [-70, -18], [-76, -14], [-81, -5], [-80, 1], [-77, 8]],
+    [[-165, 60], [-140, 70], [-95, 72], [-80, 63], [-65, 60], [-55, 52], [-66, 44], [-76, 35], [-81, 25], [-81, 31], [-90, 29], [-97, 26], [-105, 20], [-95, 16], [-85, 12], [-78, 8], [-83, 8], [-92, 14], [-105, 22], [-117, 32], [-124, 40], [-125, 49], [-135, 58]],
+    [[-50, 60], [-42, 60], [-20, 70], [-18, 80], [-60, 82], [-73, 77], [-55, 68]],
   ];
   function inPoly(x, y, poly) {
     let inside = false;
@@ -38,13 +44,21 @@
   class Planet {
     constructor(canvas) {
       this.g = setupCanvas(canvas);
-      this.R = 760; this.cx = W / 2; this.cy = H + 470 + Number(canvas.dataset.lower || 0);
-      this.lat0 = -14 * DEG; this.lon0 = 12 * DEG;
+      this.full = canvas.dataset.full != null;
+      if (this.full) {
+        // The whole globe, centred on the Mediterranean, with room for its glow.
+        this.R = 205; this.cx = W / 2; this.cy = H / 2;
+        this.lat0 = 24 * DEG; this.lon0 = 16 * DEG;
+      } else {
+        this.R = 760; this.cx = W / 2; this.cy = H + 470 + Number(canvas.dataset.lower || 0);
+        this.lat0 = -14 * DEG; this.lon0 = 12 * DEG;
+      }
       // Land dots, evenly spaced on the sphere.
       this.dots = [];
-      for (let lat = 10; lat <= 78; lat += 1.25) {
-        const step = 1.25 / Math.cos(lat * DEG);
-        for (let lon = -30; lon <= 70; lon += step) {
+      const S = this.full ? 1.7 : 1.25, L0 = this.full ? -60 : 10, L1 = this.full ? 82 : 78;
+      for (let lat = L0; lat <= L1; lat += S) {
+        const step = S / Math.cos(lat * DEG);
+        for (let lon = this.full ? -180 : -30; lon <= (this.full ? 180 : 70); lon += step) {
           if (!onLand(lon, lat)) continue;
           const p = this.project(lon, lat);
           if (p && p.x > -5 && p.x < W + 5 && p.y < H + 5) this.dots.push(p.x, p.y, p.z, Math.random() * TAU);
@@ -87,27 +101,28 @@
       }
 
       // Atmosphere halo outside the rim
-      const halo = g.createRadialGradient(cx, cy, R, cx, cy, R + 90);
+      const HR = this.full ? R * 0.3 : 90;
+      const halo = g.createRadialGradient(cx, cy, R, cx, cy, R + HR);
       halo.addColorStop(0, 'rgba(138,92,255,.42)'); halo.addColorStop(.35, 'rgba(91,124,255,.14)'); halo.addColorStop(1, 'rgba(91,124,255,0)');
       // The globe assembles: dots gather first, then the body, glow and rim fade in.
       const a0 = t - (this.t0 || 0), shell = clamp01((a0 - 0.9) / 1.3);
       g.globalAlpha = shell; g.fillStyle = halo;
-      g.beginPath(); g.arc(cx, cy, R + 90, 0, TAU); g.arc(cx, cy, R, 0, TAU, true); g.fill();
+      g.beginPath(); g.arc(cx, cy, R + HR, 0, TAU); g.arc(cx, cy, R, 0, TAU, true); g.fill();
 
       // Sphere body: dark core, violet glow toward the edge
-      const body = g.createRadialGradient(cx, cy - 60, R * 0.55, cx, cy, R);
+      const body = g.createRadialGradient(cx, cy - R * 0.08, R * 0.55, cx, cy, R);
       body.addColorStop(0, '#070A1F'); body.addColorStop(.8, '#120F3A'); body.addColorStop(.96, '#3A2A8C'); body.addColorStop(1, '#8A6CFF');
       g.globalAlpha = shell; g.fillStyle = body; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.fill(); g.globalAlpha = 1;
 
       // Land dots, fading toward the limb, breathing gently
-      const land = g.createLinearGradient(0, cy - R, 0, H);
+      const land = g.createLinearGradient(0, cy - R, 0, this.full ? cy + R : H);
       land.addColorStop(0, '#B7A8FF'); land.addColorStop(.5, '#9EB8FF'); land.addColorStop(1, '#7FE3E8');
       g.fillStyle = land;
       const B = 5, buckets = Array.from({ length: B }, () => new Path2D());
       for (let i = 0; i < this.dots.length; i += 4) {
         const ph = this.dots[i + 3], z = this.dots[i + 2];
         const q = clamp01((a0 - (ph / TAU) * 0.9) / 1.4), e = 1 - Math.pow(1 - q, 3);
-        const fx = Math.cos(ph * 7.3) * (260 + 200 * Math.sin(ph * 3.1) ** 2), fy = -Math.abs(Math.sin(ph * 5.7)) * 420 - 60;
+        const fs = this.full ? 0.6 : 1, fx = fs * Math.cos(ph * 7.3) * (260 + 200 * Math.sin(ph * 3.1) ** 2), fy = fs * (-Math.abs(Math.sin(ph * 5.7)) * 420 - 60);
         const x = this.dots[i] + fx * (1 - e), y = this.dots[i + 1] + fy * (1 - e);
         const tw = 0.5 + 0.5 * Math.sin(t * 0.7 + ph + x * 0.01);
         const al = clamp01(0.2 + z * 0.9) * (0.65 + 0.35 * tw) * (0.25 + 0.75 * e);
@@ -136,7 +151,7 @@
       for (const p of this.pins) {
         const a = t - p.t0, life = Math.max(0, 1 - a / 4.5), dr = Math.min(1, a / 0.3);
         for (let k = 0; k < 2; k++) {
-          const rr = (a - k * 0.4) * 22; if (rr <= 0) continue;
+          const rr = (a - k * 0.4) * (this.full ? 14 : 22); if (rr <= 0) continue;
           g.globalAlpha = life * 0.6; g.beginPath(); g.ellipse(p.x, p.y, rr, rr * 0.45 * p.z + rr * 0.15, 0, 0, TAU); g.stroke();
         }
         g.globalAlpha = Math.max(life, 0.35); g.beginPath(); g.arc(p.x, p.y, 2.4 * dr, 0, TAU); g.fill();

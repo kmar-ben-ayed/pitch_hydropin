@@ -58,3 +58,7 @@ These come from the "Facts to confirm" list in the script; the deck is built so 
 - `js/script.js`: the script lines shown in the presenter view
 - `css/deck.css`: typography and layout, using the brand kit's tokens
 - `BRAND.md`, `kit/`: the HydroPin brand kit, unchanged
+
+## Auto-play
+
+Inside a slide, each build plays by itself, timed to the animation and to the speaker's line in the script. A click jumps ahead; a click on the last build goes to the next slide. Press **A** to switch auto-play off or on, or open `index.html?manual`.

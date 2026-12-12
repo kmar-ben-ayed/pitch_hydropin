@@ -65,7 +65,7 @@
     {
       id: 'afford', safe: [[100, 120, 1000, 1000, 0.85]], bg: 'bg-02', p0: { one: 0, toBars: 0, fillA: 0, fillB: 0, dust: 1 }, beats: [
         { f: 'bars', p: { one: { to: 1, dur: 1.2, delay: 0.6 } }, cam: { p: [1.6, 1.2, 4.2], l: [0, 0.3, 0], fov: 36, sx: 0.32 } },
-        { p: { toBars: { to: 1, dur: 1.6 }, fillA: { to: 1, dur: 2.1, delay: 0.2, lin: true }, fillB: { to: 1, dur: 2.4, delay: 2.0, lin: true } }, cam: { p: [7, 3.2, 20], l: [0, 3.6, 0], fov: 36, sx: 0.5, sy: -0.1 }, camDur: 2.6 }
+        { p: { toBars: { to: 1, dur: 1.6 }, fillA: { to: 1, dur: 2.1, delay: 0.2, lin: true }, fillB: { to: 1, dur: 2.4, delay: 2.0, lin: true } }, cam: { p: [4.6, 2.4, 13], l: [0, 3.2, 0], fov: 36, sx: 0.5, sy: -0.05 }, camDur: 2.6 }
       ]
     },
     { id: 'payback', safe: [[100, 120, 1820, 1000, 0.7]], bg: 'bg-01', beats: [QUIET, {}] },
@@ -236,6 +236,32 @@
     si = newSi; beat = newBeat;
     if (!CAPTURE) history.replaceState(null, '', '#' + (si + 1) + (beat ? '.' + beat : ''));
     broadcast();
+    scheduleAuto(el, mode);
+  }
+
+  /* ---------------- auto-play ----------------
+     Inside a slide, the next build plays by itself once this one has finished
+     animating and the speaker has had time for its line(s) of the script.
+     A click still jumps ahead; a click on the last build goes to the next slide.
+     Press A to switch auto-play off or on (or open the deck with ?manual). */
+  let autoT = null, autoOn = !params.has('manual');
+  function beatDelay(el, slide, b) {
+    const bt = slide.beats[b] || {};
+    if (bt.auto != null) return bt.auto;
+    let reveal = 0;
+    $$('.r', el).forEach((r) => { if ((+r.dataset.b || 0) === b) reveal = Math.max(reveal, +r.dataset.d || 0); });
+    const lines = (HP.SCRIPT[slide.id] || [])[b] || [];
+    const words = JSON.stringify(lines).replace(/<[^>]+>/g, '').split(/\s+/).length;
+    const speech = Math.min(8000, Math.max(2600, words / 2.7 * 1000));
+    const cam = bt.cam ? (bt.camDur != null ? bt.camDur : 2.4) * 1000 : 0;
+    return Math.max(speech, reveal + 1600, cam + 600);
+  }
+  function scheduleAuto(el, mode) {
+    clearTimeout(autoT); autoT = null;
+    const slide = SLIDES[si];
+    if (CAPTURE || !autoOn || mode === 'back' || beat >= slide.beats.length - 1) return;
+    const s0 = si, b0 = beat;
+    autoT = setTimeout(() => { if (si === s0 && beat === b0) apply(si, beat + 1, 'fwd'); }, beatDelay(el, slide, beat));
   }
 
   function setBg(name) {
@@ -295,6 +321,7 @@
     else if (k === 'p' || k === 'P') openPresenter();
     else if (k === 'g' || k === 'G') goBuf = '';
     else if (k === 't' || k === 'T') { timerStart = Date.now(); broadcast(); }
+    else if (k === 'a' || k === 'A') { autoOn = !autoOn; if (!autoOn) clearTimeout(autoT); else scheduleAuto(document.getElementById(SLIDES[si].id), 'fwd'); toast('Auto-play ' + (autoOn ? 'on' : 'off')); }
     else if (k === '[' || k === ']') { E.gain = E.gain + (k === ']' ? 0.1 : -0.1); saveGain(); toast('Dot brightness ' + Math.round(E.gain * 100) + '%'); }
     else if (k === '?') { const h = $('#help'); h.hidden = !h.hidden; }
     else if (k === 'Escape') { $('#help').hidden = true; }
