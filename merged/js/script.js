@@ -1,5 +1,6 @@
 /* HydroPin deck · the v5 pitch script, line by line, mapped to each click.
-   Shown in the presenter view (press P). E = Eya, H = Houda. */
+   Shown in the presenter view (press P). E = Eya Fetni, H = Houda Jardak.
+   Team: Israa Soudani, Kmar Ben Ayed, Talel Laarif, Houda Jardak, Eya Fetni. */
 (function () {
   'use strict';
   const HP = (window.HP = window.HP || {});

@@ -845,3 +845,9 @@ body.capture .roots2.on .rt, body.capture .roots2.on .sp { animation-duration: .
 .tr { top: 520px; }
 .grow { top: 540px; }
 .grow-loop { top: 100px; }
+/* team credits */
+.cover-team { margin-top: 18px; font-size: 26px !important; color: var(--text-2); letter-spacing: .02em; }
+#thanks .thanks p { font-size: 34px; }
+#thanks .thanks .thanks-ev { margin-top: 10px; font-size: 26px; color: var(--text-2); letter-spacing: .14em; }
+/* the clip is shown as soon as it has a frame, whatever the deck script saw */
+.clip2 video { display: block; }

@@ -103,6 +103,18 @@
   clip.addEventListener('error', () => { hasVideo = false; document.body.classList.remove('has-video'); });
   const markVideo = () => { if (clip.readyState >= 2 && !hasVideo) { hasVideo = true; document.body.classList.add('has-video'); } };
   markVideo();
+  // Fallback: if the clip file is missing (e.g. the media folder was not copied), load the embedded copy.
+  let usedEmbedded = false;
+  function useEmbedded() {
+    if (usedEmbedded || hasVideo) return;
+    usedEmbedded = true;
+    const s = document.createElement('script');
+    s.src = 'js/clipdata.js';
+    s.onload = () => { if (HP.CLIP_DATA) { clip.src = HP.CLIP_DATA; clip.load(); const pr = clip.play(); if (pr && pr.catch) pr.catch(() => {}); } };
+    document.head.appendChild(s);
+  }
+  clip.addEventListener('error', useEmbedded);
+  setTimeout(() => { if (!hasVideo) useEmbedded(); }, 2500);
   clip.addEventListener('canplay', markVideo);
   clip.addEventListener('playing', markVideo);
   // When the real clip exists it replaces the bench schematic. The app follows this timeline (seconds into the beat).

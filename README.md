@@ -26,3 +26,7 @@ To print or save a PDF, use the browser's Print: each slide becomes one 1920×10
 ## Prototype clip
 
 Slide 20 plays `media/prototype.mp4` if it exists. Save the 10-second clip there, next to `pitch.html`.
+
+## Team
+
+Israa Soudani, Kmar Ben Ayed, Talel Laarif, Houda Jardak and Eya Fetni · TSYP 14.
