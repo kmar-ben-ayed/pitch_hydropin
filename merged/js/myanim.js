@@ -169,9 +169,179 @@
   }
 
 
+  /* ── Field scenes (pitch) ──────────────────────────────
+     Plants, soil, pipe and water drawn out of one fine dot grid, the same
+     way the logo emerges from the noosphere field. data-mode:
+       trouble  one plant drowning over a cracked joint, one dying of thirst
+       healthy  both plants watered, water pulses reach every root
+       buried   a buried line under mulch, the leak spreading out of sight  */
+  const SC = { air: '#9EA8F0', white: '#EEF0FF', cyan: '#7FE3E8', dawn: '#F2B8A2', violet: '#B7A8FF' };
+  const SC_KEYS = Object.keys(SC);
+
+  function bez(p0, p1, p2, p3, u) {
+    const v = 1 - u;
+    return [v * v * v * p0[0] + 3 * v * v * u * p1[0] + 3 * v * u * u * p2[0] + u * u * u * p3[0],
+            v * v * v * p0[1] + 3 * v * v * u * p1[1] + 3 * v * u * u * p2[1] + u * u * u * p3[1]];
+  }
+  // A young plant: curved stem, alternating ovate leaves, a few roots.
+  function makePlant(x, gy, h, dry) {
+    const stem = dry
+      ? [[x, gy], [x - 2, gy - h * 0.72], [x + h * 0.1, gy - h * 0.96], [x + h * 0.3, gy - h * 0.72]]
+      : [[x, gy], [x - 6, gy - h * 0.4], [x + 8, gy - h * 0.7], [x + 2, gy - h]];
+    const sp = new Path2D();
+    sp.moveTo(...stem[0]); sp.bezierCurveTo(...stem[1], ...stem[2], ...stem[3]);
+    const leaves = new Path2D();
+    const leaf = (len, w) => {
+      const p = new Path2D();
+      p.moveTo(0, 0);
+      p.bezierCurveTo(len * 0.22, -w, len * 0.72, -w * 0.95, len, -w * 0.08);
+      p.bezierCurveTo(len * 0.7, w * 0.62, len * 0.25, w * 0.72, 0, 0);
+      return p;
+    };
+    const spots = dry ? [0.36, 0.52, 0.66, 0.8, 0.93] : [0.34, 0.5, 0.64, 0.78, 0.9];
+    spots.forEach((f, i) => {
+      const [lx, ly] = bez(...stem, f), side = i % 2 ? -1 : 1;
+      const len = h * (0.44 - f * 0.22) * (dry ? 0.78 : 1), w = len * (dry ? 0.26 : 0.3);
+      const ang = dry ? (side > 0 ? 72 : 108) : (side > 0 ? -30 - f * 15 : 210 + f * 15);
+      leaves.addPath(leaf(len, w), new DOMMatrix().translate(lx, ly).rotate(ang));
+    });
+    // two small leaves at the tip
+    const [tx, ty] = stem[3];
+    const tipA = dry ? 80 : -65, tipB = dry ? 100 : -115;
+    leaves.addPath(leaf(h * 0.14, h * 0.05), new DOMMatrix().translate(tx, ty).rotate(tipA));
+    leaves.addPath(leaf(h * 0.12, h * 0.045), new DOMMatrix().translate(tx, ty).rotate(tipB));
+    const roots = new Path2D();
+    [[-0.22, 0.2], [-0.08, 0.3], [0.06, 0.32], [0.2, 0.18], [0.12, 0.1]].forEach(([dx, dy]) => {
+      roots.moveTo(x, gy); roots.quadraticCurveTo(x + dx * h * 0.3, gy + dy * h * 0.55, x + dx * h, gy + dy * h);
+    });
+    return { x, top: gy - h, h, sp, leaves, roots, dry };
+  }
+
+  class Scene {
+    constructor(canvas) {
+      this.g = setupCanvas(canvas);
+      const mode = this.mode = canvas.dataset.mode || 'trouble';
+      const gap = this.gap = Number(canvas.dataset.gap || 6);
+      if (mode === 'buried') {
+        this.gy = 318; this.py = 410; this.pipeEnd = W;
+        this.plants = [70, 190, 310, 430, 550, 670, 790, 910].map((x) => makePlant(x, this.gy, 62, false));
+        this.crack = [620, this.py]; this.blobMax = 78;
+      } else {
+        const healthy = mode === 'healthy';
+        this.gy = healthy ? 372 : 352; this.py = this.gy + 62; this.pipeEnd = 800;
+        const h = healthy ? 205 : 250;
+        this.plants = [makePlant(300, this.gy, h, false), makePlant(660, this.gy, h, !healthy)];
+        this.crack = [318, this.py]; this.blobMax = healthy ? 0 : 118;
+      }
+      if (canvas.hasAttribute('data-noplants')) this.plants = [];
+      // Classify every dot once.
+      const off = document.createElement('canvas').getContext('2d');
+      const d = this.dots = [];
+      for (let y = gap / 2; y < H; y += gap) for (let x = gap / 2; x < W; x += gap) {
+        let k = 'air', pi = -1;
+        if (Math.abs(y - this.gy) <= gap / 2) k = 'ground';
+        else if (y < this.gy) {
+          for (let i = 0; i < this.plants.length; i++) {
+            const p = this.plants[i];
+            off.lineWidth = mode === 'buried' ? 4 : 8;
+            if (off.isPointInPath(p.leaves, x, y) || off.isPointInStroke(p.sp, x, y)) { k = 'plant'; pi = i; break; }
+          }
+        } else {
+          off.lineWidth = 5;
+          if (Math.abs(y - this.py) <= gap * 0.8 && x < this.pipeEnd) k = 'pipe';
+          else if (mode === 'buried' && y < this.gy + 16) k = 'mulch';
+          else {
+            k = 'soil';
+            for (let i = 0; i < this.plants.length; i++) if (off.isPointInStroke(this.plants[i].roots, x, y)) { k = 'root'; pi = i; break; }
+          }
+        }
+        d.push({ x, y, k, pi, r: Math.random() });
+      }
+      this.labelled = canvas.parentElement;
+    }
+
+    enter(t, instant) { this.t0 = instant ? -1e9 : t; }
+
+    draw(t) {
+      const g = this.g, a = t - this.t0, mode = this.mode;
+      g.clearRect(0, 0, W, H);
+      const B = 6, buckets = {};
+      SC_KEYS.forEach((c) => { buckets[c] = Array.from({ length: B }, () => new Path2D()); });
+      const put = (c, al, x, y, r) => {
+        if (al <= 0.01 || r <= 0) return;
+        const p = buckets[c][Math.min(B - 1, Math.floor(clamp01(al) * B))];
+        p.moveTo(x + r, y); p.arc(x, y, r, 0, TAU);
+      };
+      // Water spreading from the crack (grows once after the slide opens).
+      const R = this.blobMax * easeOut(clamp01((a - 0.4) / 3.2)) * (1 + 0.04 * Math.sin(t * 1.3));
+      const [cx, cy] = this.crack;
+      // Pool on the surface once the water reaches it (trouble only).
+      const poolW = mode === 'trouble' ? clamp01((R - (cy - this.gy) + 10) / 50) : 0;
+      // Pulses of water along the pipe.
+      const pulses = [];
+      for (let k = 0; k < 6; k++) pulses.push(((t * 150) + k * 160) % (this.pipeEnd + 160) - 40);
+      const stopAt = mode === 'trouble' ? cx : this.pipeEnd;
+      const grow = (p) => clamp01((a * 1.1 - (this.gy - p.y) / (this.plants[p.pi] ? this.plants[p.pi].h : 1) * 0.6 - 0.1) / 0.5);
+
+      for (const p of this.d || this.dots) {
+        const br = 0.5 + 0.5 * Math.sin(t * 0.9 + p.x * 0.03 + p.y * 0.02 + p.r * 6);
+        switch (p.k) {
+          case 'air': {
+            const dx = (p.x - cx) / 140, dy = (p.y - this.gy) / 9;
+            if (poolW > 0 && p.y > this.gy - 12 && dx * dx + dy * dy < poolW) { put('cyan', 0.55 + 0.3 * br, p.x, p.y, 1.5); break; }
+            put('air', 0.05 + 0.06 * br, p.x, p.y, 0.8);
+            break;
+          }
+          case 'ground': put('white', 0.32 + 0.1 * br, p.x, p.y, 1.2); break;
+          case 'mulch': put('dawn', 0.22 + 0.12 * p.r, p.x, p.y, 1.3 + p.r * 0.6); break;
+          case 'pipe': {
+            let boost = 0;
+            for (const q of pulses) if (q < stopAt && Math.abs(p.x - q) < 14) boost = Math.max(boost, 1 - Math.abs(p.x - q) / 14);
+            if (boost > 0) put('cyan', 0.5 + 0.5 * boost, p.x, p.y, 1.5 + boost);
+            else put('white', p.x > stopAt && mode === 'trouble' ? 0.22 : 0.42, p.x, p.y, 1.5);
+            break;
+          }
+          case 'soil': case 'root': {
+            const dd = Math.hypot(p.x - cx, p.y - cy), wet = R > 0 ? clamp01(1 - dd / R) : 0;
+            let w = wet;
+            if (mode === 'healthy') {
+              for (const pl of this.plants) { const d2 = Math.hypot(p.x - pl.x, p.y - (this.gy + 34)); w = Math.max(w, clamp01(1 - d2 / 46) * (0.7 + 0.3 * br)); }
+            }
+            if (p.k === 'root') {
+              const rot = mode === 'trouble' && p.pi === 0, dry = mode === 'trouble' && p.pi === 1;
+              put(rot ? 'violet' : dry ? 'dawn' : 'cyan', rot ? 0.45 : dry ? 0.35 : 0.75 + 0.2 * br, p.x, p.y, 1.6);
+            } else if (w > 0.02) put('cyan', 0.18 + 0.6 * w * (0.75 + 0.25 * br), p.x, p.y, 1 + 1.1 * w);
+            else put('violet', 0.1 + 0.06 * br, p.x, p.y, 0.95);
+            break;
+          }
+          case 'plant': {
+            const pl = this.plants[p.pi], gr = mode === 'buried' ? 1 : grow(p);
+            if (pl.dry) {
+              if (p.r < 0.12) break; // a few leaves' dots already lost
+              put('dawn', (0.5 + 0.35 * br) * gr, p.x, p.y, 1.55);
+            } else put(mode === 'buried' ? 'cyan' : 'white', (0.72 + 0.25 * br) * gr, p.x, p.y, mode === 'buried' ? 1.4 : 1.8);
+            break;
+          }
+        }
+      }
+      // Pin on the found leak (healthy mode).
+      if (mode === 'healthy') {
+        const pulse = 0.5 + 0.5 * Math.sin(t * 2.4);
+        g.fillStyle = '#7FE3E8'; g.globalAlpha = 0.25 + 0.2 * pulse;
+        g.beginPath(); g.arc(cx, cy, 9 + 3 * pulse, 0, TAU); g.fill();
+      }
+      for (const c of SC_KEYS) {
+        g.fillStyle = SC[c];
+        for (let b = 0; b < B; b++) { g.globalAlpha = (b + 0.5) / B; g.fill(buckets[c][b]); }
+      }
+      g.globalAlpha = 1;
+    }
+  }
+
   const items = [];
   document.querySelectorAll('canvas.myfield').forEach((c) => items.push({ el: c, d: new Field(c) }));
   document.querySelectorAll('svg.travel').forEach((s) => items.push({ el: s, d: new Travel(s) }));
+  document.querySelectorAll('canvas.scene').forEach((c) => items.push({ el: c, d: new Scene(c) }));
   const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const frame = () => {
     const t = performance.now() / 1000;

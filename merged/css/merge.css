@@ -185,7 +185,7 @@
 #sim .stack .n { font-size: 130px; }
 
 /* ── Our noosphere field behind the whole deck ── */
-#bgfield { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; opacity: .75; pointer-events: none; }
+#bgfield { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; opacity: .5; pointer-events: none; }
 
 /* ── Where did the water go? (ours): one giant line slides in, echoes drift ── */
 .q-line { position: absolute; left: 0; right: 0; top: 440px; margin: 0; text-align: center; white-space: nowrap;
@@ -216,7 +216,7 @@ body.capture #question.active .q-line, body.capture #question.active .q-top, bod
 /* ── To the roots: water runs the pipe, roots draw down, then the plant grows ── */
 .roots-scene { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
 .soil-dots { position: absolute; left: 940px; right: 0; top: 780px; bottom: 0;
-  background-image: radial-gradient(circle, rgba(183,168,255,.22) 1.6px, transparent 2px); background-size: 22px 22px;
+  background-image: radial-gradient(circle, rgba(183,168,255,.16) 1.8px, transparent 2.2px); background-size: 40px 40px;
   -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
 .pipe-flow { stroke-dasharray: 26 70; animation: pipeflow 1.4s linear infinite; }
 @keyframes pipeflow { to { stroke-dashoffset: -96; } }
@@ -296,3 +296,70 @@ body.capture .signal.on .sig-reveal, body.capture .signal.on .sig-dot, body.capt
 .ahmad-title { position: absolute; left: 128px; top: 140px; margin: 0; font-family: var(--font-display); font-weight: 300; font-variation-settings: "opsz" 72; font-size: 124px; line-height: 1; letter-spacing: -.025em; }
 .ahmad-man { position: absolute; left: 268px; top: 295px; width: 318px; height: 748px; object-fit: contain; }
 .ahmad-man.r { transition-duration: 1.4s; }
+
+/* ── Found by the damage (ours): the leak spreads out of sight ── */
+#damage .scene, #damage .seedlings { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.dmg-tag { position: absolute; left: 128px; margin: 0; font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: 56px; line-height: 1.1; color: var(--flow); }
+
+/* ── Drowning: water rises through the soil under the middle plant ── */
+.soak { position: absolute; left: 330px; top: 800px; width: 660px; height: 280px; transform-origin: 50% 100%;
+  background: radial-gradient(60% 90% at 50% 100%, rgba(127,227,232,.32), rgba(127,227,232,.08) 70%, transparent);
+  -webkit-mask-image: linear-gradient(to top, #000 60%, transparent); mask-image: linear-gradient(to top, #000 60%, transparent); }
+.soak.r { transform: scaleY(0); transition: transform 3.2s cubic-bezier(.2,.8,.2,1), opacity 1s; }
+.soak.r.on { transform: scaleY(1); }
+
+/* ── Two days to find it: the walk across Ahmad's rows ── */
+.crack-farm { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.crack-farm.r.on { opacity: .45; }
+.walk { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.walk-path { fill: none; stroke: var(--dawn); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 0 .018; stroke-dashoffset: 0; }
+.walk-path { -webkit-mask: none; }
+.walk .walk-path { clip-path: inset(0 100% 0 0); }
+.walk.on .walk-path { animation: walkreveal 4.6s cubic-bezier(.45,0,.55,1) .4s both; }
+@keyframes walkreveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.walk-end { opacity: 0; }
+.walk.on .walk-end { animation: walkend 1s ease 5s both; }
+@keyframes walkend { from { opacity: 0; } to { opacity: 1; } }
+.walk.on .walk-end circle:first-child { filter: drop-shadow(0 0 16px #7FE3E8); }
+.walk-crack { position: absolute; left: 1230px; top: 600px; margin: 0; font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: 48px; color: var(--flow); }
+.walk-hours { position: absolute; left: 128px; top: 380px; display: grid; gap: 6px; }
+.walk-hours .n { font-size: 200px; color: var(--dawn); }
+.walk-hours .d { font-size: 32px; max-width: 18ch; }
+body.capture .walk.on .walk-path, body.capture .walk.on .walk-end { animation-duration: .01s; animation-delay: 0s; }
+
+/* ── Cheaper than: two clear rows matching the two bars ── */
+.aff2 { position: absolute; left: 128px; top: 420px; width: 860px; display: grid; gap: 40px; }
+.aff2__cap { margin: 0; font: 500 30px/1.2 var(--font-text); color: var(--text-2); }
+.aff2__row { display: grid; grid-template-columns: 26px 1fr; gap: 22px; align-items: start; }
+.aff2__row i { width: 22px; height: 22px; border-radius: 50%; margin-top: 46px; }
+.aff2__row .n { font-size: 130px; }
+.aff2__row .d { margin-top: 6px; font-size: 30px; }
+
+/* ── The budget cut: the consequence as a full-width line ── */
+.cut-line { position: absolute; left: 128px; right: 128px; bottom: 70px; margin: 0; padding-top: 30px; border-top: 1px solid rgba(242,184,162,.35);
+  font-family: var(--font-display); font-weight: 300; font-variation-settings: "opsz" 72; font-size: 64px; letter-spacing: -.01em; }
+.cut-line em { color: var(--dawn); }
+#cut .pair { top: 400px; gap: 26px; }
+#cut .pair .n { font-size: 150px; }
+
+/* ── What three months prove: a clean network, no dot clusters ── */
+.lnet { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+.lnet text { font: 500 30px var(--font-text); fill: var(--text); }
+.lnet-line { fill: none; stroke: rgba(127,227,232,.45); stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.lnet-node { opacity: 0; }
+.lnet .halo { fill: rgba(127,227,232,.12); }
+.lnet .core { fill: var(--flow); filter: drop-shadow(0 0 12px #7FE3E8); }
+.lnet-c { fill: var(--starlight); filter: drop-shadow(0 0 18px #7FE3E8); }
+.lnet-ring { fill: none; stroke: rgba(127,227,232,.5); stroke-width: 2; }
+.lnet-b.on .lnet-line { animation: lnetdraw .9s ease both; animation-delay: calc(var(--k) * .25s); }
+.lnet-b.on .lnet-node { animation: lnetnode .7s ease both; animation-delay: calc(var(--k) * .25s + .6s); }
+@keyframes lnetdraw { to { stroke-dashoffset: 0; } }
+@keyframes lnetnode { from { opacity: 0; } to { opacity: 1; } }
+body.capture .lnet-b.on .lnet-line, body.capture .lnet-b.on .lnet-node { animation-duration: .01s; animation-delay: 0s; }
+.lnet-us { position: absolute; width: 120px; margin: 0; text-align: center; font-family: var(--font-display); font-style: italic; font-size: 30px; color: var(--flow); }
+#listened .body { font-size: 40px; max-width: 26ch; top: 420px; bottom: auto; }
+
+/* ── Who pays: the text stays above the bigger globe ── */
+.who2 { z-index: 2; }
+.who2 .big small { text-shadow: 0 0 20px #070A1F, 0 0 8px #070A1F; }
+#pays .myplanet { z-index: 1; }

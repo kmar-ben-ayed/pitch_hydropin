@@ -6,7 +6,7 @@
   'use strict';
   const c = document.getElementById('bgfield');
   if (!c) return;
-  const W = 960, H = 540, TAU = Math.PI * 2, GAP = 18;
+  const W = 960, H = 540, TAU = Math.PI * 2, GAP = 30; // wide spacing: no dense dot clusters
   c.width = W; c.height = H;
   const g = c.getContext('2d');
   const grad = g.createLinearGradient(0, 0, 0, H);

@@ -40,8 +40,8 @@
   <section class="slide" id="plants" data-chapter="1">
     <div class="glow" style="left:0;top:20%;width:55%;height:90%;background:radial-gradient(closest-side,#1F8A9A44,transparent)"></div>
     <div class="glow" style="right:0;top:20%;width:50%;height:90%;background:radial-gradient(closest-side,#F2B8A21a,transparent)"></div>
-    <div class="bigword r" data-b="1" style="left:-60px;width:1000px;top:200px;font-size:250px;color:#7FE3E8"><span class="i">drowning</span></div>
-    <div class="bigword r" data-b="0" data-d="200" style="left:900px;width:1000px;top:240px;font-size:250px;color:#F2B8A2"><span class="i">thirst</span></div>
+    <div class="bigword r" data-b="1" style="left:-20px;width:1000px;top:120px;font-size:230px;color:#7FE3E8"><span class="i">drowning</span></div>
+    <div class="bigword r" data-b="0" data-d="200" style="left:900px;width:1000px;top:120px;font-size:230px;color:#F2B8A2"><span class="i">thirst</span></div>
     <svg class="botanical" viewBox="0 0 1920 1080" aria-hidden="true">
       <path d="M0 800H1920" stroke="#EEF0FF2e" stroke-width="2"/>
       <path d="M46 900H1720" stroke="#EEF0FF14" stroke-width="18" stroke-linecap="round"/><path d="M46 900H1720" stroke="#EEF0FF55" stroke-width="2"/>
@@ -49,19 +49,27 @@
       <g transform="translate(46 900)" fill="#04161C" stroke="#EEF0FF99" stroke-width="2.5"><circle r="26"/><path d="M0-14v28M-14 0h28" stroke-linecap="round" opacity=".7"/></g>
       <text x="90" y="964" fill="#C3C7E8" font-size="36" font-style="italic" style="font-family:Newsreader,serif">the pump</text>
     </svg>
-    <svg class="botanical r" data-b="0" data-d="600" viewBox="0 0 1920 1080" aria-hidden="true"><g data-plant="1400,800,500,wilted,11" data-dry></g></svg>
+    <svg class="botanical r" data-b="0" data-d="600" viewBox="0 0 1920 1080" aria-hidden="true"><g data-plant="1400,800,460,wilted,11" data-dry></g></svg>
     <svg class="botanical r" data-b="1" data-d="400" viewBox="0 0 1920 1080" aria-hidden="true">
       <defs><radialGradient id="seep"><stop offset="0" stop-color="#7FE3E8" stop-opacity=".35"/><stop offset="1" stop-color="#7FE3E8" stop-opacity="0"/></radialGradient></defs>
-      <g data-plant="660,800,540,flood,3" data-reflect data-pool></g>
+      <g data-plant="660,800,460,flood,3" data-reflect data-pool data-roots="170"></g>
       <ellipse cx="685" cy="890" rx="230" ry="80" fill="url(#seep)"/>
       <path d="M678 886l12 9-9 8 12 10" fill="none" stroke="#F2B8A2" stroke-width="3" stroke-linecap="round"/>
     </svg>
+    <div class="soak r" data-b="1" data-d="300"></div>
     <p class="plate-punch r" data-b="2">Same field. <em>Same pipe.</em></p>
   </section>
 
   <section class="slide" id="crack" data-chapter="1">
+    <img class="crack-farm r" data-b="0" src="kit/ahmad/farm-lines.png" alt="">
     <p class="lbl dawn r" data-b="0">i. Ahmad’s field</p>
-    <p class="low-line r" data-b="0" data-d="900">Two days to find <em>it.</em></p>
+    <h2 class="ttl r" data-b="0" data-d="200">Two days to find <em>it.</em></h2>
+    <svg class="walk r" data-b="0" data-d="400" viewBox="0 0 1920 1080" aria-hidden="true">
+      <path class="walk-path" pathLength="1" d="M180 1050C520 1010 470 900 780 880S1180 960 1330 840S1040 760 1180 690"/>
+      <g class="walk-end"><circle cx="1180" cy="690" r="34" fill="none" stroke="#7FE3E8" stroke-width="2"/><circle cx="1180" cy="690" r="10" fill="#7FE3E8"/></g>
+    </svg>
+    <p class="walk-crack r" data-b="0" data-d="5200">the cracked joint</p>
+    <div class="walk-hours r" data-b="0" data-d="400"><p class="n"><span class="num" data-count="48" data-dur="4.6">48</span></p><p class="d">hours walking the rows, checking by eye</p></div>
   </section>
 
   <section class="slide" id="question" data-chapter="1">
@@ -72,9 +80,14 @@
 
   <!-- ============ 2 · PROBLEM ============ -->
   <section class="slide" id="damage" data-chapter="2">
+    <canvas class="scene r" data-b="0" data-d="300" data-mode="buried" data-noplants data-gap="9" aria-hidden="true"></canvas>
+    <svg class="botanical seedlings r" data-b="0" data-d="600" viewBox="0 0 1920 1080" aria-hidden="true">
+      <g data-plant="760,636,200,lush,21"></g><g data-plant="1000,636,180,lush,22"></g><g data-plant="1240,636,210,lush,23"></g><g data-plant="1480,636,190,lush,24"></g><g data-plant="1720,636,205,lush,25"></g>
+    </svg>
     <p class="lbl dawn r" data-b="0">ii. The problem</p>
-    <h2 class="ttl r" data-b="0" data-d="120">Found by the damage.<br>Or by <em>chance.</em></h2>
-    <div class="anc r small-tag" data-anchor="walker" data-b="1" data-out="2"></div>
+    <h2 class="ttl r" data-b="0" data-d="120" style="max-width:1500px">Found by the damage it does,<br>or by <em>chance.</em></h2>
+    <p class="dmg-tag r" data-b="1" style="top:470px;width:560px;color:var(--text)">On the surface, every row looks fine.</p>
+    <p class="dmg-tag r" data-b="2" style="top:900px;width:1000px">Below, a cracked joint, out of sight.</p>
   </section>
 
   <section class="slide" id="thirty" data-chapter="2">
@@ -104,20 +117,6 @@
     <p class="verb-n r" data-b="0" data-d="100">01 of 03</p>
     <h2 class="verb-w r" data-b="0" data-d="200">Detect<em>.</em></h2>
     <p class="verb-d r" data-b="1">Pressure and flow, compared all day with a <em>digital twin</em> that knows what normal looks like.</p>
-    <svg class="signal r" data-b="1" data-d="300" viewBox="0 0 1920 1080" aria-hidden="true">
-      <defs>
-        <clipPath id="sigclip"><rect class="sig-reveal" x="110" y="680" width="780" height="360"/></clipPath>
-        <linearGradient id="gapG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2B8A2" stop-opacity=".04"/><stop offset="1" stop-color="#F2B8A2" stop-opacity=".3"/></linearGradient>
-      </defs>
-      <g clip-path="url(#sigclip)">
-        <polygon fill="url(#gapG)" points="590,756 700,754 860,758 860,930 760,926 640,930 610,924"/>
-        <path fill="none" stroke="#B7A8FF" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 14" d="M130 756C250 746 370 766 490 756S700 748 860 756"/>
-        <path fill="none" stroke="#7FE3E8" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 16" d="M130 768C250 758 370 778 490 768S570 762 590 768L610 924C700 930 780 926 860 932"/>
-      </g>
-      <circle class="sig-dot" cx="610" cy="924" r="11" fill="#7FE3E8"/>
-      <text class="sig-lab" x="130" y="720" fill="#B7A8FF" font-size="28">digital twin: what normal looks like</text>
-      <text class="sig-lab sig-late" x="640" y="1000" fill="#7FE3E8" font-size="54" font-style="italic" style="font-family:Newsreader,serif">a leak.</text>
-    </svg>
     <div class="anc r tiny" data-anchor="pump" data-b="0" data-out="1" data-align="left">Pump · flow meter</div>
   </section>
 
@@ -194,7 +193,7 @@
       <div class="r" data-b="2"><span class="k">Second customer · GDAs</span><p class="big"><span class="num" data-count="1415">1,415</span><small>water-user associations in Tunisia. Up to 45% of their spending goes on pumping.</small></p></div>
     </div>
     <div class="anc r tiny" data-anchor="ahmad" data-b="1" data-out="2">Ahmad</div>
-    <canvas class="myplanet r" data-b="2" data-lower="0" width="960" height="540" style="left:880px;top:420px;width:1040px;height:585px" aria-hidden="true"></canvas>
+    <canvas class="myplanet r" data-b="2" data-lower="0" width="960" height="540" style="left:900px;top:330px;width:1400px;height:788px" aria-hidden="true"></canvas>
     <div class="palert r" data-b="2" data-d="2600" data-site="9.4,36.2" data-up="150"><div class="palert__card"><i style="background:#F2B8A2"></i><div><b>Leak in branch A</b><span>About 0.30 L/min lost</span></div></div></div>
     <div class="palert r" data-b="2" data-d="3300" data-site="31,30.6" data-up="120"><div class="palert__card"><i style="background:#7FE3E8"></i><div><b>Healthy</b><span>Flow 1.50 L/min</span></div></div></div>
   </section>
@@ -217,11 +216,11 @@
       <p class="n flow"><span class="num" data-count="48">48</span> DT</p>
       <p class="d">per member farm, for the whole season.<br>About one month of water for an olive farmer.</p>
     </div>
-    <div class="stat-l r" data-b="1" data-d="200">
-      <p class="cap">One 300-ha GDA, one season</p>
+    <div class="aff2">
+      <p class="aff2__cap r" data-b="1" data-d="200">One 300-ha GDA, one season</p>
+      <div class="aff2__row r" data-b="1" data-d="300"><i style="background:#EEF0FF"></i><div><p class="n">≈ <span class="num" data-count="4800" data-dur="2.1">4,800</span> DT</p><p class="d">HydroPin fee, 48 DT × about 100 farms</p></div></div>
+      <div class="aff2__row r" data-b="1" data-d="2000"><i style="background:#7FE3E8;box-shadow:0 0 18px #7FE3E8"></i><div><p class="n flow"><span class="num" data-count="6750" data-dur="2.4">6,750</span> DT</p><p class="d">water recovered at just 3%</p></div></div>
     </div>
-    <div class="anc r barlab" data-anchor="a" data-b="1" data-d="200"><p class="n">≈ <span class="num" data-count="4800" data-dur="2.1">4,800</span> DT</p><p class="d">HydroPin fee, 48 DT × about 100 farms</p></div>
-    <div class="anc r barlab" data-anchor="b" data-b="1" data-d="2000"><p class="n flow"><span class="num" data-count="6750" data-dur="2.4">6,750</span> DT</p><p class="d">Water recovered at just 3%</p></div>
     <div class="anc r tiny" data-anchor="one" data-b="0" data-d="900" data-out="1">Each dot: 1 DT</div>
     <p class="dotkey r" data-b="1" data-d="1200">Each dot: 1 DT</p>
     <p class="foot r" data-b="0" data-d="700">Market Playbook (about 100 member farms for 300 ha) · HydroPin Stress Test</p>
@@ -249,7 +248,7 @@
       <div class="r" data-b="0" data-d="500"><p class="n" id="planned"><span class="num" data-count="28589">28,589</span> DT</p><p class="d">Planned launch budget</p></div>
       <div class="r" data-b="1" data-d="900"><p class="n flow"><span class="num" data-count="14295">14,295</span> DT</p><p class="d">What we got for year one</p></div>
     </div>
-    <p class="body r low" data-b="1" data-d="1900">As planned, it couldn’t equip a single site.</p>
+    <p class="cut-line r" data-b="1" data-d="1900">As planned, it couldn’t equip a <em>single</em> site.</p>
     <p class="foot r" data-b="0" data-d="700">HydroPin Stress Test, a 50% budget cut</p>
   </section>
 
@@ -273,12 +272,14 @@
     <p class="lbl r" data-b="0">vii. Where we are</p>
     <h2 class="ttl r" data-b="0" data-d="120">What three months already <em>prove.</em></h2>
     <p class="body r" data-b="1">We listened first: researchers, farmers in three regions, and a GDA.</p>
-    <div class="anc nlab" data-anchor="n0">INAT</div>
-    <div class="anc nlab" data-anchor="n1">INRGREF</div>
-    <div class="anc nlab" data-anchor="n2">INRAT</div>
-    <div class="anc nlab" data-anchor="n3">ENIT</div>
-    <div class="anc nlab" data-anchor="n4">Farmers · 3 regions</div>
-    <div class="anc nlab" data-anchor="n5">GDA Laouina</div>
+    <svg class="lnet lnet-b r" data-b="1" viewBox="0 0 1920 1080" aria-hidden="true">
+      <g class="lnet-reach"><path class="lnet-line" pathLength="1" style="--k:0" d="M1300 640L1660 470"/><path class="lnet-line" pathLength="1" style="--k:1" d="M1300 640L1420 290"/><path class="lnet-line" pathLength="1" style="--k:2" d="M1300 640L1060 350"/><path class="lnet-line" pathLength="1" style="--k:3" d="M1300 640L930 700"/><path class="lnet-line" pathLength="1" style="--k:4" d="M1300 640L1220 940"/><path class="lnet-line" pathLength="1" style="--k:5" d="M1300 640L1650 870"/><g class="lnet-node" style="--k:0"><circle cx="1660" cy="470" r="30" class="halo"/><circle cx="1660" cy="470" r="13" class="core"/><text x="1684" y="444" text-anchor="start">INAT</text></g><g class="lnet-node" style="--k:1"><circle cx="1420" cy="290" r="30" class="halo"/><circle cx="1420" cy="290" r="13" class="core"/><text x="1420" y="256" text-anchor="middle">INRGREF</text></g><g class="lnet-node" style="--k:2"><circle cx="1060" cy="350" r="30" class="halo"/><circle cx="1060" cy="350" r="13" class="core"/><text x="1036" y="326" text-anchor="end">INRAT</text></g><g class="lnet-node" style="--k:3"><circle cx="930" cy="700" r="30" class="halo"/><circle cx="930" cy="700" r="13" class="core"/><text x="902" y="710" text-anchor="end">ENIT</text></g><g class="lnet-node" style="--k:4"><circle cx="1220" cy="940" r="30" class="halo"/><circle cx="1220" cy="940" r="13" class="core"/><text x="1220" y="1000" text-anchor="middle">Farmers · 3 regions</text></g><g class="lnet-node" style="--k:5"><circle cx="1650" cy="870" r="30" class="halo"/><circle cx="1650" cy="870" r="13" class="core"/><text x="1676" y="882" text-anchor="start">GDA Laouina</text></g></g>
+    </svg>
+    <svg class="lnet r" data-b="0" data-d="300" viewBox="0 0 1920 1080" aria-hidden="true">
+      
+      <circle cx="1300" cy="640" r="46" class="lnet-ring"/><circle cx="1300" cy="640" r="20" class="lnet-c"/>
+    </svg>
+    <p class="lnet-us r" data-b="0" data-d="600" style="left:1240px;top:696px">HydroPin</p>
   </section>
 
   <section class="slide" id="sim" data-chapter="7">

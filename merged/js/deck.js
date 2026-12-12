@@ -21,26 +21,15 @@
     { id: 'cover', bg: 'bg-03', p0: { drops: 0, dust: 1 }, beats: [{ f: 'water', cam: WATERCAM }] },
     { id: 'ahmad', bg: 'bg-04', beats: [QUIET] },
     { id: 'plants', bg: 'bg-04', beats: [QUIET, {}, {}] },
-    {
-      id: 'crack', safe: [[400, 860, 1520, 1010, 0.6]], bg: 'bg-01', p0: Object.assign({}, FIELD0, { pipe: 0.35, walk: 1, crack: 1 }), beats: [
-        { f: 'field', cam: { p: [3.4, 3.1, 8], l: [-1.2, 0, -10], fov: 40 } }
-      ]
-    },
+    { id: 'crack', bg: 'bg-04', beats: [QUIET] },
     { id: 'question', bg: 'bg-04', beats: [QUIET] },
-    {
-      id: 'damage', safe: [[100, 120, 1500, 420, 0.7]], bg: 'bg-05', p0: { bury: 0, wet: 0.15, dmg: 0, walk: 0, dust: 1 }, beats: [
-        { f: 'section', cam: { p: [-1.5, 0.75, 12.5], l: [0.8, -0.45, 0], fov: 34 } },
-        { p: { walk: 1 } },
-        { p: { bury: { to: 1, dur: 2.2 }, wet: 0.45 } },
-        { p: { wet: { to: 1, dur: 3 }, dmg: { to: 1, dur: 2, delay: 1.6 } }, cam: { p: [0.6, 0.95, 10.8], l: [1.6, -0.5, 0], fov: 34 } }
-      ]
-    },
+    { id: 'damage', bg: 'bg-05', beats: [QUIET, {}, {}, {}] },
     { id: 'thirty', bg: 'bg-05', beats: [QUIET] },
-    { id: 'quote', safe: [[150, 360, 1770, 720, 0.55]], bg: 'bg-04', beats: [{ f: 'fog', cam: { p: [0, 1, 12], l: [0, 1, 0], fov: 38, ap: 0.9, focus: 2.5 } }] },
+    { id: 'quote', bg: 'bg-04', beats: [QUIET] },
     {
-      id: 'dig', safe: [[300, 160, 1620, 300, 0.6], [400, 720, 1520, 920, 0.5]], bg: 'bg-01', p0: { land: 0, dust: 1 }, beats: [
-        { f: 'pin', cam: { p: [0, 4.6, 11.5], l: [0, 1.6, 0], fov: 38 } },
-        { p: { land: { to: 1, dur: 2.6, lin: true } }, cam: { p: [0, 5.4, 10.5], l: [0, 0.3, 0], fov: 38 }, camDur: 3 }
+      id: 'dig', safe: [[300, 120, 1620, 300, 0.6], [300, 680, 1620, 980, 0.5]], bg: 'bg-01', p0: { land: 1, dust: 0.3 }, beats: [
+        QUIET,
+        { f: 'pin', cam: { p: [0, 5.4, 10.5], l: [0, 0.3, 0], fov: 38 }, camDur: 2.4 }
       ]
     },
     {
@@ -74,13 +63,13 @@
     },
     { id: 'model', safe: [[100, 150, 1300, 380, 0.6], [100, 760, 1820, 1000, 0.8]], bg: 'bg-02', p0: Object.assign({}, FIELD0, { pipe: 0.25, fix: 0.5, growAuto: 1 }), beats: [{ f: 'field', cam: { p: [7.5, 4.4, 6.5], l: [-1, 0, -12], fov: 40, sx: 0.1, sy: 0.05, ap: 0 } }] },
     {
-      id: 'afford', safe: [[100, 140, 1000, 380, 0.5], [100, 380, 780, 900, 0.8]], bg: 'bg-02', p0: { one: 0, toBars: 0, fillA: 0, fillB: 0, dust: 1 }, beats: [
+      id: 'afford', safe: [[100, 120, 1000, 1000, 0.85]], bg: 'bg-02', p0: { one: 0, toBars: 0, fillA: 0, fillB: 0, dust: 1 }, beats: [
         { f: 'bars', p: { one: { to: 1, dur: 1.2, delay: 0.6 } }, cam: { p: [1.6, 1.2, 4.2], l: [0, 0.3, 0], fov: 36, sx: 0.32 } },
         { p: { toBars: { to: 1, dur: 1.6 }, fillA: { to: 1, dur: 2.1, delay: 0.2, lin: true }, fillB: { to: 1, dur: 2.4, delay: 2.0, lin: true } }, cam: { p: [7, 3.2, 20], l: [0, 3.6, 0], fov: 36, sx: 0.5, sy: -0.1 }, camDur: 2.6 }
       ]
     },
     { id: 'payback', safe: [[100, 120, 1820, 1000, 0.7]], bg: 'bg-01', beats: [QUIET, {}] },
-    { id: 'cut', safe: [[100, 140, 1150, 380, 0.5], [100, 380, 760, 1000, 0.8]], bg: 'bg-05', p0: { split: 0, dust: 1 }, beats: [{ f: 'split', cam: { p: [5.5, 4, 8.5], l: [0, 1.1, 0], fov: 36, sx: 0.3, orbit: 1 } }, { p: { split: { to: 1, dur: 2.4 } } }] },
+    { id: 'cut', safe: [[100, 120, 1000, 900, 0.85], [100, 900, 1820, 1040, 0.85]], bg: 'bg-05', p0: { split: 0, dust: 1 }, beats: [{ f: 'split', cam: { p: [4.3, 3.1, 6.7], l: [0, 1.1, 0], fov: 36, sx: 0.3, sy: 0.04, orbit: 1 } }, { p: { split: { to: 1, dur: 2.4 } } }] },
     {
       id: 'plan', safe: [[100, 140, 1000, 300, 0.5], [100, 380, 800, 940, 0.8]], bg: 'bg-02', beats: [
         { f: 'meter', cam: { p: [2.2, 2.2, 8.6], l: [0.9, -0.3, 0], fov: 36, sx: 0.42 }, act: 0 },
@@ -89,7 +78,7 @@
       ]
     },
     { id: 'target', safe: [[200, 220, 1720, 400, 0.6]], bg: 'bg-02', p0: { land: 1, dust: 1 }, beats: [{ f: 'pin', cam: { p: [0, 5.4, 10.5], l: [0, 0.3, 0], fov: 38 } }] },
-    { id: 'listened', safe: [[100, 140, 1100, 400, 0.6], [100, 820, 1100, 960, 0.7]], bg: 'bg-01', p0: { listen: 0, dust: 1 }, beats: [{ f: 'constellation', cam: { p: [0, 2.2, 11.5], l: [0, 0, 0], fov: 36, sx: 0.32, sy: -0.12 } }, { p: { listen: 1 } }] },
+    { id: 'listened', bg: 'bg-01', beats: [QUIET, {}] },
     { id: 'sim', bg: 'bg-02', beats: [QUIET] },
     { id: 'proto', bg: 'bg-02', beats: [{ f: 'bench', cam: { p: [-0.4, 7.1, 5.8], l: [0, 0, 0.1], fov: 34, sx: -0.26, sy: -0.1 } }, {}] },
     {

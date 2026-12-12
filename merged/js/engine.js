@@ -179,7 +179,7 @@
     o.r = c[0]; o.g = c[1]; o.b = c[2];
     o.s = 0.05 + RND[r + 6] * 0.05;
     const tw = 0.65 + 0.35 * Math.sin(t * (0.4 + RND[r + 7]) + RND[r + 3] * 20);
-    o.a = (0.05 + 0.13 * RND[r + 7]) * tw * (p.dust == null ? 1 : p.dust);
+    o.a = (0.05 + 0.13 * RND[r + 7]) * tw * 0.4 * (p.dust == null ? 1 : p.dust); // merged deck: quieter dust
     o.k = 0;
   }
 

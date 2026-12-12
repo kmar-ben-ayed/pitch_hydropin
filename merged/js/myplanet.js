@@ -42,8 +42,8 @@
       this.lat0 = -14 * DEG; this.lon0 = 12 * DEG;
       // Land dots, evenly spaced on the sphere.
       this.dots = [];
-      for (let lat = 10; lat <= 78; lat += 0.85) {
-        const step = 0.85 / Math.cos(lat * DEG);
+      for (let lat = 10; lat <= 78; lat += 1.25) {
+        const step = 1.25 / Math.cos(lat * DEG);
         for (let lon = -30; lon <= 70; lon += step) {
           if (!onLand(lon, lat)) continue;
           const p = this.project(lon, lat);
@@ -111,7 +111,7 @@
         const x = this.dots[i] + fx * (1 - e), y = this.dots[i + 1] + fy * (1 - e);
         const tw = 0.5 + 0.5 * Math.sin(t * 0.7 + ph + x * 0.01);
         const al = clamp01(0.2 + z * 0.9) * (0.65 + 0.35 * tw) * (0.25 + 0.75 * e);
-        const r = 1.0 + z * 0.9;
+        const r = 1.3 + z * 1.1;
         const bi = Math.min(B - 1, Math.floor(al * B));
         buckets[bi].moveTo(x + r, y); buckets[bi].arc(x, y, r, 0, TAU);
       }
