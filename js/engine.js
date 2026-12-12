@@ -370,6 +370,9 @@
     const a = geo.attributes;
     a.position.needsUpdate = a.aCol.needsUpdate = a.aSize.needsUpdate = a.aAlpha.needsUpdate = a.aSoft.needsUpdate = true;
     mat.uniforms.uDot.value = p.dot == null ? 1 : p.dot;
+    // per-slide dimming eases over ~1 s, alongside the dot cross-fade
+    slideGain += (slideGainTo - slideGain) * Math.min(1, Math.max(0, t - lastDimT) * 3); lastDimT = t;
+    mat.uniforms.uGain.value = userGain * slideGain;
     updateCamera(t);
     // ease the text-safe masks toward their targets
     {
@@ -389,6 +392,7 @@
   }
 
   let blackout = 1, lastSafeT = 0;
+  let userGain = 1.3, slideGain = 1, slideGainTo = 1, lastDimT = 0;
   const safeTo = [null, null];
   const tmpV4 = new THREE.Vector4();
   HP.engine = {
@@ -401,8 +405,10 @@
     setReduced(v) { reduced = v; },
     setBlackout(v) { blackout = v; },
     setSafe(list) { safeTo[0] = (list && list[0]) || null; safeTo[1] = (list && list[1]) || null; },
-    get gain() { return mat.uniforms.uGain.value; },
-    set gain(v) { mat.uniforms.uGain.value = Math.max(0.5, Math.min(3, v)); },
+    // gain: the presenter's brightness ([ and ]); dim: a slide's own step back (1 = none)
+    get gain() { return userGain; },
+    set gain(v) { userGain = Math.max(0.5, Math.min(3, v)); },
+    setDim(v) { slideGainTo = v == null ? 1 : v; },
     get current() { return cur; },
     start() { requestAnimationFrame(frame); }
   };

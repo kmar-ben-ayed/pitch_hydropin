@@ -133,6 +133,34 @@
 .goals2 .gk { font-family: var(--font-display); font-weight: 300; font-size: 52px; }
 .goals2 .gd { font: 300 30px/1.4 var(--font-text); color: var(--text-2); }
 .goals2 .gd strong { font-weight: 500; color: var(--text); }
+/* each card lands as one idea: the card, its border catching the light, then the goal
+   number, its name, the line; a pin marks the goal with the brand's ripples */
+.goals2 > div { position: relative; }
+.goals2 > div.r { transition-duration: .7s; }
+.goals2 > div.r.on { animation: gland 1.8s var(--ease-out) var(--d, 0ms) both; }
+@keyframes gland { from { border-color: rgba(127,227,232,.7); } to { border-color: rgba(238,240,255,.14); } }
+.goals2 .g b, .goals2 .g span, .goals2 .gk, .goals2 .gd { opacity: 0; filter: blur(8px); transform: translateY(10px);
+  transition: opacity .6s var(--ease-out), filter .6s var(--ease-out), transform .6s var(--ease-out); }
+.goals2 .g b { transition-duration: 1.2s; }
+.goals2 > .on .g b, .goals2 > .on .g span, .goals2 > .on .gk, .goals2 > .on .gd { opacity: 1; filter: none; transform: none; }
+.goals2 > .on .g b { transition-delay: calc(var(--d, 0ms) + 140ms); }
+.goals2 > .on .g span { transition-delay: calc(var(--d, 0ms) + 320ms); }
+.goals2 > .on .gk { transition-delay: calc(var(--d, 0ms) + 400ms); }
+.goals2 > .on .gd { transition-delay: calc(var(--d, 0ms) + 480ms); }
+.gpin { position: absolute; top: 44px; right: 44px; width: 14px; height: 14px; border-radius: 50%; background: var(--flow); opacity: 0; transform: scale(.4); }
+.gpin::before, .gpin::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 1.5px solid var(--flow); opacity: 0; }
+.goals2 > .on .gpin { animation: gpin .6s var(--ease-out) calc(var(--d, 0ms) + 560ms) both; }
+.goals2 > .on .gpin::before { animation: gripple 3.6s var(--ease-out) calc(var(--d, 0ms) + 700ms) infinite; }
+.goals2 > .on .gpin::after { animation: gripple 3.6s var(--ease-out) calc(var(--d, 0ms) + 1000ms) infinite; }
+@keyframes gpin { to { opacity: 1; transform: none; } }
+@keyframes gripple { 0% { opacity: .8; transform: scale(.4); } 33%, 100% { opacity: 0; transform: scale(1.6); } }
+body.capture .goals2 *, body.capture .goals2 > div { transition: none !important; animation: none !important; }
+body.capture .goals2 > .on .gpin { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .goals2 .g b, .goals2 .g span, .goals2 .gk, .goals2 .gd { filter: none; transform: none; transition: opacity .4s linear; }
+  .goals2 > div.r.on, .gpin::before, .gpin::after { animation: none; }
+  .goals2 > .on .gpin { animation: none; opacity: 1; transform: none; }
+}
 .measure2 { position: absolute; left: 0; right: 0; top: 740px; text-align: center; font: 300 38px/1.3 var(--font-text); color: var(--text); text-shadow: 0 0 30px rgba(7,10,31,.9); }
 .measure2 em { font-family: var(--font-display); }
 
@@ -398,7 +426,18 @@ body.capture .lnet-b.on .lnet-line, body.capture .lnet-b.on .lnet-node { animati
 #gap .matrix th, #gap .matrix td { height: 96px; }
 #gap .matrix tr.hp th { font-size: 56px; }
 #gap .matrix tr.hp th, #gap .matrix tr.hp td { height: 118px; }
-#gap .matrix i { width: 22px; height: 22px; }
+/* the marks lead the table: bigger, solid yes, clear hollow no, each lands after its row */
+#gap .matrix i { width: 30px; height: 30px; opacity: 0; transform: scale(.4);
+  transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+#gap .matrix tr.on i { opacity: 1; transform: none; transition-delay: calc(var(--d, 0ms) + 200ms); }
+#gap .matrix tr.on td:nth-child(3) i { transition-delay: calc(var(--d, 0ms) + 280ms); }
+#gap .matrix tr.on td:nth-child(4) i { transition-delay: calc(var(--d, 0ms) + 360ms); }
+#gap .matrix i.yes { background: var(--starlight); box-shadow: 0 0 0 6px rgba(238,240,255,.1); }
+#gap .matrix i.no { width: 28px; height: 28px; border: 2.5px solid rgba(238,240,255,.45); }
+#gap .matrix i.pin { width: 34px; height: 34px; }
+#gap .matrix tr.hp.on i.pin { animation: pinPulse 2.2s var(--ease-out) calc(var(--d, 0ms) + 900ms) infinite; }
+body.capture #gap .matrix i { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { #gap .matrix i { transform: none; } }
 
 /* ── How it works: Detect / Locate / Pinpoint ── */
 .hw-num { position: absolute; left: 128px; top: 150px; margin: 0; font: 500 34px/1 var(--font-text); color: var(--flow); letter-spacing: .04em; }
@@ -657,8 +696,18 @@ body.capture .roots2.on .rt, body.capture .roots2.on .sp { animation-duration: .
 
 /* Tunisia map on the GDA slide */
 .tnmap { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
-.tn-o { fill: rgba(42,45,122,.18); stroke: rgba(183,168,255,.55); stroke-width: 2; stroke-linejoin: round; }
-.tn-d circle { fill: rgba(183,168,255,.32); }
+.tn-o { fill: rgba(42,45,122,.18); stroke: rgba(183,168,255,.55); stroke-width: 1.75; stroke-linejoin: round; }
+/* the coast draws itself from the north, then the land fills in, row by row, north to south */
+.tn-main { stroke-dasharray: 1; }
+.tnmap.on .tn-main { animation: tndraw 2.4s var(--ease-io) calc(var(--d, 0ms) + 100ms) both, tnfill 1.2s var(--ease-out) calc(var(--d, 0ms) + 1600ms) both; }
+.tnmap.on .tn-isl { animation: tnfade .8s var(--ease-out) calc(var(--d, 0ms) + 1500ms) both; }
+.tnmap.on .tn-d g { animation: tnfade .7s var(--ease-out) calc(var(--d, 0ms) + 700ms + var(--r) * 1500ms) both; }
+.tn-d circle { fill: rgba(183,168,255,.4); }
+@keyframes tndraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes tnfill { from { fill-opacity: 0; } to { fill-opacity: 1; } }
+@keyframes tnfade { from { opacity: 0; } to { opacity: 1; } }
+body.capture .tn-main, body.capture .tn-isl, body.capture .tn-d g { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .tnmap.on .tn-main, .tnmap.on .tn-isl, .tnmap.on .tn-d g { animation: none; } }
 .tn-h { fill: var(--flow); }
 .tn-l { opacity: 0; }
 .tn-l path { stroke: rgba(127,227,232,.55); stroke-width: 1.5; fill: none; }

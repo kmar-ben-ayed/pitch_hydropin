@@ -14,8 +14,16 @@
   const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pins = [];
   let next = 0;
+  // HP.bgLevel (0..1, set per slide by the deck) shrinks and fades the field
+  // where the slide carries its own dots; the level eases so slides cross-fade.
+  const HP = (window.HP = window.HP || {});
+  let lvl = HP.bgLevel != null ? HP.bgLevel : 1, lastT = 0;
 
   function draw(t) {
+    const to = HP.bgLevel != null ? HP.bgLevel : 1;
+    lvl += (to - lvl) * Math.min(1, Math.max(0, t - lastT) * 2.5);
+    lastT = t;
+    const sizeK = 0.4 + 0.6 * lvl, alphaK = 0.3 + 0.7 * lvl, boostK = lvl * lvl;
     g.clearRect(0, 0, W, H);
     if (t > next) {
       pins.push({ x: W * (0.1 + Math.random() * 0.8), y: H * (0.12 + Math.random() * 0.76), t0: t });
@@ -33,9 +41,10 @@
         const k = Math.abs(Math.sqrt(dx * dx + dy * dy) - rr);
         if (k < 18) boost += (1 - k / 18) * Math.max(0, 1 - a / 7);
       }
-      const al = Math.min(1, 0.12 + v * 0.28 + boost * 0.7);
+      boost *= boostK;
+      const al = Math.min(1, 0.12 + v * 0.28 + boost * 0.7) * alphaK;
       const bi = Math.min(B - 1, Math.floor(al * B));
-      const r = (0.35 + v * 0.75 + boost * 1.3) * GAP / 12;
+      const r = (0.35 + v * 0.75 + boost * 1.3) * GAP / 12 * sizeK;
       buckets[bi].moveTo(x + r, y); buckets[bi].arc(x, y, r, 0, TAU);
     }
     g.fillStyle = grad;
@@ -43,8 +52,8 @@
     g.fillStyle = '#7FE3E8';
     for (const p of pins) {
       const a = Math.max(0, t - p.t0), life = Math.max(0, 1 - a / 7), dr = Math.min(1, a / 0.35);
-      g.globalAlpha = life; g.beginPath(); g.arc(p.x, p.y, 2.6 * dr, 0, TAU); g.fill();
-      g.globalAlpha = life * 0.3; g.beginPath(); g.arc(p.x, p.y, 8 * dr, 0, TAU); g.fill();
+      g.globalAlpha = life * boostK; g.beginPath(); g.arc(p.x, p.y, 2.6 * dr, 0, TAU); g.fill();
+      g.globalAlpha = life * 0.3 * boostK; g.beginPath(); g.arc(p.x, p.y, 8 * dr, 0, TAU); g.fill();
     }
     g.globalAlpha = 1;
   }

@@ -17,20 +17,24 @@
   const QUIET = { f: 'quiet', cam: { p: [0, 0.6, 10], l: [0, -0.2, -6], fov: 36 } };
   const WATERCAM = { p: [0, 2.4, 10], l: [0, -0.3, -14], fov: 38 };
 
+  /* Per slide (or per beat): bgd = background dot grid level (1 = full, lower = smaller
+     and fainter), dim = brightness of the 3D dots (1 = full). Use them where the slide's
+     own dots or text should lead. */
   const SLIDES = [
     { id: 'cover', bg: 'bg-03', p0: { drops: 0, dust: 1 }, beats: [{ f: 'water', cam: WATERCAM }] },
     { id: 'ahmad', bg: 'bg-04', beats: [QUIET] },
     {
-      id: 'field', safe: [[400, 860, 1520, 1010, 0.6]], bg: 'bg-01', p0: FIELD0, beats: [
-        { f: 'field', fdur: 3.0, cam: { p: [0, 2.3, 9.5], l: [0, 0.1, -18], fov: 40 }, camDur: 3.2, auto: 3800 },
-        { p: { thirst: 1 }, cam: { p: [1.8, 2.5, -15.5], l: [0, 0, -33], fov: 40 }, camDur: 3 },
-        { p: { rot: 1 }, cam: { p: [-2.8, 2.7, -5], l: [0, 0, -14], fov: 40 } },
+      id: 'field', safe: [[400, 860, 1520, 1010, 0.6]], bg: 'bg-01', bgd: 0.25, p0: FIELD0, beats: [
+        { f: 'field', fdur: 3.0, cam: { p: [0, 2.3, 9.5], l: [0, 0.1, -18], fov: 40 }, camDur: 2.6, auto: 3000 },
+        { p: { thirst: { to: 1, dur: 0.9 } }, cam: { p: [1.8, 2.5, -15.5], l: [0, 0, -33], fov: 40 }, camDur: 1.6 },
+        // aim a little higher so the far "Thirst." tag stays below the running header
+        { p: { rot: { to: 1, dur: 0.9 } }, cam: { p: [-2.8, 2.7, -5], l: [0, 0.8, -14], fov: 40 }, camDur: 1.5 },
         { p: { pipe: 1 }, cam: { p: [6.5, 8.5, 1], l: [0, 0, -21], fov: 46 }, camDur: 3 }
       ]
     },
     { id: 'question', bg: 'bg-04', beats: [QUIET] },
     { id: 'damage', bg: 'bg-05', beats: [QUIET, {}, {}, {}] },
-    { id: 'gap', bg: 'bg-04', beats: [QUIET] },
+    { id: 'gap', bg: 'bg-04', bgd: 0.2, dim: 0.55, beats: [QUIET] },
     { id: 'reveal', bg: 'bg-03', beats: [QUIET] },
     {
       id: 'dig', safe: [[300, 120, 1620, 300, 0.6], [300, 680, 1620, 980, 0.5]], bg: 'bg-01', p0: { land: 1, dust: 0.3 }, beats: [
@@ -44,8 +48,8 @@
     { id: 'alert', bg: 'bg-02', beats: [QUIET] },
     { id: 'learn', safe: [[100, 120, 900, 980, 0.85]], bg: 'bg-02', beats: [{ f: 'rings', cam: { p: [5.5, 7.5, 9.5], l: [0.4, 0, 0], fov: 36, sx: 0.32 } }] },
     { id: 'pays', bg: 'bg-01', beats: [QUIET, {}, {}] },
-    { id: 'gda', bg: 'bg-01', beats: [QUIET, {}, {}, {}] },
-    { id: 'model', safe: [[100, 150, 1300, 380, 0.6], [100, 760, 1820, 1000, 0.8]], bg: 'bg-02', p0: Object.assign({}, FIELD0, { pipe: 0.25, fix: 0.5, growAuto: 1 }), beats: [{ f: 'field', cam: { p: [7.5, 4.4, 6.5], l: [-1, 0, -12], fov: 40, sx: 0.1, sy: 0.05, ap: 0 } }] },
+    { id: 'gda', bg: 'bg-01', bgd: 0.3, dim: 0.7, beats: [QUIET, {}, {}, {}] },
+    { id: 'model', safe: [[100, 140, 1300, 470, 0.75], [100, 640, 1820, 1000, 0.85]], bg: 'bg-02', bgd: 0.3, dim: 0.5, p0: Object.assign({}, FIELD0, { pipe: 0.25, fix: 0.5, growAuto: 1, dot: 0.8 }), beats: [{ f: 'field', cam: { p: [7.5, 4.4, 6.5], l: [-1, 0, -12], fov: 40, sx: 0.1, sy: 0.05, ap: 0 } }] },
     {
       id: 'afford', safe: [[100, 120, 1000, 1000, 0.85]], bg: 'bg-02', p0: { one: 0, toBars: 1, fillA: 0, fillB: 0, dust: 1 }, beats: [
         { f: 'bars', p: { fillA: { to: 1, dur: 2, delay: 0.6, lin: true }, fillB: { to: 1, dur: 2.4, delay: 2.2, lin: true } }, cam: { p: [3.4, 1.9, 10], l: [0, 2.1, 0], fov: 36, sx: 0.5, sy: -0.05 } }
@@ -67,7 +71,7 @@
       ]
     },
     {
-      id: 'close', safe: [[300, 760, 1620, 1010, 0.6], [300, 200, 1620, 420, 0.6]], bg: 'bg-01', p0: Object.assign({}, FIELD0, { rot: 0.3, pipe: 0.3, pin: 1 }), beats: [
+      id: 'close', safe: [[0, 760, 1920, 1010, 0.8], [300, 200, 1620, 420, 0.7]], bg: 'bg-01', bgd: 0.25, dim: 0.55, p0: Object.assign({}, FIELD0, { rot: 0.3, pipe: 0.3, pin: 1, dot: 0.8 }), beats: [
         { f: 'field', p: { fix: { to: 1, dur: 3 }, pin: 0.35 }, cam: { p: [2.5, 3.6, 3], l: [0, 0, -24], fov: 40 } },
         { },
         { p: { roots: { to: 1, dur: 2.5 }, pin: 0 }, cam: { p: [0.6, -1.3, -4], l: [0, -0.1, -22], fov: 48 }, camDur: 3.4 }
@@ -124,10 +128,12 @@
   let si = 0, beat = 0;
 
   function cumulative(slide, b) {
-    const out = { p: Object.assign({}, slide.p0 || {}), f: null, cam: null, camDur: null, act: null };
+    const out = { p: Object.assign({}, slide.p0 || {}), f: null, cam: null, camDur: null, act: null, dim: slide.dim, bgd: slide.bgd };
     for (let i = 0; i <= b; i++) {
       const bt = slide.beats[i] || {};
       if (bt.f) out.f = bt.f;
+      if (bt.dim != null) out.dim = bt.dim;
+      if (bt.bgd != null) out.bgd = bt.bgd;
       if (bt.cam) { out.cam = bt.cam; out.camDur = bt.camDur; }
       if (bt.act != null) out.act = bt.act;
       if (bt.p) for (const k in bt.p) out.p[k] = bt.p[k];
@@ -186,6 +192,8 @@
       if (camSpec) E.setCamera(camSpec, reduced ? 0.8 : (mode === 'back' ? 1.6 : bt.camDur != null ? bt.camDur : 2.4));
     }
     if (enteringSlide) E.markSlide(); else E.markBeat();
+    E.setDim(st.dim);
+    HP.bgLevel = st.bgd != null ? st.bgd : 1;
 
     // DOM
     const prevSlideEl = $('.slide.active');
@@ -213,11 +221,13 @@
         const fresh = animate && (b === newBeat || enteringSlide);
         const d = fresh ? (+r.dataset.d || 0) + baseDelay : 0;
         r.style.transitionDelay = d + 'ms';
+        r.style.setProperty('--d', d + 'ms'); // lets children stagger after their parent
         r.classList.add('on');
         $$('.num', r).forEach((n) => countUp(n, fresh ? d : -1));
         if (r.classList.contains('num')) countUp(r, fresh ? d : -1);
       } else if (!on && was) {
         r.style.transitionDelay = '0ms';
+        r.style.setProperty('--d', '0ms');
         r.classList.remove('on');
       }
     });
