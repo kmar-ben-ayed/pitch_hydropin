@@ -73,7 +73,7 @@
       id: 'pays', safe: [[100, 120, 900, 1000, 0.85]], bg: 'bg-01', p0: { focus: 0, twice: 0, gda: 0, dry: 0, dust: 1 }, beats: [
         { f: 'farms', cam: { p: [6.6, 5.6, 10], l: [1.1, 0, 1.2], fov: 30, sx: 0.36, ap: 0.01 } },
         { p: { focus: 1, twice: 1 } },
-        { p: { gda: 1, dry: { to: 1, dur: 2, delay: 2.6 } }, cam: { p: [11, 14, 13], l: [0, -1, -17], fov: 38, sx: 0.5 }, camDur: 3.2 }
+        { f: 'quiet', cam: { p: [0, 0.6, 10], l: [0, -0.2, -6], fov: 36 } }
       ]
     },
     { id: 'model', safe: [[100, 150, 1300, 380, 0.6], [100, 760, 1820, 1000, 0.8]], bg: 'bg-02', p0: Object.assign({}, FIELD0, { pipe: 0.25, fix: 0.5, growAuto: 1 }), beats: [{ f: 'field', cam: { p: [7.5, 4.4, 6.5], l: [-1, 0, -12], fov: 40, sx: 0.1, sy: 0.05, ap: 0 } }] },
@@ -94,7 +94,7 @@
     },
     { id: 'target', safe: [[200, 220, 1720, 400, 0.6]], bg: 'bg-02', p0: { land: 1, dust: 1 }, beats: [{ f: 'pin', cam: { p: [0, 5.4, 10.5], l: [0, 0.3, 0], fov: 38 } }] },
     { id: 'listened', safe: [[100, 140, 1100, 400, 0.6], [100, 820, 1100, 960, 0.7]], bg: 'bg-01', p0: { listen: 0, dust: 1 }, beats: [{ f: 'constellation', cam: { p: [0, 2.2, 11.5], l: [0, 0, 0], fov: 36, sx: 0.32, sy: -0.12 } }, { p: { listen: 1 } }] },
-    { id: 'sim', safe: [[100, 140, 1100, 400, 0.5], [100, 380, 660, 940, 0.8]], bg: 'bg-02', beats: [{ f: 'simgrid', cam: { p: [4, 7.4, 11.5], l: [0.2, -0.5, 0], fov: 36, sx: 0.42, sy: -0.06 } }] },
+    { id: 'sim', bg: 'bg-02', beats: [QUIET] },
     { id: 'proto', bg: 'bg-02', beats: [{ f: 'bench', cam: { p: [-0.4, 7.1, 5.8], l: [0, 0, 0.1], fov: 34, sx: -0.26, sy: -0.1 } }, {}] },
     {
       id: 'impact', safe: [[100, 150, 1100, 440, 0.5], [100, 820, 1820, 1000, 0.75]], bg: 'bg-02', p0: Object.assign({}, FIELD0, { thirst: 1, pipe: 1 }), beats: [
@@ -115,7 +115,7 @@
         { f: 'quiet', cam: { p: [0, 0.6, 10], l: [0, -0.2, -6], fov: 36 } }
       ]
     },
-    { id: 'logo', bg: 'bg-03', p0: { dust: 0.7 }, beats: [{ f: 'logo', cam: { p: [0, 0, 20], l: [0, 0, 0], fov: 35, ap: 0, sway: 0 }, camDur: 1.4 }] },
+    { id: 'logo', bg: 'bg-03', beats: [QUIET] },
     { id: 'thanks', bg: 'bg-03', p0: { drops: 0, dust: 1 }, beats: [{ f: 'water', cam: WATERCAM }] },
     { id: 'b-how', bg: 'bg-04', p0: { q: 0.6 }, beats: [QUIET] },
     { id: 'b-price', bg: 'bg-04', p0: { q: 0.6 }, beats: [QUIET] },

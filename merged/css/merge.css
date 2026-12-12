@@ -230,3 +230,63 @@ body.capture .roots-scene.on .rootpath, body.capture .roots-scene.on .plant-grow
 @media (prefers-reduced-motion: reduce) { .roots-scene .rootpath { stroke-dashoffset: 0; } .roots-scene .plant-grow { opacity: 1; } .pipe-flow { animation: none; } }
 #proto .side { right: auto; left: 128px; bottom: 56px; width: 1100px; display: flex; gap: 20px; align-items: baseline; }
 #proto .side .d { margin-top: 0; }
+
+/* ── Detect: our signal line (live dots leave the digital twin) ── */
+.signal { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+.signal text { font-family: var(--font-text); }
+.sig-reveal { transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(0); }
+.signal.on .sig-reveal { animation: sigrev 2.2s cubic-bezier(.5,0,.2,1) .2s both; }
+@keyframes sigrev { to { transform: scaleX(1); } }
+.sig-dot, .sig-late { opacity: 0; }
+.signal.on .sig-dot, .signal.on .sig-late { animation: sigfade .8s ease 2.1s both; }
+.signal.on .sig-dot { filter: drop-shadow(0 0 14px #7FE3E8); }
+@keyframes sigfade { to { opacity: 1; } }
+#detect .verb-d { top: 470px; }
+
+/* ── Pinpoint: our light running back along the pipe ── */
+.travel { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+.travel path { fill: none; stroke-linecap: round; }
+.travel__pipe { stroke: rgba(238,240,255,.08); stroke-width: 22; }
+.travel__core { stroke: rgba(238,240,255,.2); stroke-width: 2; }
+.travel__lit { stroke: var(--flow); stroke-width: 2.5; opacity: .55; }
+.travel__trail { stroke: url(#trailGrad); stroke-width: 7; filter: drop-shadow(0 0 10px #7FE3E8); }
+.travel__head { fill: var(--starlight); filter: drop-shadow(0 0 14px #7FE3E8); }
+.travel__node { fill: #0B0E2C; stroke: rgba(238,240,255,.53); stroke-width: 2; }
+.travel__pin .dot { fill: var(--flow); filter: drop-shadow(0 0 16px #7FE3E8); }
+.travel__pin .ring { fill: none; stroke: var(--flow); stroke-width: 2; opacity: 0; }
+.travel__pin.hit .ring { animation: tring 1.6s ease-out both; }
+@keyframes tring { from { r: 12; opacity: .9; } to { r: 90; opacity: 0; } }
+.travel__label { position: absolute; font: 400 28px/1 var(--font-text); color: var(--text-2); white-space: nowrap; }
+.travel__label--leak { font-family: var(--font-display); font-style: italic; font-size: 48px; color: var(--flow); }
+#pinpoint .verb-d2 { top: auto; bottom: 50px; width: 1700px; font-size: 40px; }
+
+/* ── Who pays: our planet with alert cards on the GDA click ── */
+#pays .myplanet { position: absolute; }
+.palert { position: absolute; width: 0; height: 0; }
+.palert::before { content: ''; position: absolute; left: 0; bottom: 0; width: 1px; height: var(--up); background: linear-gradient(rgba(127,227,232,0), rgba(127,227,232,.67)); }
+.palert__card { position: absolute; left: -24px; bottom: var(--up); white-space: nowrap; display: flex; align-items: center; gap: 16px; padding: 16px 24px 16px 20px;
+  border-radius: 14px; background: rgba(11,14,44,.88); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+.palert__card i { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.palert__card b { display: block; font: 500 26px/1.2 var(--font-text); }
+.palert__card span { display: block; font: 300 22px/1.3 var(--font-text); color: var(--text-2); }
+
+/* ── Simulation: our count-up sensor grid ── */
+.sgrid { position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 60px 60px; background-position: 0 20px;
+  -webkit-mask-image: radial-gradient(70% 70% at 50% 60%, #000 30%, transparent 100%); mask-image: radial-gradient(70% 70% at 50% 60%, #000 30%, transparent 100%); }
+.snet { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.snet polyline { fill: none; stroke: rgba(127,227,232,.4); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.snet.on polyline { animation: snetdraw 2.2s ease .2s both; }
+@keyframes snetdraw { to { stroke-dashoffset: 0; } }
+.snode { position: absolute; width: 360px; padding: 30px 0 0 30px; display: grid; gap: 8px; }
+.snode i { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border-radius: 50%; background: var(--flow); box-shadow: 0 0 0 9px rgba(127,227,232,.12), 0 0 24px var(--flow); }
+.snode .n { font-size: 120px; }
+.snode .d { font-size: 28px; line-height: 1.35; }
+
+/* ── Logo: our mark assembles out of the dot field ── */
+.myfield { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.logo2 { position: absolute; left: 0; right: 0; top: 640px; text-align: center; }
+.logo2__word { font-family: var(--font-display); font-weight: 300; font-variation-settings: "opsz" 72; font-size: 150px; line-height: 1; letter-spacing: -.025em; }
+.logo2__tag { margin-top: 28px; font-family: var(--font-display); font-weight: 300; font-size: 60px; color: var(--text-2); }
+body.capture .signal.on .sig-reveal, body.capture .signal.on .sig-dot, body.capture .signal.on .sig-late, body.capture .snet.on polyline { animation-duration: .01s; animation-delay: 0s; }

@@ -152,9 +152,16 @@
   const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('canvas.myplanet').forEach((c) => {
     const pl = new Planet(c), slide = c.closest('.slide');
+    // Alert cards pinned to farms on the globe (canvas units -> slide pixels)
+    slide.querySelectorAll('.palert').forEach((a) => {
+      const [lon, lat] = a.dataset.site.split(',').map(Number), pt = pl.project(lon, lat);
+      const k = c.offsetWidth / 960;
+      a.style.left = (c.offsetLeft + pt.x * k) + 'px'; a.style.top = (c.offsetTop + pt.y * k) + 'px';
+      a.style.setProperty('--up', a.dataset.up + 'px');
+    });
     let on = false;
     const frame = () => {
-      const active = slide.classList.contains('active');
+      const active = slide.classList.contains('active') && (!c.classList.contains('r') || c.classList.contains('on'));
       if (active && !on) pl.enter(performance.now() / 1000, reduced);
       on = active;
       if (active) pl.draw(performance.now() / 1000);
