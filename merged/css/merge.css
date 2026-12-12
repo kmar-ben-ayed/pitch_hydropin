@@ -390,3 +390,76 @@ body.capture .lnet-b.on .lnet-line, body.capture .lnet-b.on .lnet-node { animati
 @keyframes barshine { to { transform: translateX(100%); } }
 @keyframes keyin { to { opacity: 1; transform: none; } }
 #pays .palert { z-index: 3; }
+
+/* ── What exists: bigger table, rows cascade in one go ── */
+#gap .matrix { top: 380px; }
+#gap .matrix thead th { font-size: 26px; height: 64px; }
+#gap .matrix tbody th { font-size: 38px; }
+#gap .matrix th, #gap .matrix td { height: 96px; }
+#gap .matrix tr.hp th { font-size: 56px; }
+#gap .matrix tr.hp th, #gap .matrix tr.hp td { height: 118px; }
+#gap .matrix i { width: 22px; height: 22px; }
+
+/* ── How it works: Detect / Locate / Pinpoint ── */
+.hw-num { position: absolute; left: 128px; top: 150px; margin: 0; font: 500 34px/1 var(--font-text); color: var(--flow); letter-spacing: .04em; }
+.hw-word { position: absolute; left: 108px; top: 196px; margin: 0; font-family: var(--font-display); font-weight: 300; font-variation-settings: "opsz" 72; font-size: 230px; line-height: .9; letter-spacing: -.035em; color: var(--text); }
+.hw-word em { font-style: normal; color: var(--flow); }
+.hw-text { position: absolute; left: 128px; top: 470px; width: 740px; margin: 0; font: 300 38px/1.45 var(--font-text); color: var(--text-2); }
+.hw-text em { font-family: var(--font-display); font-style: italic; color: var(--starlight); }
+#detect .hw-text { left: 1060px; top: 236px; width: 760px; font-size: 34px; }
+#pinpoint .pin-t2 { top: 760px; }
+
+.det { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+.det-m { fill: none; stroke: #fff; stroke-width: 44; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.det.on .det-m1 { animation: hwdraw 1.8s cubic-bezier(.4,0,.2,1) .7s both; }
+.det.on .det-m2 { animation: hwdraw 2.4s cubic-bezier(.4,0,.2,1) 2.4s both; }
+.det-l { font: 500 34px var(--font-text); opacity: 0; }
+.det.on .det-l1 { animation: hwfade .7s ease .7s both; }
+.det.on .det-l2 { animation: hwfade .7s ease 2.4s both; }
+.det-bloom, .det-dot { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.det.on .det-dot { animation: hwpop .6s cubic-bezier(.2,.8,.2,1) 4.4s both; filter: drop-shadow(0 0 16px #7FE3E8); }
+.det.on .det-bloom { animation: hwbloom 2.4s ease-out 4.4s infinite; }
+.det-leak { font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: 120px; fill: var(--flow); opacity: 0; }
+.det.on .det-leak { animation: hwfade .9s ease 4.6s both; }
+
+.loc-card { position: absolute; left: 128px; width: 800px; box-sizing: border-box; display: grid; grid-template-columns: 112px 1fr; gap: 30px; align-items: center;
+  padding: 30px 36px; border-radius: 28px; background: linear-gradient(120deg, rgba(42,45,122,.45), rgba(18,22,58,.35)); border: 1px solid rgba(127,227,232,.22); }
+.loc-card h3 { margin: 0; font-family: var(--font-display); font-weight: 300; font-variation-settings: "opsz" 72; font-size: 54px; line-height: 1.05; color: var(--text); }
+.loc-k { margin: 0 0 8px; font: 500 22px/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--flow); }
+.loc-d { margin: 10px 0 0; font: 300 30px/1.35 var(--font-text); color: var(--text-2); }
+.loc-ico { width: 112px; height: 112px; }
+.loc-graph circle { animation: locnode 2.4s ease-in-out infinite; animation-delay: calc(var(--k) * .3s); transform-box: fill-box; transform-origin: center; }
+.loc-wave-p { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.loc-card.on .loc-wave-p { animation: hwdraw 1.6s ease 1.3s both; }
+.loc-flag { opacity: 0; }
+.loc-card.on .loc-flag { animation: hwfade .6s ease 2.6s both; }
+.loc-net { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+.loc-link { fill: none; stroke: rgba(127,227,232,.45); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.loc-net.on .loc-link { animation: hwdraw 1.2s ease 1.5s both; }
+.loc-hit { stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 14px #7FE3E8); }
+.loc-net.on .loc-hit { animation: hwdraw 1s ease 2.8s both; }
+.loc-bloom, .loc-dot { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.loc-net.on .loc-dot { animation: hwpop .6s ease 3.4s both; }
+.loc-net.on .loc-bloom { animation: hwbloom 2.4s ease-out 3.4s infinite; }
+.loc-t { font: 400 30px var(--font-text); fill: var(--text-2); }
+.loc-this { font-family: var(--font-display); font-style: italic; font-size: 58px; fill: var(--flow); opacity: 0; }
+.loc-net.on .loc-this { animation: hwfade .7s ease 3.6s both; }
+
+.pin-drone { opacity: 0; }
+#pinpoint.active .pin-drone { animation: hwfade .8s ease 3.4s both; }
+.travel__label--leak { font-size: 54px; }
+
+@keyframes hwdraw { to { stroke-dashoffset: 0; } }
+@keyframes hwfade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hwpop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
+@keyframes hwbloom { 0% { opacity: .8; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes locnode { 0%, 100% { opacity: .55; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.1); } }
+
+/* ── One message: our phone ── */
+.phone2-glow { position: absolute; left: 1030px; top: 60px; width: 860px; height: 960px; border-radius: 50%; background: radial-gradient(closest-side, rgba(127,227,232,.2), transparent); filter: blur(10px); }
+#alert .phone2 { left: 1250px; top: 60px; }
+.p2-hit { stroke-dasharray: 1; stroke-dashoffset: 1; }
+#alert .phone2.on .p2-hit { animation: hwdraw .9s ease 1.6s both; }
+#gap .matrix { width: 1664px; right: auto; }
+#alert .phone2 { top: 108px; }
+#alert .phone2-glow { top: 100px; }

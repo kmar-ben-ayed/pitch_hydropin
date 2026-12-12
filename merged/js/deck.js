@@ -20,39 +20,28 @@
   const SLIDES = [
     { id: 'cover', bg: 'bg-03', p0: { drops: 0, dust: 1 }, beats: [{ f: 'water', cam: WATERCAM }] },
     { id: 'ahmad', bg: 'bg-04', beats: [QUIET] },
-    { id: 'plants', bg: 'bg-04', beats: [QUIET, {}, {}] },
-    { id: 'crack', bg: 'bg-04', beats: [QUIET] },
+    {
+      id: 'field', safe: [[400, 860, 1520, 1010, 0.6]], bg: 'bg-01', p0: FIELD0, beats: [
+        { f: 'field', fdur: 3.0, cam: { p: [0, 2.3, 9.5], l: [0, 0.1, -18], fov: 40 }, camDur: 3.2, auto: 3800 },
+        { p: { thirst: 1 }, cam: { p: [1.8, 2.5, -15.5], l: [0, 0, -33], fov: 40 }, camDur: 3 },
+        { p: { rot: 1 }, cam: { p: [-2.8, 2.7, -5], l: [0, 0, -14], fov: 40 } },
+        { p: { pipe: 1 }, cam: { p: [6.5, 8.5, 1], l: [0, 0, -21], fov: 46 }, camDur: 3 }
+      ]
+    },
     { id: 'question', bg: 'bg-04', beats: [QUIET] },
     { id: 'damage', bg: 'bg-05', beats: [QUIET, {}, {}, {}] },
-    { id: 'thirty', bg: 'bg-05', beats: [QUIET] },
-    { id: 'quote', bg: 'bg-04', beats: [QUIET] },
+    { id: 'gap', bg: 'bg-04', beats: [QUIET] },
+    { id: 'reveal', bg: 'bg-03', beats: [QUIET] },
     {
       id: 'dig', safe: [[300, 120, 1620, 300, 0.6], [300, 680, 1620, 980, 0.5]], bg: 'bg-01', p0: { land: 1, dust: 0.3 }, beats: [
         QUIET,
         { f: 'pin', cam: { p: [0, 5.4, 10.5], l: [0, 0.3, 0], fov: 38 }, camDur: 2.4 }
       ]
     },
-    {
-      id: 'detect', safe: [[100, 120, 860, 960, 0.85]], bg: 'bg-02', p0: NET0, beats: [
-        { f: 'network', cam: { p: [13.5, 14, 19], l: [0.75, 0.8, -1.65], fov: 36, sx: 0.42, orbit: 1 } },
-        { p: { twin: 1, detect: 1, leak: 1 }, cam: { p: [17, 8.5, 17.5], l: [0.75, 2.4, -1.65], fov: 36, sx: 0.42, orbit: 1 } }
-      ]
-    },
-    {
-      id: 'locate', safe: [[100, 120, 860, 960, 0.85]], bg: 'bg-02', p0: Object.assign({}, NET0, { detect: 1, leak: 1 }), beats: [
-        { f: 'network', p: { twin: 0, locate: 1 }, cam: { p: [12, 15, 16], l: [1.2, 0.4, -2.2], fov: 36, sx: 0.42 } }
-      ]
-    },
-    {
-      id: 'pinpoint', safe: [[100, 120, 860, 960, 0.85]], bg: 'bg-02', p0: Object.assign({}, NET0, { detect: 1, leak: 1, locate: 1 }), beats: [
-        { f: 'network', p: { pulse: 1, pin: { to: 1, dur: 1.2, delay: 2.2 }, drone: { to: 1, dur: 0.8, delay: 1.2 } }, cam: { p: [11.5, 11, 12.5], l: [2.4, 0.2, -2.4], fov: 36, sx: 0.42 } }
-      ]
-    },
-    {
-      id: 'alert', bg: 'bg-02', p0: NET0, beats: [
-        { f: 'network', p: { leak: 1, pin: 1, dot: 3.2, grid: 0, locate: 0, pulse: 0, drone: 0, twin: 0, detect: 0 }, cam: { top: { cx: 0.75, cz: -1.65, px: [1440, 482], ppu: 18.5 }, fov: 35, ap: 0, sway: 0 }, camDur: 2.8 }
-      ]
-    },
+    { id: 'detect', bg: 'bg-02', beats: [QUIET] },
+    { id: 'locate', bg: 'bg-02', beats: [QUIET] },
+    { id: 'pinpoint', bg: 'bg-02', beats: [QUIET] },
+    { id: 'alert', bg: 'bg-02', beats: [QUIET] },
     { id: 'learn', safe: [[100, 120, 900, 980, 0.85]], bg: 'bg-02', beats: [{ f: 'rings', cam: { p: [5.5, 7.5, 9.5], l: [0.4, 0, 0], fov: 36, sx: 0.32 } }] },
     {
       id: 'pays', safe: [[100, 120, 900, 1000, 0.85]], bg: 'bg-01', p0: { focus: 0, twice: 0, gda: 0, dry: 0, dust: 1 }, beats: [
@@ -232,7 +221,7 @@
     if (slide.id === 'proto') {
       if (hasVideo && enteringSlide) { try { clip.currentTime = 0; clip.play(); } catch (e) { /* ignore */ } }
     } else if (!clip.paused) clip.pause();
-    if (slide.id === 'logo') el.classList.toggle('play', true);
+    if (slide.id === 'logo' || slide.id === 'reveal') el.classList.toggle('play', true);
     si = newSi; beat = newBeat;
     if (!CAPTURE) history.replaceState(null, '', '#' + (si + 1) + (beat ? '.' + beat : ''));
     broadcast();

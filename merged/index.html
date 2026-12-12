@@ -37,6 +37,13 @@
     <img class="ahmad-man r" data-b="0" data-d="1100" src="kit/ahmad/ahmad.png" alt="Ahmad, a Tunisian farmer in a straw hat, leaning on a hoe and holding a seedling">
   </section>
 
+  <section class="slide" id="field" data-chapter="1">
+    <p class="lbl r" data-b="0">i. Ahmad’s field</p>
+    <div class="anc r" data-anchor="thirst" data-b="1" data-out="3"><p class="tag-big">Thirst.</p><p class="tag-sub">The far end of the field</p></div>
+    <div class="anc r" data-anchor="rot" data-b="2" data-out="3"><p class="tag-big">Rot.</p><p class="tag-sub">The middle of the field</p></div>
+    <p class="low-line r" data-b="3">Same field. Same <em>pipe.</em></p>
+  </section>
+
   <section class="slide" id="plants" data-chapter="1">
     <div class="glow" style="left:0;top:20%;width:55%;height:90%;background:radial-gradient(closest-side,#1F8A9A44,transparent)"></div>
     <div class="glow" style="right:0;top:20%;width:50%;height:90%;background:radial-gradient(closest-side,#F2B8A21a,transparent)"></div>
@@ -90,6 +97,29 @@
     <p class="dmg-tag r" data-b="2" style="top:900px;width:1000px">Below, a cracked joint, out of sight.</p>
   </section>
 
+  <section class="slide" id="gap" data-chapter="3">
+    <p class="lbl r" data-b="0">iii. What exists</p>
+    <h2 class="ttl r" data-b="0" data-d="120">Only HydroPin says <em>where.</em></h2>
+    <table class="matrix" aria-label="What existing tools can do">
+      <thead class="r" data-b="0" data-d="400"><tr><th></th><th>Sees water is lost</th><th>Says where</th><th>Made for farm lines</th></tr></thead>
+      <tbody>
+        <tr class="r" data-b="0" data-d="700"><th>Smart irrigation</th><td><i class="no">No</i></td><td><i class="no">No</i></td><td><i class="yes">Yes</i></td></tr>
+        <tr class="r" data-b="0" data-d="900"><th>Flow alarms</th><td><i class="yes">Yes</i></td><td><i class="no">No</i></td><td><i class="yes">Yes</i></td></tr>
+        <tr class="r" data-b="0" data-d="1100"><th>Utility leak detection</th><td><i class="yes">Yes</i></td><td><i class="yes">Yes</i></td><td><i class="no">No</i></td></tr>
+        <tr class="r" data-b="0" data-d="1300"><th>Tunisian agritech at SIAT 2026</th><td><i class="no">No</i></td><td><i class="no">No</i></td><td><i class="yes">Yes</i></td></tr>
+        <tr class="r hp" data-b="0" data-d="2000"><th>HydroPin</th><td><i class="pin">Yes</i></td><td><i class="pin">Yes</i></td><td><i class="pin">Yes</i></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="slide" id="reveal" data-chapter="4">
+    <canvas class="myfield" data-logo="320,40,1.25" data-assemble data-nobg aria-hidden="true"></canvas>
+    <div class="logo2">
+      <p class="logo2__word r" data-b="0" data-d="1900">Hydro<em>Pin</em></p>
+      <p class="logo2__tag r" data-b="0" data-d="2600">Every drop, <em>pinned.</em></p>
+    </div>
+  </section>
+
   <section class="slide" id="thirty" data-chapter="2">
     <p class="lbl dawn r" data-b="0">ii. The problem</p>
     <p class="pct r" data-b="0" data-d="150"><span class="num" data-count="30" data-suffix="%">30%</span></p>
@@ -114,45 +144,102 @@
 
   <section class="slide" id="detect" data-chapter="4">
     <p class="lbl r" data-b="0">iv. HydroPin · How it works</p>
-    <p class="verb-n r" data-b="0" data-d="100">01 of 03</p>
-    <h2 class="verb-w r" data-b="0" data-d="200">Detect<em>.</em></h2>
-    <p class="verb-d r" data-b="1">Pressure and flow, compared all day with a <em>digital twin</em> that knows what normal looks like.</p>
-    <div class="anc r tiny" data-anchor="pump" data-b="0" data-out="1" data-align="left">Pump · flow meter</div>
+    <p class="hw-num r" data-b="0" data-d="100">01</p>
+    <h2 class="hw-word r" data-b="0" data-d="150">Detect<em>.</em></h2>
+    <p class="hw-text r" data-b="0" data-d="500">Pressure sensors on the pipes and a flow meter at the pump, compared all day with a <em>digital twin</em>: a virtual copy of the farm that knows what normal looks like.</p>
+    <svg class="det r" data-b="0" viewBox="0 0 1920 1080" aria-hidden="true">
+      <defs>
+        <mask id="detM1" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path class="det-m det-m1" pathLength="1" d="M128 600C500 584 800 616 1100 600S1600 590 1792 600"/></mask>
+        <mask id="detM2" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path class="det-m det-m2" pathLength="1" d="M128 634C500 618 800 650 1100 634S1220 628 1250 634L1280 880C1450 888 1620 884 1792 890"/></mask>
+      </defs>
+      <path mask="url(#detM1)" fill="none" stroke="#B7A8FF" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 18" d="M128 600C500 584 800 616 1100 600S1600 590 1792 600"/>
+      <path mask="url(#detM2)" fill="none" stroke="#7FE3E8" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 21" d="M128 634C500 618 800 650 1100 634S1220 628 1250 634L1280 880C1450 888 1620 884 1792 890" style="filter:drop-shadow(0 0 6px rgba(127,227,232,.5))"/>
+      <text class="det-l det-l1" x="128" y="562" fill="#B7A8FF">digital twin</text>
+      <text class="det-l det-l2" x="128" y="700" fill="#7FE3E8">sensors, live</text>
+      <circle class="det-bloom" cx="1280" cy="880" r="66" fill="none" stroke="#7FE3E8" stroke-width="2" opacity=".5"/>
+      <circle class="det-bloom" cx="1280" cy="880" r="36" fill="none" stroke="#7FE3E8" stroke-width="2" style="animation-delay:4.5s"/>
+      <circle class="det-dot" cx="1280" cy="880" r="15" fill="#7FE3E8"/>
+      <text class="det-leak" x="1340" y="820">a leak.</text>
+    </svg>
   </section>
 
   <section class="slide" id="locate" data-chapter="4">
     <p class="lbl r" data-b="0">iv. HydroPin · How it works</p>
-    <p class="verb-n r" data-b="0" data-d="100">02 of 03</p>
-    <h2 class="verb-w r" data-b="0" data-d="200">Locate<em>.</em></h2>
-    <ol class="verb-list">
-      <li class="r" data-b="0" data-d="700"><b>A graph neural network</b> sees the farm as a web of connected pipes.</li>
-      <li class="r" data-b="0" data-d="1100"><b>A pattern model</b> learns the healthy pressure and flags what breaks it.</li>
-      <li class="r" data-b="0" data-d="1500"><b>One decision.</b> One bad reading never sends a farmer out for nothing.</li>
-    </ol>
+    <p class="hw-num r" data-b="0" data-d="100">02</p>
+    <h2 class="hw-word r" data-b="0" data-d="150">Locate<em>.</em></h2>
+    <div class="loc-card r" data-b="0" data-d="600" style="top:440px">
+      <svg class="loc-ico loc-graph" viewBox="0 0 120 120" aria-hidden="true">
+        <g stroke="#7FE3E8" stroke-opacity=".55" stroke-width="2.5" fill="none"><path d="M24 26L60 58L98 22M60 58L26 96M60 58L94 94M24 26L26 96M98 22L94 94"/></g>
+        <g fill="#7FE3E8"><circle style="--k:0" cx="24" cy="26" r="8"/><circle style="--k:1" cx="98" cy="22" r="8"/><circle style="--k:2" cx="60" cy="58" r="11"/><circle style="--k:3" cx="26" cy="96" r="8"/><circle style="--k:4" cx="94" cy="94" r="8"/></g>
+      </svg>
+      <div><p class="loc-k">Model A</p><h3>Graph neural network</h3><p class="loc-d">Sees the farm as a web of connected pipes.</p></div>
+    </div>
+    <div class="loc-card r" data-b="0" data-d="1000" style="top:690px">
+      <svg class="loc-ico loc-wave" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M6 64H114" stroke="#B7A8FF" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 6" fill="none"/>
+        <path class="loc-wave-p" pathLength="1" d="M6 64C16 56 24 72 34 64S50 56 58 64L66 30L74 100L82 64C92 56 102 72 114 64" stroke="#7FE3E8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="70" cy="64" r="16" fill="none" stroke="#F2B8A2" stroke-width="2.5" class="loc-flag"/>
+      </svg>
+      <div><p class="loc-k">Model B</p><h3>Pattern model</h3><p class="loc-d">Learns the healthy pressure and flags what breaks it.</p></div>
+    </div>
+    <svg class="loc-net r" data-b="0" data-d="200" viewBox="0 0 1920 1080" aria-hidden="true">
+      <path class="loc-link" pathLength="1" d="M928 540C1060 540 1120 700 1236 732"/>
+      <path class="loc-link" pathLength="1" d="M928 790C1060 790 1140 760 1236 746" style="animation-delay:1.9s"/>
+      <g fill="none" stroke="#EEF0FF" stroke-opacity=".2" stroke-width="12" stroke-linecap="round"><path d="M1440 940V200M1080 300H1800M1080 520H1800M1080 740H1800"/></g>
+      <g fill="none" stroke="#EEF0FF" stroke-opacity=".47" stroke-width="2.5" stroke-linecap="round"><path d="M1440 940V200M1080 300H1800M1080 520H1800M1080 740H1800"/></g>
+      <path class="loc-hit" pathLength="1" stroke="#7FE3E8" stroke-width="10" stroke-linecap="round" fill="none" d="M1440 740H1080"/>
+      <g fill="#070A1F" stroke="#7FE3E8" stroke-width="3.5">
+        <circle cx="1440" cy="300" r="14"/><circle cx="1440" cy="520" r="14"/><circle cx="1440" cy="740" r="14"/><circle cx="1080" cy="520" r="14"/><circle cx="1800" cy="300" r="14"/><circle cx="1080" cy="740" r="14"/><circle cx="1800" cy="740" r="14"/>
+      </g>
+      <circle class="loc-bloom" cx="1250" cy="740" r="44" fill="none" stroke="#7FE3E8" stroke-width="2.5"/>
+      <circle class="loc-dot" cx="1250" cy="740" r="13" fill="#7FE3E8"/>
+      <path d="M1440 940l-20 34h40Z" fill="#EEF0FF" fill-opacity=".4"/>
+      <text x="1476" y="972" class="loc-t">pump</text>
+      <text x="1800" y="256" class="loc-t" text-anchor="middle">sensor</text>
+      <text class="loc-this" x="1170" y="836">this pipe</text>
+    </svg>
   </section>
 
   <section class="slide" id="pinpoint" data-chapter="4">
     <p class="lbl r" data-b="0">iv. HydroPin · How it works</p>
-    <p class="verb-n r" data-b="0" data-d="100">03 of 03</p>
-    <h2 class="verb-w r" data-b="0" data-d="200">Pinpoint<em>.</em></h2>
-    <p class="verb-d r" data-b="0" data-d="700">A short pressure pulse runs through the water. Its echo, <em>like sonar</em>, narrows the leak to a few metres.</p>
-    <p class="verb-d2 r" data-b="0" data-d="2000">Where regulations allow, a drone confirms the spot.</p>
+    <p class="hw-num r" data-b="0" data-d="100">03</p>
+    <h2 class="hw-word r" data-b="0" data-d="150">Pinpoint<em>.</em></h2>
+    <p class="hw-text r" data-b="0" data-d="500">A short pressure pulse runs through the water. Its echo, <em>like sonar</em>, narrows the leak down to a few metres.</p>
+    <p class="hw-text pin-t2 r" data-b="0" data-d="3600">Where regulations allow, a <em>drone</em> confirms the spot.</p>
+    <svg class="travel" viewBox="0 0 1920 1080" aria-hidden="true" data-stop=".58">
+      <defs><linearGradient id="trailGrad" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#B7A8FF" stop-opacity="0"/><stop offset="1" stop-color="#7FE3E8"/></linearGradient></defs>
+      <path class="travel__pipe" d="M1800 330C1620 330 1600 560 1420 560S1180 840 980 860"/>
+      <path class="travel__core" d="M1800 330C1620 330 1600 560 1420 560S1180 840 980 860"/>
+      <path class="travel__lit" d="M1800 330C1620 330 1600 560 1420 560S1180 840 980 860"/>
+      <path class="travel__trail" d="M1800 330C1620 330 1600 560 1420 560S1180 840 980 860"/>
+      <circle class="travel__head" r="9"/>
+      <g class="travel__pin"><circle class="ring" r="18"/><circle class="ring" r="18" style="animation-delay:.35s"/><circle class="ring" r="18" style="animation-delay:.7s"/><circle class="dot" r="11"/></g>
+      <rect x="1788" y="318" width="24" height="24" rx="4" class="travel__node"/>
+      <g class="pin-drone">
+        <path d="M1305 440V570" stroke="#B7A8FF" stroke-width="2" stroke-dasharray="6 8"/>
+        <g transform="translate(1305 410) scale(1.3)" fill="none" stroke="#B7A8FF" stroke-width="2.5" stroke-linecap="round"><rect x="-22" y="-9" width="44" height="18" rx="6"/><path d="M-22 -4L-44 -18M22 -4L44 -18"/><ellipse cx="-50" cy="-22" rx="20" ry="4"/><ellipse cx="50" cy="-22" rx="20" ry="4"/></g>
+        <text x="1390" y="420" fill="#B7A8FF" font-size="32" font-family="Hanken Grotesk, sans-serif">drone check</text>
+      </g>
+    </svg>
+    <div class="travel__label" style="left:1610px;top:250px">pulse and echo</div>
+    <div class="travel__label travel__label--leak">a few metres</div>
   </section>
 
   <section class="slide" id="alert" data-chapter="4">
     <p class="lbl r" data-b="0">iv. HydroPin · The alert</p>
     <h2 class="big3 r" data-b="0" data-d="120">One message.<br>One <em>pin.</em><br>One place to dig.</h2>
-    <div class="phone r" data-b="0" data-d="900" style="left:1230px;top:104px">
-      <div class="ph-screen"></div>
-      <div class="ph-status"><span>06:42</span><span class="ph-icons"><i></i><i></i><i></i></span></div>
-      <div class="ph-head"><img src="kit/logo/hydropin-mark.svg" alt=""><div><b>HydroPin</b><small>Farm alerts</small></div></div>
-      <div class="ph-day">Today</div>
-      <div class="ph-bubble">
-        <div class="ph-map" aria-label="Map of the farm with one pin"></div>
-        <p>Leak on branch 3. Dig at the pin.</p>
-        <span class="ph-ts">06:42</span>
+    <div class="phone2-glow r" data-b="0" data-d="700"></div>
+    <div class="phone2 r" data-b="0" data-d="900">
+      <div class="p2-screen">
+        <div class="p2-app"><svg viewBox="0 34 256 180"><path fill="#EEF0FF" d="M36 41A11 11 0 0 0 36 63H220A11 11 0 0 0 220 41ZM114.67 52L76.03 108.39A63 63 0 1 0 179.97 108.39L141.33 52ZM128 71.46L161.82 120.83A41 41 0 1 1 94.18 120.83Z"/><path fill="#7FE3E8" d="M109 144A19 19 0 1 0 147 144A19 19 0 1 0 109 144Z"/></svg>HydroPin · WhatsApp</div>
+        <div class="p2-msg">
+          <div class="p2-t">Leak found, sector 3</div>
+          <div class="p2-x">Lateral 2, about 40 m from the valve. Dig here:</div>
+          <div class="p2-map"><svg viewBox="0 0 300 230"><g stroke="#EEF0FF55" stroke-width="3" fill="none" stroke-linecap="round"><path d="M150 220V20M40 60H260M40 120H260M40 180H260"/></g><path class="p2-hit" pathLength="1" d="M150 180H40" stroke="#7FE3E8" stroke-width="4" fill="none"/><circle cx="92" cy="180" r="16" fill="none" stroke="#7FE3E8" stroke-width="2" class="pin-pulse"/><circle cx="92" cy="180" r="7" fill="#7FE3E8"/></svg></div>
+          <div class="p2-btns"><span>Leak confirmed</span><span>Not a leak</span></div>
+        </div>
       </div>
-      <div class="ph-chips"><span>Take me there</span><span>It’s fixed</span><span>Not a leak</span></div>
+      <div class="p2-bar"></div>
     </div>
   </section>
 

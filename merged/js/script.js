@@ -27,8 +27,14 @@
     crack: [
       [['E', 'Somewhere under the mulch, a joint had cracked. But Ahmad walked his rows for TWO days to find it.']]
     ],
+    field: [
+      [['—', 'The field builds in. Let it land, then speak.']],
+      [['E', 'Three weeks into the season, at the far end of the field, the leaves turn yellow. Thirst.']],
+      [['H', 'In the middle, the soil never dries. The roots rot in the mud.']],
+      [['E', 'Dying of thirst…'], ['H', '…and drowning.'], ['E', 'In the same field,'], ['H', 'from the same pipe.']]
+    ],
     question: [
-      [['H', 'Honourable jury, distinguished guests, this is the question we came here to answer:'], ['E + H', 'where did the water go?']]
+      [['E', 'Somewhere under the mulch, a joint had cracked. But Ahmad walked his rows for TWO days to find it.'], ['H', 'Honourable jury, distinguished guests, this is the question we came here to answer:'], ['E + H', 'where did the water go?']]
     ],
     damage: [
       [['H', 'Ahmad isn’t unlucky. On most farms, a leak is found by the damage it does, or… by chance.']],
@@ -38,13 +44,14 @@
     ],
     thirty: [[['E', 'Nationally, about 30% of the water in irrigation pipes is estimated to be lost on the way.']]],
     quote: [[['H', 'As a hydrology professor at INAT told us: farmers know water is being lost. They just don’t know where.']]],
+    gap: [[['E', 'Smart irrigation assumes the pipes are tight. Flow alarms say water is being lost, not where. Utility leak detection is built for metal city pipes.'], ['H', 'And at SIAT 2026, none of the Tunisian agritech companies we met detects or locates leaks on a farm.']]],
+    reveal: [[['E', 'So… we built HydroPin.']]],
     dig: [
-      [['E', 'So… we built HydroPin. Not a system that says “something is wrong”…']],
+      [['E', 'Not a system that says “something is wrong”…']],
       [['H', '…a system that says “dig here”.']]
     ],
     detect: [
-      [['E', 'Three steps, three verbs.']],
-      [['E', 'Detect. Sensors on the pipes and a flow meter at the pump are compared, all day, with a digital twin: a virtual copy of the farm that knows what normal looks like.']]
+      [['E', 'Three steps, three verbs.'], ['E', 'Detect. Sensors on the pipes and a flow meter at the pump are compared, all day, with a digital twin: a virtual copy of the farm that knows what normal looks like.']]
     ],
     locate: [[['H', 'Locate. Two AI models read those signals: a graph neural network that sees the farm as a web of connected pipes, and a model that learns its healthy pressure pattern and flags what breaks it. Their answers are combined into one decision, so a single bad reading never sends a farmer out for nothing.']]],
     pinpoint: [[['E', 'Pinpoint. A short pressure pulse runs through the water, and its echo, like sonar, narrows the leak down to a few metres. Where regulations allow, a drone confirms the spot.']]],
