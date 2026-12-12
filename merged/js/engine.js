@@ -196,6 +196,8 @@
   function snapshot() {
     P0.set(pos); C0.set(col); S0.set(siz); A0.set(alp); K0.set(sof);
   }
+  const FADE = true;
+  let THIN = null;
   function setFormation(name, opts) {
     const f = F[name];
     if (!f) { console.warn('no formation', name); return; }
@@ -205,13 +207,13 @@
     const prev = cur;
     cur = f;
     trStart = now();
-    trDur = (opts && opts.dur) || f.trDur || 1.9;
+    trDur = FADE ? 1.1 : (opts && opts.dur) || f.trDur || 1.9;
     const spread = (opts && opts.spread != null) ? opts.spread : (f.spread != null ? f.spread : 0.9);
     trMax = 0;
     for (let i = 0; i < N; i++) {
       const k = PERM[(i + f.off) % N];
-      let d = RND[i * 8 + 7] * spread;
-      if (f.delay && k < f.count) d = f.delay(k, i);
+      let d = FADE ? RND[i * 8 + 7] * 0.25 : RND[i * 8 + 7] * spread;
+      if (!FADE && f.delay && k < f.count) d = f.delay(k, i);
       DLY[i] = d;
       if (d > trMax) trMax = d;
     }
@@ -327,12 +329,21 @@
     p.t = t; p.tBeat = t - beatStart; p.tSlide = t - slideStart;
     HP.camPos = camera.position;
     if (cur.frame) cur.frame(t, p);
+    if (!THIN) { THIN = new Uint8Array(N); for (let q = 0; q < N; q++) THIN[q] = RND[q * 8 + 6] < 0.4 ? 1 : 0; }
     const inTr = trStart >= 0;
     const f = cur, cnt = f.count, off = f.off;
     for (let i = 0; i < N; i++) {
       const k = PERM[(i + off) % N];
       if (k < cnt) f.eval(k, t, p, o, i); else dust(i, t, p, o);
-      if (inTr) {
+      if (inTr && FADE) {
+        // merged deck: no flying dots between slides, the old picture fades out, the new one fades in
+        const e = Math.max(0, (t - trStart - DLY[i]) / trDur);
+        if (e < 0.5) {
+          const j = i * 3;
+          o.x = P0[j]; o.y = P0[j + 1]; o.z = P0[j + 2]; o.r = C0[j]; o.g = C0[j + 1]; o.b = C0[j + 2];
+          o.s = S0[i]; o.k = K0[i]; o.a = A0[i] * (1 - e * 2);
+        } else if (e < 1) o.a *= (e - 0.5) * 2;
+      } else if (inTr) {
         let e = (t - trStart - DLY[i]) / trDur;
         if (e < 1) {
           e = e < 0 ? 0 : easeIO(e);
@@ -351,6 +362,7 @@
           o.k = Math.max(K0[i] + (o.k - K0[i]) * e, m * 0.8);
         }
       }
+      if (THIN[i] && o.k < 0.25 && o.s < 0.065) o.a = 0; // merged deck: about 40% fewer dots
       if (blackout < 1) o.a *= blackout;
       write(i, o);
     }

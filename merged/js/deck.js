@@ -43,50 +43,37 @@
     { id: 'pinpoint', bg: 'bg-02', beats: [QUIET] },
     { id: 'alert', bg: 'bg-02', beats: [QUIET] },
     { id: 'learn', safe: [[100, 120, 900, 980, 0.85]], bg: 'bg-02', beats: [{ f: 'rings', cam: { p: [5.5, 7.5, 9.5], l: [0.4, 0, 0], fov: 36, sx: 0.32 } }] },
-    {
-      id: 'pays', safe: [[100, 120, 900, 1000, 0.85]], bg: 'bg-01', p0: { focus: 0, twice: 0, gda: 0, dry: 0, dust: 1 }, beats: [
-        { f: 'farms', cam: { p: [6.6, 5.6, 10], l: [1.1, 0, 1.2], fov: 30, sx: 0.36, ap: 0.01 } },
-        { p: { focus: 1, twice: 1 } },
-        { f: 'quiet', cam: { p: [0, 0.6, 10], l: [0, -0.2, -6], fov: 36 } }
-      ]
-    },
+    { id: 'pays', bg: 'bg-01', beats: [QUIET, {}, {}] },
+    { id: 'gda', bg: 'bg-01', beats: [QUIET, {}, {}, {}] },
     { id: 'model', safe: [[100, 150, 1300, 380, 0.6], [100, 760, 1820, 1000, 0.8]], bg: 'bg-02', p0: Object.assign({}, FIELD0, { pipe: 0.25, fix: 0.5, growAuto: 1 }), beats: [{ f: 'field', cam: { p: [7.5, 4.4, 6.5], l: [-1, 0, -12], fov: 40, sx: 0.1, sy: 0.05, ap: 0 } }] },
     {
-      id: 'afford', safe: [[100, 120, 1000, 1000, 0.85]], bg: 'bg-02', p0: { one: 0, toBars: 0, fillA: 0, fillB: 0, dust: 1 }, beats: [
-        { f: 'bars', p: { one: { to: 1, dur: 1.2, delay: 0.6 } }, cam: { p: [1.6, 1.2, 4.2], l: [0, 0.3, 0], fov: 36, sx: 0.32 } },
-        { p: { toBars: { to: 1, dur: 1.6 }, fillA: { to: 1, dur: 2.1, delay: 0.2, lin: true }, fillB: { to: 1, dur: 2.4, delay: 2.0, lin: true } }, cam: { p: [4.6, 2.4, 13], l: [0, 3.2, 0], fov: 36, sx: 0.5, sy: -0.05 }, camDur: 2.6 }
+      id: 'afford', safe: [[100, 120, 1000, 1000, 0.85]], bg: 'bg-02', p0: { one: 0, toBars: 1, fillA: 0, fillB: 0, dust: 1 }, beats: [
+        { f: 'bars', p: { fillA: { to: 1, dur: 2, delay: 0.6, lin: true }, fillB: { to: 1, dur: 2.4, delay: 2.2, lin: true } }, cam: { p: [3.4, 1.9, 10], l: [0, 2.1, 0], fov: 36, sx: 0.5, sy: -0.05 } },
+        {}
       ]
     },
-    { id: 'payback', safe: [[100, 120, 1820, 1000, 0.7]], bg: 'bg-01', beats: [QUIET, {}] },
+    { id: 'payback', bg: 'bg-01', beats: [QUIET, {}] },
+    { id: 'returns', bg: 'bg-02', beats: [QUIET, {}] },
+    { id: 'grow', bg: 'bg-01', beats: [QUIET, {}] },
     { id: 'cut', safe: [[100, 120, 1000, 900, 0.85], [100, 900, 1820, 1040, 0.85]], bg: 'bg-05', p0: { split: 0, dust: 1 }, beats: [{ f: 'split', cam: { p: [4.3, 3.1, 6.7], l: [0, 1.1, 0], fov: 36, sx: 0.3, sy: 0.04, orbit: 1 } }, { p: { split: { to: 1, dur: 2.4 } } }] },
-    {
-      id: 'plan', safe: [[100, 140, 1000, 300, 0.5], [100, 380, 800, 940, 0.8]], bg: 'bg-02', beats: [
-        { f: 'meter', cam: { p: [2.2, 2.2, 8.6], l: [0.9, -0.3, 0], fov: 36, sx: 0.42 }, act: 0 },
-        { f: 'chain', cam: { p: [0, 4.2, 8.5], l: [0, -0.2, -0.6], fov: 36, sx: 0.38 }, act: 1 },
-        { f: 'grid97', cam: { p: [0, 6.4, 8.6], l: [0, -0.4, 0.2], fov: 36, sx: 0.42, sy: -0.06 }, act: 2 }
-      ]
-    },
-    { id: 'target', safe: [[200, 220, 1720, 400, 0.6]], bg: 'bg-02', p0: { land: 1, dust: 1 }, beats: [{ f: 'pin', cam: { p: [0, 5.4, 10.5], l: [0, 0.3, 0], fov: 38 } }] },
+    { id: 'plan', safe: [[100, 140, 1000, 300, 0.5], [100, 380, 900, 1000, 0.8]], bg: 'bg-02', beats: [{ f: 'meter', cam: { p: [2.2, 2.2, 8.6], l: [0.9, -0.3, 0], fov: 36, sx: 0.42, sy: -0.3 } }] },
+    { id: 'rebuilt', safe: [[100, 140, 1000, 300, 0.5], [100, 380, 900, 1000, 0.8]], bg: 'bg-02', beats: [QUIET, {}] },
+    { id: 'target', bg: 'bg-02', beats: [QUIET] },
     { id: 'listened', bg: 'bg-01', beats: [QUIET, {}] },
     { id: 'sim', bg: 'bg-02', beats: [QUIET] },
-    { id: 'proto', bg: 'bg-02', beats: [{ f: 'bench', cam: { p: [-0.4, 7.1, 5.8], l: [0, 0, 0.1], fov: 34, sx: -0.26, sy: -0.1 } }, {}] },
-    {
-      id: 'impact', safe: [[100, 150, 1100, 440, 0.5], [100, 820, 1820, 1000, 0.75]], bg: 'bg-02', p0: Object.assign({}, FIELD0, { thirst: 1, pipe: 1 }), beats: [
-        { f: 'field', cam: { p: [1.4, 1.9, -9], l: [0, 0, -36], fov: 38 } },
-        { p: { fix: { to: 1, dur: 3.5 } }, cam: { p: [2.4, 2.8, -17], l: [0, 0, -37], fov: 40 }, camDur: 4 }
-      ]
-    },
+    { id: 'proto', bg: 'bg-02', beats: [QUIET] },
     { id: 'sdgs', bg: 'bg-06', beats: [QUIET, {}, {}] },
+    { id: 'back', bg: 'bg-04', beats: [QUIET] },
     {
       id: 'phone', safe: [[100, 120, 1180, 1000, 0.8]], bg: 'bg-01', p0: Object.assign({}, FIELD0, { rot: 0.3, pipe: 0.3 }), beats: [
         { f: 'field', p: { pin: { to: 1, dur: 1, delay: 1.2 } }, cam: { p: [0, 2.3, 9.5], l: [0, 0.1, -18], fov: 40 } }
       ]
     },
     {
-      id: 'close', safe: [[300, 760, 1620, 1010, 0.6]], bg: 'bg-01', p0: Object.assign({}, FIELD0, { rot: 0.3, pipe: 0.3, pin: 1 }), beats: [
+      id: 'close', safe: [[300, 760, 1620, 1010, 0.6], [300, 200, 1620, 420, 0.6]], bg: 'bg-01', p0: Object.assign({}, FIELD0, { rot: 0.3, pipe: 0.3, pin: 1 }), beats: [
         { f: 'field', p: { fix: { to: 1, dur: 3 }, pin: 0.35 }, cam: { p: [2.5, 3.6, 3], l: [0, 0, -24], fov: 40 } },
         { },
-        { f: 'quiet', cam: { p: [0, 0.6, 10], l: [0, -0.2, -6], fov: 36 } }
+        { p: { roots: { to: 1, dur: 2.5 }, pin: 0 }, cam: { p: [0.6, -1.3, -4], l: [0, -0.1, -22], fov: 48 }, camDur: 3.4 }
       ]
     },
     { id: 'logo', bg: 'bg-03', beats: [QUIET] },
@@ -192,6 +179,10 @@
       prevSlideEl.classList.remove('active');
       const pe = prevSlideEl;
       setTimeout(() => { if (!pe.classList.contains('active')) { pe.classList.remove('gone'); $$('.r', pe).forEach((r) => r.classList.remove('on')); } }, 700);
+    }
+    if (prevSlideEl && prevSlideEl.id === 'back' && slide.id === 'phone' && mode !== 'back') {
+      prevSlideEl.classList.add('swipe-out'); el.classList.add('swipe-in');
+      setTimeout(() => { prevSlideEl.classList.remove('swipe-out'); el.classList.remove('swipe-in'); }, 900);
     }
     el.classList.add('active');
     el.classList.remove('gone');
@@ -374,7 +365,6 @@
   setInterval(broadcast, 1000);
 
   /* ---------------- per-frame DOM: anchors, app state ---------------- */
-  const appState = $('#appState'), appNote = $('#appNote'), appPin = $('#appPin');
   const loopItems = $$('#loopList li');
   let lastApp = '';
   E.onFrame((t, p) => {
@@ -400,14 +390,8 @@
       const tb = hasVideo ? clip.currentTime : p.tBeat;
       const T = HP.APP_TIMELINE;
       const c = tb % T.loop;
-      const s = c < T.watch ? 'healthy' : c < T.leak ? 'watch' : c < T.healthy ? 'leak' : 'healthy';
-      if (s !== lastApp) {
-        lastApp = s;
-        appState.dataset.s = s;
-        appState.querySelector('.w').textContent = s === 'healthy' ? 'All is well' : s === 'watch' ? 'Watching' : 'Leak · branch A';
-        appNote.textContent = s === 'healthy' ? 'Pressure and flow are normal.' : s === 'watch' ? 'Flow is up. Checking the branches.' : 'Dig at the pin on branch A.';
-        appPin.style.opacity = s === 'leak' ? 1 : 0;
-      }
+      const s = c < T.watch ? 0 : c < T.leak ? 1 : c < T.healthy ? 2 : 3;
+      if (s !== lastApp) { lastApp = s; $$('#proto .state2').forEach((x, i) => x.classList.toggle('hot', i === s)); }
     }
   });
 

@@ -58,29 +58,43 @@
     alert: [[['H', 'Then Ahmad gets one WhatsApp message: one pin on the map, one place to dig.']]],
     learn: [[['E', 'And HydroPin learns from him. Every alert he confirms or rejects retrains the models on his own farm, so the alerts get sharper every season.']]],
     pays: [
-      [['E', 'So who pays for this? Not every farmer. An olive farmer told us his water costs him 40 dinars a month. For him, a leak is cheap.']],
-      [['E', 'But Ahmad pays for his water twice, so for him a leak is money soaking into the ground. Farmers like Ahmad, whose water is expensive, are our first kind of customer.']],
-      [['H', 'Now picture a hundred Ahmads on the same pipe. That is a GDA: one water-user association, one network of pipes and pumps, shared by every farm in the perimeter. When that pipe leaks, it’s the farms at the end of the line that go dry. And the GDA still pays to pump the lost water: up to 45% of its spending goes on pumping. Tunisia has 1,415 GDAs. They are our second customer.']]
+      [['E', 'An olive farmer told us he pays at most 40 dinars a month for subsidised water. At that price, he saw no reason to pay for leak detection. But farmers whose water is expensive, on wells or desalinated water, told us the opposite: they would invest, as long as we prove measurable savings.']],
+      [['E', 'And the big farms hold the water: the 5% of farms over 50 hectares use about 30% of farm water.']],
+      [['E', 'So we stopped treating all farmers as one customer.']]
     ],
-    model: [[['E', 'For both, it has to be affordable. Nobody buys hardware: we install it, own it and maintain it. Customers pay an activation fee and a seasonal subscription, half at the start of the season and half after the harvest.']]],
+    gda: [
+      [['H', 'Then a GDA showed us a bigger customer. A GDA is a group of farmers who share the pipes and pumps of an irrigated area.']],
+      [['H', 'Its perimeters reach only 59% water-use efficiency on average, against about 80% expected for pressurised systems.']],
+      [['H', 'And the GDA pays to pump the water it loses: pumping can take up to 45% of its spending.']],
+      [['H', 'Tunisia has 1,415 GDAs. They come first.']]
+    ],
+    model: [[['E', 'Nobody buys hardware. HydroPin is sold as a service: we install, own and maintain the equipment. Customers pay a one-time activation fee and a seasonal subscription: 50% at the start of the season, 50% after harvest.']]],
     afford: [
-      [['H', 'Inside a GDA, that comes to about 48 dinars per member farm for the whole season. Barely more than that olive farmer pays for one month of water.']],
-      [['E', 'And for the GDA, recovering just 3% of a 300-hectare perimeter’s water is worth about 6,750 dinars, more than its seasonal fee.']]
+      [['H', 'A 50-hectare farm pays 2,650 dinars a season. A 300-hectare GDA pays 4,850,']],
+      [['H', 'about 48 dinars per member farmer.']]
     ],
     payback: [
-      [['H', 'Every dinar of the price is traced back to a component landed in Tunisia, plus a 40% margin and a 5% reserve for unpaid bills. Each site pays back its equipment in about two seasons, and by year three we reach 15 GDAs, about a hundred farms and an operating profit.'], ['E', 'Because leaks come back every season…']],
-      [['H', '…so do we.']]
+      [['E', 'Every price is built from a component-level bill of materials, landed in Tunisia, plus a 40% target margin and a 5% bad-debt reserve.']],
+      [['E', 'Going from prototype to product already cut a sensor node from 328 to 217 dinars.']]
+    ],
+    returns: [
+      [['H', 'The equipment on each site, 3,521 to 6,620 dinars, is paid back in about two seasons and lasts five years.']],
+      [['H', 'In our three-year plan, that gives 15 GDAs in year three and an operating profit of 51,317 dinars.']]
+    ],
+    grow: [
+      [['E', 'We grow from proof, not from promises: a free first check for each GDA, the water and energy saved measured and published, then the next GDA.']],
+      [['H', 'Because leaks come back every season…'], ['E', '…so do we.']]
     ],
     cut: [
-      [['E', 'Now the twist: what if our first-year launch budget is cut in half?']],
-      [['E', '15,000 dinars instead of 30,000. With our original plan, we couldn’t even equip a single site.']]
+      [['E', 'Now the twist: our first-year launch budget is cut in half, from 28,589 to 14,295 dinars.']],
+      [['E', 'Unchanged, our plan could not equip a single site.']]
     ],
-    plan: [
-      [['H', 'So we rebuilt the plan from scratch. Step one is a 1,200-dinar diagnostic that uses the flow meters GDAs ALREADY own. It proves there is a leak and what it costs, so the GDA WANTS to know where it is. (slide: 1,179 DT)']],
-      [['E', 'Then we equip sites, in the order they pay, so that each site’s fees fund the next one.']],
-      [['H', 'Result? We still reach 100 users in year one, with only 34 member farms per GDA instead of 97.']]
+    plan: [[['H', 'So we asked one question: what does a GDA need first? Proof. Year one now starts with a water-balance diagnostic on the flow meters GDAs already own, a 1,179-dinar kit. It proves there is a leak and how much it costs, and then the GDA wants to know where.']]],
+    rebuilt: [
+      [['E', 'Customers pay before we buy their hardware, and we install in the order they pay, so each site funds the next. We cut our fixed costs by 34%, and farms move to year two.']],
+      [['H', 'What we never cut: our prices and our maintenance. A dead sensor loses a customer.']]
     ],
-    target: [[['E', 'Half the budget. Same target.']]],
+    target: [[['E', 'The result: three GDAs in year one instead of one, and cash left at the end of the year. Half the budget, three times the GDAs.']]],
     listened: [
       [['E', 'Here is what three months of work already prove.']],
       [['H', 'We interviewed researchers at INAT, INRGREF, INRAT and ENIT, farmers in three regions, and the team of GDA Laouina.']]
@@ -99,7 +113,8 @@
       [['H', 'Every cubic metre we find can reach a plant, a farmer, a family. That’s Goal 2: food.'], ['E', 'Water lost after pumping is electricity lost too. In a changing climate, neither can be wasted. That’s Goal 13.']],
       [['H', 'We won’t claim to solve them.'], ['E', 'We will measure our part, in cubic metres and kilowatt-hours, on every site we equip.']]
     ],
-    phone: [[['E', 'So let’s go back to Ahmad. Same field. Same pipe. But this time, his phone lights up before the leaves turn yellow.'], ['H', 'One message. One pin. One place to dig.']]],
+    back: [[['E', 'So let’s go back to Ahmad.']]],
+    phone: [[['E', 'Same field. Same pipe. But this time, his phone lights up before the leaves turn yellow.'], ['H', 'One message. One pin. One place to dig.']]],
     close: [
       [['E', 'At the far end of the field, the plants drink. In the middle, the roots breathe.']],
       [['H', 'Where did the water go?']],

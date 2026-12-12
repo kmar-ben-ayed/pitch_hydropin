@@ -636,11 +636,11 @@
   })();
 
   /* ======================================================================
-     BARS · one dot, one dinar. 48 → 4,800 → 6,750.
+     BARS · one dot, one dinar. 2,650 (a 50-ha farm) → 4,850 (a 300-ha GDA).
      Params: toBars, fillA, fillB
      ====================================================================== */
   (function () {
-    const NA = 4800, NB = 6750, NG = 1000, SP = 0.13, XA = -1.9, XB = 1.9;
+    const NA = 2650, NB = 4850, NG = 600, SP = 0.13, XA = -1.9, XB = 1.9;
     HP.formation('bars', {
       count: NA + NB + NG,
       dust: [-40, 40, -2, 24, -60, 6],
