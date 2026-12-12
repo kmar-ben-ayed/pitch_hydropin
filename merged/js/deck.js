@@ -19,11 +19,7 @@
 
   const SLIDES = [
     { id: 'cover', bg: 'bg-03', p0: { drops: 0, dust: 1 }, beats: [{ f: 'water', cam: WATERCAM }] },
-    {
-      id: 'field', safe: [[400, 860, 1520, 1010, 0.6]], bg: 'bg-01', p0: FIELD0, beats: [
-        { f: 'field', fdur: 3.0, cam: { p: [0, 2.3, 9.5], l: [0, 0.1, -18], fov: 40 }, camDur: 3.2 }
-      ]
-    },
+    { id: 'ahmad', bg: 'bg-04', beats: [QUIET] },
     { id: 'plants', bg: 'bg-04', beats: [QUIET, {}, {}] },
     {
       id: 'crack', safe: [[400, 860, 1520, 1010, 0.6]], bg: 'bg-01', p0: Object.assign({}, FIELD0, { pipe: 0.35, walk: 1, crack: 1 }), beats: [

@@ -290,3 +290,9 @@ body.capture .roots-scene.on .rootpath, body.capture .roots-scene.on .plant-grow
 .logo2__word { font-family: var(--font-display); font-weight: 300; font-variation-settings: "opsz" 72; font-size: 150px; line-height: 1; letter-spacing: -.025em; }
 .logo2__tag { margin-top: 28px; font-family: var(--font-display); font-weight: 300; font-size: 60px; color: var(--text-2); }
 body.capture .signal.on .sig-reveal, body.capture .signal.on .sig-dot, body.capture .signal.on .sig-late, body.capture .snet.on polyline { animation-duration: .01s; animation-delay: 0s; }
+
+/* ── Meet Ahmad (from Israa's newer deck) ── */
+.ahmad-farm { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.ahmad-title { position: absolute; left: 128px; top: 140px; margin: 0; font-family: var(--font-display); font-weight: 300; font-variation-settings: "opsz" 72; font-size: 124px; line-height: 1; letter-spacing: -.025em; }
+.ahmad-man { position: absolute; left: 268px; top: 295px; width: 318px; height: 748px; object-fit: contain; }
+.ahmad-man.r { transition-duration: 1.4s; }

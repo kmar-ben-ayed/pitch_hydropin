@@ -16,7 +16,7 @@
   ];
   HP.SCRIPT = {
     cover: [[['—', 'Cover, while the jury settles. The timer starts on the first click.']]],
-    field: [
+    ahmad: [
       [['E', 'Meet Ahmad. He grows seedlings. The water his GDA gives him is limited, and some of his plants can’t take the minerals in it. So… he pays for the water, and then he pays AGAIN to fix it.'], ['H', 'For Ahmad, every drop is accounted for.']]
     ],
     plants: [
