@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HydroPin · Pitch</title>
+<link rel="icon" href="kit/logo/hydropin-mark.svg">
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/merge.css">
+</head>
+<body>
+<div id="stage" aria-live="polite">
+  <div class="bg" data-bg="bg-03" style="background-image:url(kit/backgrounds/bg-03-title.png)"></div>
+  <div class="bg" data-bg="bg-01" style="background-image:url(kit/backgrounds/bg-01-nebula.png)"></div>
+  <div class="bg" data-bg="bg-02" style="background-image:url(kit/backgrounds/bg-02-flow.png)"></div>
+  <div class="bg" data-bg="bg-04" style="background-image:url(kit/backgrounds/bg-04-quiet.png)"></div>
+  <div class="bg" data-bg="bg-05" style="background-image:url(kit/backgrounds/bg-05-dawn.png)"></div>
+  <div class="bg" data-bg="bg-06" style="background-image:url(kit/backgrounds/bg-04-quiet.png)"></div>
+  <canvas id="gl" width="1920" height="1080" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- ============ 0 · COVER ============ -->
+  <section class="slide" id="cover" data-chapter="0">
+    <div class="cover">
+      <img class="r" data-b="0" src="kit/logo/hydropin-lockup.svg" alt="HydroPin">
+      <p class="tl r" data-b="0" data-d="500">Every drop, <em>pinned.</em></p>
+      <p class="cr r" data-b="0" data-d="900">TSYP 14 Challenge · Final</p>
+    </div>
+  </section>
+
+  <!-- ============ 1 · HOOK ============ -->
+  <section class="slide" id="field" data-chapter="1">
+    <p class="lbl dawn r" data-b="1">i. Ahmad’s field</p>
+    <div class="anc r" data-anchor="thirst" data-b="1" data-out="3"><p class="tag-big">Thirst.</p><p class="tag-sub">The far end of the field</p></div>
+    <div class="anc r" data-anchor="rot" data-b="2" data-out="3"><p class="tag-big">Rot.</p><p class="tag-sub">The middle of the field</p></div>
+    <p class="low-line r" data-b="3" data-out="4">Same field. Same <em>pipe.</em></p>
+    <p class="low-line r" data-b="4">Two days to find <em>it.</em></p>
+  </section>
+
+  <section class="slide" id="question" data-chapter="1">
+    <h1 class="statement r" data-b="0" data-d="500">Where did the water <em>go?</em></h1>
+  </section>
+
+  <!-- ============ 2 · PROBLEM ============ -->
+  <section class="slide" id="damage" data-chapter="2">
+    <p class="lbl dawn r" data-b="0">ii. The problem</p>
+    <h2 class="ttl r" data-b="0" data-d="120">Found by the damage.<br>Or by <em>chance.</em></h2>
+    <div class="anc r small-tag" data-anchor="walker" data-b="1" data-out="2"></div>
+  </section>
+
+  <section class="slide" id="thirty" data-chapter="2">
+    <p class="lbl dawn r" data-b="0">ii. The problem</p>
+    <p class="pct r" data-b="0" data-d="150"><span class="num" data-count="30" data-suffix="%">30%</span></p>
+    <div class="drops r" data-b="0" data-d="500" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="sign" d="M12 3.5L7 11a6 6 0 1 0 10 0Z" fill="#7FE3E833"/></svg><svg viewBox="0 0 24 24"><path class="sign" d="M12 3.5L7 11a6 6 0 1 0 10 0Z" fill="#7FE3E833"/></svg><svg viewBox="0 0 24 24"><path class="sign" d="M12 3.5L7 11a6 6 0 1 0 10 0Z" fill="#7FE3E833"/></svg><svg viewBox="0 0 24 24"><path class="sign" d="M12 3.5L7 11a6 6 0 1 0 10 0Z" fill="#7FE3E833"/></svg><svg viewBox="0 0 24 24"><path class="sign" d="M12 3.5L7 11a6 6 0 1 0 10 0Z" fill="#7FE3E833"/></svg><svg viewBox="0 0 24 24"><path class="sign" d="M12 3.5L7 11a6 6 0 1 0 10 0Z" fill="#7FE3E833"/></svg><svg viewBox="0 0 24 24"><path class="sign" d="M12 3.5L7 11a6 6 0 1 0 10 0Z" fill="#7FE3E833"/></svg><svg class="lost" viewBox="0 0 24 24" style="--d:1.4s"><path class="sign" d="M12 3.5L7 11a6 6 0 1 0 10 0Z"/></svg><svg class="lost" viewBox="0 0 24 24" style="--d:1.7s"><path class="sign" d="M12 3.5L7 11a6 6 0 1 0 10 0Z"/></svg><svg class="lost" viewBox="0 0 24 24" style="--d:2s"><path class="sign" d="M12 3.5L7 11a6 6 0 1 0 10 0Z"/></svg></div>
+    <p class="drops-cap r" data-b="0" data-d="1900">three drops in ten, <em>gone.</em></p>
+    <p class="pct-line r" data-b="0" data-d="900">of the water in Tunisia’s irrigation pipes is estimated to be lost <em>on the way.</em></p>
+  </section>
+
+  <section class="slide" id="quote" data-chapter="2">
+    <blockquote class="quote">
+      <p class="r" data-b="0" data-d="300">“Farmers know water is being lost.<br>They don’t know <em>where.</em>”</p>
+      <footer class="r" data-b="0" data-d="1100">Hydrology professor, INAT</footer>
+    </blockquote>
+  </section>
+
+  
+  <!-- ============ 4 · HYDROPIN ============ -->
+  <section class="slide" id="dig" data-chapter="4">
+    <p class="wrong r" data-b="0" data-d="300">Not “something is wrong.”</p>
+    <p class="dig r" data-b="1" data-d="1500"><em>“Dig here.”</em></p>
+  </section>
+
+  <section class="slide" id="detect" data-chapter="4">
+    <p class="lbl r" data-b="0">iv. HydroPin · How it works</p>
+    <p class="verb-n r" data-b="0" data-d="100">01 of 03</p>
+    <h2 class="verb-w r" data-b="0" data-d="200">Detect<em>.</em></h2>
+    <p class="verb-d r" data-b="1">Pressure and flow, compared all day with a <em>digital twin</em>: a virtual copy of the farm that knows what normal looks like.</p>
+    <div class="anc r tiny twin-lab" data-anchor="twin" data-b="1" data-align="left">Digital twin</div>
+    <div class="anc r tiny" data-anchor="pump" data-b="0" data-out="1" data-align="left">Pump · flow meter</div>
+  </section>
+
+  <section class="slide" id="locate" data-chapter="4">
+    <p class="lbl r" data-b="0">iv. HydroPin · How it works</p>
+    <p class="verb-n r" data-b="0" data-d="100">02 of 03</p>
+    <h2 class="verb-w r" data-b="0" data-d="200">Locate<em>.</em></h2>
+    <ol class="verb-list">
+      <li class="r" data-b="0" data-d="700"><b>A graph neural network</b> sees the farm as a web of connected pipes.</li>
+      <li class="r" data-b="0" data-d="1100"><b>A pattern model</b> learns the healthy pressure and flags what breaks it.</li>
+      <li class="r" data-b="0" data-d="1500"><b>One decision.</b> One bad reading never sends a farmer out for nothing.</li>
+    </ol>
+  </section>
+
+  <section class="slide" id="pinpoint" data-chapter="4">
+    <p class="lbl r" data-b="0">iv. HydroPin · How it works</p>
+    <p class="verb-n r" data-b="0" data-d="100">03 of 03</p>
+    <h2 class="verb-w r" data-b="0" data-d="200">Pinpoint<em>.</em></h2>
+    <p class="verb-d r" data-b="0" data-d="700">A short pressure pulse runs through the water. Its echo, <em>like sonar</em>, narrows the leak to a few metres.</p>
+    <p class="verb-d2 r" data-b="0" data-d="2600">Where regulations allow, a drone confirms the spot.</p>
+  </section>
+
+  <section class="slide" id="alert" data-chapter="4">
+    <p class="lbl r" data-b="0">iv. HydroPin · The alert</p>
+    <h2 class="big3 r" data-b="0" data-d="120">One message.<br>One <em>pin.</em><br>One place to dig.</h2>
+    <div class="phone r" data-b="0" data-d="900" style="left:1230px;top:104px">
+      <div class="ph-screen"></div>
+      <div class="ph-status"><span>06:42</span><span class="ph-icons"><i></i><i></i><i></i></span></div>
+      <div class="ph-head"><img src="kit/logo/hydropin-mark.svg" alt=""><div><b>HydroPin</b><small>Farm alerts</small></div></div>
+      <div class="ph-day">Today</div>
+      <div class="ph-bubble">
+        <div class="ph-map" aria-label="Map of the farm with one pin"></div>
+        <p>Leak on branch 3. Dig at the pin.</p>
+        <span class="ph-ts">06:42</span>
+      </div>
+      <div class="ph-chips"><span>Take me there</span><span>It’s fixed</span><span>Not a leak</span></div>
+    </div>
+  </section>
+
+  <section class="slide" id="learn" data-chapter="4">
+    <p class="lbl r" data-b="0">iv. HydroPin · It learns</p>
+    <h2 class="ttl r" data-b="0" data-d="120">Sharper with every <em>answer.</em></h2>
+    <ol class="loop" id="loopList">
+      <li class="r" data-b="0" data-d="400"><span class="v">Alert</span><span class="d">One pin on the map.</span></li>
+      <li class="r" data-b="0" data-d="480"><span class="v">Ahmad answers</span><span class="d">Confirms or rejects it.</span></li>
+      <li class="r" data-b="0" data-d="560"><span class="v">Models retrain</span><span class="d">On his own farm.</span></li>
+      <li class="r" data-b="0" data-d="640"><span class="v">Sharper alerts</span><span class="d">Season after season.</span></li>
+    </ol>
+    <div class="anc tiny seas" data-anchor="s1">Season 1</div>
+    <div class="anc tiny seas" data-anchor="s2">Season 2</div>
+    <div class="anc tiny seas" data-anchor="s3">Season 3</div>
+    <p class="foot r" data-b="0" data-d="700">Illustration of the learning loop, not measured data</p>
+  </section>
+
+  <!-- ============ 5 · BUSINESS ============ -->
+  <section class="slide" id="pays" data-chapter="5">
+    <p class="lbl r" data-b="0">v. The business · Who pays</p>
+    <h2 class="ttl r" data-b="0" data-d="120">Who <em>pays?</em></h2>
+    <div class="who2">
+      <div class="r dim" data-b="0" data-d="400"><span class="k">Not first</span><span class="h">Farms on cheap water</span><span class="d">An olive farmer pays 40 DT a month. A leak is cheap.</span></div>
+      <div class="r" data-b="1"><span class="k">First customer</span><p class="big"><span>2×</span><small>Ahmad pays for his water twice.</small></p></div>
+      <div class="r" data-b="2"><span class="k">Second customer · GDAs</span><p class="big"><span class="num" data-count="1415">1,415</span><small>water-user associations in Tunisia. Up to 45% of their spending goes on pumping.</small></p></div>
+    </div>
+    <div class="anc r tiny" data-anchor="ahmad" data-b="1" data-out="2">Ahmad</div>
+    <div class="anc r tiny dawn" data-anchor="end" data-b="2">End of the line</div>
+  </section>
+
+  <section class="slide" id="model" data-chapter="5">
+    <p class="lbl r" data-b="0">v. The business · The model</p>
+    <h2 class="ttl r" data-b="0" data-d="120">Nobody buys <em>hardware.</em></h2>
+    <p class="body r" data-b="0" data-d="500">We install it, own it and maintain it.</p>
+    <ol class="season">
+      <li class="r" data-b="0" data-d="1200"><span class="h">Activation fee</span><span class="d">Once, at installation</span></li>
+      <li class="r" data-b="0" data-d="2600"><span class="h">Half the season</span><span class="d">At the start of the season</span></li>
+      <li class="r" data-b="0" data-d="7600"><span class="h">The other half</span><span class="d">After the harvest</span></li>
+    </ol>
+  </section>
+
+  <section class="slide" id="afford" data-chapter="5">
+    <p class="lbl r" data-b="0">v. The business · Affordable</p>
+    <h2 class="ttl r" data-b="0" data-d="120">Cheaper than the water it <em>saves.</em></h2>
+    <div class="stat-l r" data-b="0" data-d="500" data-out="1">
+      <p class="n flow"><span class="num" data-count="48">48</span> DT</p>
+      <p class="d">per member farm, for the whole season.<br>About one month of water for an olive farmer.</p>
+    </div>
+    <div class="stat-l r" data-b="1" data-d="200">
+      <p class="cap">One 300-ha GDA, one season</p>
+    </div>
+    <div class="anc r barlab" data-anchor="a" data-b="1" data-d="200"><p class="n">≈ <span class="num" data-count="4800" data-dur="2.1">4,800</span> DT</p><p class="d">HydroPin fee, 48 DT × about 100 farms</p></div>
+    <div class="anc r barlab" data-anchor="b" data-b="1" data-d="2000"><p class="n flow"><span class="num" data-count="6750" data-dur="2.4">6,750</span> DT</p><p class="d">Water recovered at just 3%</p></div>
+    <div class="anc r tiny" data-anchor="one" data-b="0" data-d="900" data-out="1">Each dot: 1 DT</div>
+    <p class="dotkey r" data-b="1" data-d="1200">Each dot: 1 DT</p>
+    <p class="foot r" data-b="0" data-d="700">Market Playbook (about 100 member farms for 300 ha) · HydroPin Stress Test</p>
+  </section>
+
+  <section class="slide" id="payback" data-chapter="5">
+    <p class="lbl r" data-b="0">v. The business · It pays back</p>
+    <h2 class="ttl r" data-b="0" data-d="120">Every dinar, <em>traced.</em></h2>
+    <div class="stack2">
+      <div class="bar r" data-b="0" data-d="400"><i style="flex:100;background:#2A2D7A"></i><i style="flex:40;background:#B7A8FF"></i><i style="flex:5;background:#7FE3E8"></i></div>
+      <div class="key r" data-b="0" data-d="700"><span><b>Landed cost</b>each part, landed in Tunisia</span><span><b class="au">+40%</b>margin</span><span><b class="fl">+5%</b>reserve for unpaid bills</span></div>
+    </div>
+    <div class="econ2">
+      <div class="r" data-b="0" data-d="1000"><p class="n">≈<span class="num" data-count="2">2</span> <small>seasons</small></p><p class="d">for each site to pay back its equipment</p></div>
+      <div class="r" data-b="0" data-d="1600"><p class="n flow"><span class="num" data-count="15">15</span> <small>GDAs</small></p><p class="d">by year three: about a hundred farms, and an operating profit</p></div>
+    </div>
+    <p class="again r" data-b="0" data-d="2200">Leaks come back every season. <span class="r inl" data-b="1">So do <em>we.</em></span></p>
+  </section>
+
+  <!-- ============ 6 · STRESS TEST ============ -->
+  <section class="slide" id="cut" data-chapter="6">
+    <p class="lbl r" data-b="0">vi. The stress test</p>
+    <h2 class="ttl r" data-b="0" data-d="120">The challenge cut our budget in <em>half.</em></h2>
+    <div class="pair">
+      <div class="r" data-b="0" data-d="500"><p class="n" id="planned"><span class="num" data-count="28589">28,589</span> DT</p><p class="d">Planned launch budget</p></div>
+      <div class="r" data-b="1" data-d="900"><p class="n flow"><span class="num" data-count="14295">14,295</span> DT</p><p class="d">What we got for year one</p></div>
+    </div>
+    <p class="body r low" data-b="1" data-d="1900">As planned, it couldn’t equip a single site.</p>
+    <p class="foot r" data-b="0" data-d="700">HydroPin Stress Test, a 50% budget cut</p>
+  </section>
+
+  <section class="slide" id="plan" data-chapter="6">
+    <p class="lbl r" data-b="0">vi. The stress test</p>
+    <h2 class="ttl r" data-b="0" data-d="120">So we rebuilt the <em>plan.</em></h2>
+    <ol class="verbs steps">
+      <li class="r" data-b="0" data-d="400" data-act="0"><span class="v">A 1,179 DT diagnostic</span><span class="d">On the flow meters GDAs already own. It proves the leak and its cost.</span></li>
+      <li class="r" data-b="1" data-act="1"><span class="v">Paid in order</span><span class="d">Sites are equipped in the order they pay. Each funds the next.</span></li>
+      <li class="r" data-b="2" data-act="2"><span class="v">100 users, year one</span><span class="d">With 34 member farms per GDA instead of 97.</span></li>
+    </ol>
+    <p class="foot r" data-b="0" data-d="700">HydroPin Stress Test, a 50% budget cut</p>
+  </section>
+
+  <section class="slide" id="target" data-chapter="6">
+    <h2 class="statement high r" data-b="0" data-d="300">Half the budget. Same <em>target.</em></h2>
+  </section>
+
+  <!-- ============ 7 · WHERE WE ARE ============ -->
+  <section class="slide" id="listened" data-chapter="7">
+    <p class="lbl r" data-b="0">vii. Where we are</p>
+    <h2 class="ttl r" data-b="0" data-d="120">What three months already <em>prove.</em></h2>
+    <p class="body r" data-b="1">We listened first: researchers, farmers in three regions, and a GDA.</p>
+    <div class="anc nlab" data-anchor="n0">INAT</div>
+    <div class="anc nlab" data-anchor="n1">INRGREF</div>
+    <div class="anc nlab" data-anchor="n2">INRAT</div>
+    <div class="anc nlab" data-anchor="n3">ENIT</div>
+    <div class="anc nlab" data-anchor="n4">Farmers · 3 regions</div>
+    <div class="anc nlab" data-anchor="n5">GDA Laouina</div>
+  </section>
+
+  <section class="slide" id="sim" data-chapter="7">
+    <p class="lbl r" data-b="0">vii. Where we are · Simulation</p>
+    <h2 class="ttl r" data-b="0" data-d="120">Every leak above 1% of the flow, <em>caught.</em></h2>
+    <div class="stack">
+      <div class="r" data-b="0" data-d="600"><p class="n"><span class="num" data-count="2070">2,070</span><sup class="tagS">S</sup></p><p class="d">simulated leaks on a 50-ha digital twin</p></div>
+      <div class="r" data-b="0" data-d="2400"><p class="n flow"><span class="num" data-count="100">100</span>%<sup class="tagS">S</sup></p><p class="d">caught above 1% of the flow</p></div>
+      <div class="r" data-b="0" data-d="3200"><p class="n"><span class="num" data-count="0.3" data-dec="1">0.3</span>%<sup class="tagS">S</sup></p><p class="d">false alerts</p></div>
+    </div>
+    <div class="anc r tiny" data-anchor="cap" data-b="0" data-d="900">Each dot: one simulated leak</div>
+    <p class="foot r" data-b="0" data-d="700"><span class="tagS">S</span> simulated · HydroPin – Context, section 1</p>
+  </section>
+
+  <section class="slide" id="proto" data-chapter="7">
+    <p class="lbl r" data-b="0">vii. Where we are · Prototype</p>
+    <h2 class="ttl r" data-b="0" data-d="120">Then we built the <em>real</em> thing.</h2>
+    <div class="clip r" data-b="0" data-d="400" id="clipBox">
+      <video id="clip" muted playsinline preload="auto" src="media/prototype.mp4"></video>
+    </div>
+    <div class="anc tiny bl" data-anchor="pump">Pump</div>
+    <div class="anc tiny bl" data-anchor="f0">Flow meter</div>
+    <div class="anc tiny bl" data-anchor="p1">P1 · branch A</div>
+    <div class="anc tiny bl" data-anchor="p2">P2 · branch B</div>
+    <div class="anc tiny bl" data-anchor="l1">Tap L1</div>
+    <div class="anc tiny bl" data-anchor="bucket">Bucket</div>
+    <div class="phone app r" data-b="0" data-d="900" style="left:1290px;top:150px">
+      <div class="ph-screen"></div>
+      <img class="app-shot" src="media/app.png" alt="Ahmad’s app" onerror="this.remove()">
+      <div class="ph-status"><span>Ahmad’s app</span><span class="ph-icons"><i></i><i></i><i></i></span></div>
+      <div class="app-body">
+        <p class="app-k">Field A · live</p>
+        <div class="app-state" id="appState"><span class="dot"></span><span class="w">All is well</span></div>
+        <svg class="app-map" viewBox="0 0 200 140" aria-hidden="true">
+          <path d="M20 20 H120 M120 20 V40 M120 40 V100 M120 40 H180 M120 100 H180 M180 40 V120 H20 V30" fill="none" stroke="rgba(238,240,255,.35)" stroke-width="2" stroke-linecap="round"/>
+          <text x="186" y="44" class="mt">A</text><text x="186" y="104" class="mt">B</text>
+          <g id="appPin" opacity="0"><circle cx="138" cy="40" r="12" fill="none" stroke="#7FE3E8" stroke-width="1.5"/><circle cx="138" cy="40" r="4.5" fill="#7FE3E8"/></g>
+        </svg>
+        <p class="app-note" id="appNote">Pressure and flow are normal.</p>
+      </div>
+    </div>
+    <div class="side r" data-b="1"><p class="k">Next in hardware</p><p class="d">The echo test. It already works in simulation.</p></div>
+    <p class="foot r" data-b="0" data-d="700"><span class="tagM">M</span> live bench: 2 pressure sensors, a flow meter and a pump<span id="clipNote"> · bench shown as a schematic</span></p>
+  </section>
+
+  <!-- ============ 8 · IMPACT ============ -->
+  <section class="slide" id="impact" data-chapter="8">
+    <p class="lbl r" data-b="0">viii. Impact</p>
+    <h2 class="ttl r" data-b="0" data-d="120">The water reaches the end of the <em>line.</em></h2>
+    <div class="duo">
+      <div class="r" data-b="0" data-d="600"><p class="k">For Ahmad</p><p class="d">The water he paid for reaches his plants. No more crops lost to thirst or rot.</p></div>
+      <div class="r" data-b="1" data-d="200"><p class="k">For a GDA</p><p class="d">Water saved at a leak flows on, to the farms at the end of the line.</p></div>
+    </div>
+  </section>
+
+  <section class="slide" id="sdgs" data-chapter="8">
+    <p class="lbl r" data-b="0">viii. Impact · SDGs</p>
+    <h2 class="ttl r" data-b="0" data-d="120">Bigger than <em>one farm.</em></h2>
+    <canvas class="myplanet" width="960" height="540" aria-hidden="true"></canvas>
+    <div class="goals2">
+      <div class="r" data-b="0" data-d="600"><p class="g"><b>6</b><span>Target 6.4</span></p><p class="gk">Clean water</p><p class="gd">By 2030, <strong>four years away</strong>, at about <strong>390 m³</strong> per person per year.</p></div>
+      <div class="r" data-b="1"><p class="g"><b>2</b><span>Zero hunger</span></p><p class="gk">Food</p><p class="gd">Every cubic metre found can reach a plant, a farmer, a family.</p></div>
+      <div class="r" data-b="1" data-d="500"><p class="g"><b>13</b><span>Climate action</span></p><p class="gk">Energy</p><p class="gd">Water lost after pumping is electricity lost too.</p></div>
+    </div>
+    <p class="measure2 r" data-b="2">We won’t claim to solve them. We will <em>measure our part</em>, in m³ and kWh, on every site.</p>
+  </section>
+
+  <!-- ============ 9 · CLOSE ============ -->
+  <section class="slide" id="phone" data-chapter="9">
+    <h2 class="big3 r" data-b="0" data-d="300" style="font-size:122px;max-width:1000px">This time, his phone lights up <em>before</em> the leaves turn yellow.</h2>
+    <div class="phone2 r" data-b="0" data-d="1200">
+      <div class="p2-screen">
+        <div class="p2-app"><svg viewBox="0 34 256 180"><path fill="#EEF0FF" d="M36 41A11 11 0 0 0 36 63H220A11 11 0 0 0 220 41ZM114.67 52L76.03 108.39A63 63 0 1 0 179.97 108.39L141.33 52ZM128 71.46L161.82 120.83A41 41 0 1 1 94.18 120.83Z"/><path fill="#7FE3E8" d="M109 144A19 19 0 1 0 147 144A19 19 0 1 0 109 144Z"/></svg>HydroPin · WhatsApp</div>
+        <div class="p2-msg">
+          <div class="p2-t">Leak found, middle row</div>
+          <div class="p2-x">Under the mulch, at the cracked joint. Dig here:</div>
+          <div class="p2-map"><svg viewBox="0 0 300 230"><g stroke="#EEF0FF55" stroke-width="3" fill="none" stroke-linecap="round"><path d="M20 115H280M60 40V190M150 40V190M240 40V190"/></g><circle cx="150" cy="115" r="16" fill="none" stroke="#7FE3E8" stroke-width="2" class="pin-pulse"/><circle cx="150" cy="115" r="7" fill="#7FE3E8"/></svg></div>
+          <div class="p2-btns"><span>Leak confirmed</span><span>Not a leak</span></div>
+        </div>
+      </div>
+      <div class="p2-bar"></div>
+    </div>
+  </section>
+
+  <section class="slide" id="close" data-chapter="9">
+    <p class="low-line r" data-b="0" data-out="1">At the far end, the plants <em>drink.</em> In the middle, the roots <em>breathe.</em></p>
+    <h2 class="statement high r" data-b="1" data-out="2">Where did the water go?</h2>
+    <div class="roots-shade r" data-b="2" data-d="600"></div>
+    <p class="roots-to r" data-b="2" data-d="1600">To the</p>
+    <p class="roots-word r" data-b="2" data-d="1800"><em>roots.</em></p>
+    <svg class="botanical roots-plant r" data-b="2" data-d="2400" viewBox="0 0 1920 1080" aria-hidden="true">
+      <g data-plant="1500,800,560,lush,5" data-roots="230"></g>
+    </svg>
+  </section>
+
+  <section class="slide" id="logo" data-chapter="9">
+    <div class="mark-solid" aria-hidden="true"><img src="kit/logo/hydropin-mark.svg" alt=""></div>
+    <svg class="wordmark" viewBox="33 9.8 72 17" role="img" aria-label="HydroPin"><path d="M36.624 22.631999999999998 38.056 22.968V23.2H33.544V22.968L34.976 22.631999999999998V12.319999999999999L33.544 11.991999999999999V11.76H38.056V11.991999999999999L36.624 12.319999999999999ZM44.216 22.631999999999998 45.647999999999996 22.968V23.2H41.136V22.968L42.568 22.631999999999998V12.319999999999999L41.136 11.991999999999999V11.76H45.647999999999996V11.991999999999999L44.216 12.319999999999999ZM35.648 17.52V17.04H43.519999999999996V17.52Z M51.68 21.648 50.856 23.407999999999998 47.144 15.575999999999999 46.12 15.271999999999998V15.008H49.928V15.271999999999998L48.768 15.559999999999999ZM48.128 26.919999999999998Q47.616 26.919999999999998 47.28 26.659999999999997Q46.944 26.4 46.944 25.912Q46.944 25.68 47.024 25.532Q47.104 25.384 47.227999999999994 25.311999999999998Q47.352 25.24 47.464 25.24Q47.576 25.24 47.744 25.336Q47.912 25.432 48.152 25.528Q48.392 25.624 48.704 25.624Q49.064 25.624 49.336 25.516Q49.608 25.408 49.843999999999994 25.104Q50.08 24.8 50.32 24.224L50.976 22.663999999999998L51.312 21.832L53.344 15.512L52.152 15.271999999999998V15.008H55.048V15.271999999999998L54.016 15.504L50.696 24.439999999999998Q50.344 25.384 49.956 25.924Q49.568 26.464 49.12 26.692Q48.672 26.919999999999998 48.128 26.919999999999998Z M61.704 17.032Q61.704 16.247999999999998 61.128 15.739999999999998Q60.55200000000001 15.232 59.704 15.232Q58.92 15.232 58.368 15.652Q57.816 16.072 57.528000000000006 16.88Q57.24 17.688 57.24 18.863999999999997Q57.24 20.008 57.52 20.764Q57.800000000000004 21.52 58.36 21.892Q58.92 22.264 59.768 22.264Q60.448 22.264 61.028000000000006 22.032Q61.608000000000004 21.8 62.144000000000005 21.232L62.264 21.392Q61.760000000000005 21.96 61.328 22.34Q60.896 22.72 60.512 22.944Q60.128 23.168 59.776 23.264Q59.42400000000001 23.36 59.096000000000004 23.36Q58.048 23.36 57.28 22.875999999999998Q56.512 22.392 56.092 21.524Q55.672000000000004 20.656 55.672000000000004 19.503999999999998Q55.672000000000004 18.4 55.992000000000004 17.535999999999998Q56.312000000000005 16.671999999999997 56.896 16.072Q57.480000000000004 15.472 58.28 15.16Q59.080000000000005 14.847999999999999 60.040000000000006 14.847999999999999Q60.512 14.847999999999999 60.992000000000004 14.916Q61.472 14.984 61.932 15.128Q62.392 15.271999999999998 62.776 15.495999999999999L61.704 15.719999999999999V12.68Q61.608000000000004 12.639999999999999 61.384 12.535999999999998Q61.160000000000004 12.431999999999999 60.896 12.311999999999998Q60.632000000000005 12.191999999999998 60.400000000000006 12.088V11.943999999999999L63.264 11.328H63.288000000000004L63.176 12.568V22.392Q63.248000000000005 22.424 63.408 22.488Q63.568000000000005 22.552 63.760000000000005 22.628Q63.952000000000005 22.704 64.13600000000001 22.78Q64.32000000000001 22.855999999999998 64.44800000000001 22.904V23.08L61.744 23.407999999999998H61.704V22.288Z M70.072 14.863999999999999Q70.424 14.863999999999999 70.632 15.064Q70.84 15.264 70.84 15.616Q70.84 16.04 70.58000000000001 16.299999999999997Q70.32000000000001 16.56 69.92 16.56Q69.744 16.56 69.564 16.516Q69.384 16.472 69.184 16.428Q68.98400000000001 16.384 68.736 16.384Q68.504 16.384 68.296 16.468Q68.08800000000001 16.552 67.888 16.695999999999998Q67.688 16.84 67.47200000000001 17.04V16.688Q68.072 16.055999999999997 68.48400000000001 15.687999999999999Q68.896 15.32 69.176 15.144Q69.456 14.968 69.664 14.916Q69.872 14.863999999999999 70.072 14.863999999999999ZM67.568 16.32V22.744L68.872 22.983999999999998V23.2H64.952V22.983999999999998L66.096 22.744V16.352Q65.992 16.288 65.84 16.192Q65.688 16.096 65.468 15.956Q65.248 15.815999999999999 64.952 15.631999999999998V15.488L67.536 14.76H67.568Z M75.504 23.008Q76.28 23.008 76.80799999999999 22.567999999999998Q77.336 22.128 77.604 21.259999999999998Q77.872 20.392 77.872 19.112Q77.872 17.823999999999998 77.608 16.956Q77.344 16.088 76.828 15.644Q76.312 15.2 75.55199999999999 15.2Q74.776 15.2 74.24799999999999 15.639999999999999Q73.72 16.08 73.452 16.948Q73.184 17.816 73.184 19.096Q73.184 20.375999999999998 73.44800000000001 21.247999999999998Q73.712 22.119999999999997 74.22800000000001 22.564Q74.744 23.008 75.504 23.008ZM75.488 23.36Q74.4 23.36 73.50800000000001 22.816Q72.616 22.272 72.088 21.308Q71.56 20.344 71.56 19.096Q71.56 17.848 72.1 16.887999999999998Q72.64 15.927999999999999 73.548 15.387999999999998Q74.456 14.847999999999999 75.568 14.847999999999999Q76.67999999999999 14.847999999999999 77.568 15.392Q78.456 15.936 78.976 16.896Q79.496 17.855999999999998 79.496 19.112Q79.496 20.36 78.94800000000001 21.32Q78.4 22.279999999999998 77.488 22.82Q76.576 23.36 75.488 23.36Z" fill="#EEF0FF"/><path d="M85.92399999999999 17.576Q86.78 17.576 87.45599999999999 17.344Q88.13199999999999 17.112 88.60399999999998 16.676Q89.076 16.24 89.32 15.627999999999998Q89.564 15.015999999999998 89.564 14.255999999999998Q89.564 13.703999999999999 89.312 13.239999999999998Q89.06 12.776 88.48400000000001 12.491999999999999Q87.908 12.207999999999998 86.92399999999999 12.207999999999998H85.02799999999999L85.172 11.76H87.46799999999999Q88.804 11.76 89.604 12.111999999999998Q90.404 12.463999999999999 90.75999999999999 13.047999999999998Q91.116 13.632 91.116 14.319999999999999Q91.116 15.12 90.78399999999999 15.796Q90.452 16.472 89.816 16.972Q89.17999999999999 17.472 88.28 17.748Q87.38 18.024 86.23599999999999 18.024H83.252L83.404 17.576ZM82.788 22.72 84.08399999999999 23.04 84.044 23.2H79.756L79.804 23.04L81.228 22.72L84.42 12.239999999999998L83.116 11.92L83.164 11.76H86.124Z M90.72399999999999 22.464 93.244 15.712 93.39599999999999 15.951999999999998Q93.17999999999999 15.895999999999999 92.84 16.012Q92.5 16.128 91.996 16.512Q91.49199999999999 16.896 90.77199999999999 17.648L90.69999999999999 17.592Q91.38799999999999 16.616 91.96 16.012Q92.532 15.408 93.02 15.128Q93.508 14.847999999999999 93.93199999999999 14.847999999999999Q94.41999999999999 14.847999999999999 94.54399999999998 15.084Q94.66799999999999 15.32 94.508 15.744L91.988 22.496L91.79599999999999 22.208Q91.972 22.311999999999998 92.28 22.235999999999997Q92.588 22.16 93.11599999999999 21.772Q93.64399999999999 21.384 94.46 20.56L94.532 20.616Q93.844 21.584 93.25999999999999 22.192Q92.67599999999999 22.8 92.192 23.08Q91.708 23.36 91.30799999999999 23.36Q90.836 23.36 90.692 23.156Q90.54799999999999 22.951999999999998 90.72399999999999 22.464ZM93.836 12.472Q93.836 12.216 93.96 11.995999999999999Q94.08399999999999 11.776 94.30799999999999 11.643999999999998Q94.532 11.511999999999999 94.844 11.511999999999999Q95.30799999999999 11.511999999999999 95.564 11.799999999999999Q95.82 12.088 95.82 12.472Q95.82 12.735999999999999 95.704 12.971999999999998Q95.588 13.207999999999998 95.37199999999999 13.355999999999998Q95.15599999999999 13.504 94.844 13.504Q94.38 13.504 94.108 13.184Q93.836 12.863999999999999 93.836 12.472Z M95.50799999999998 18.328 95.41999999999999 18.288Q95.97199999999998 16.983999999999998 96.46399999999998 16.232Q96.95599999999999 15.48 97.44799999999998 15.164Q97.93999999999998 14.847999999999999 98.49199999999999 14.847999999999999Q98.692 14.847999999999999 98.84799999999998 14.867999999999999Q99.00399999999999 14.888 99.148 14.928Q99.29199999999999 14.968 99.44399999999999 15.031999999999998L98.37999999999998 18.416H98.25999999999999Q98.97999999999999 17.272 99.53599999999999 16.567999999999998Q100.09199999999998 15.863999999999999 100.54399999999998 15.491999999999999Q100.99599999999998 15.12 101.38799999999998 14.983999999999998Q101.77999999999999 14.847999999999999 102.16399999999999 14.847999999999999Q102.89199999999998 14.847999999999999 103.19199999999998 15.18Q103.49199999999999 15.512 103.49199999999999 15.983999999999998Q103.49199999999999 16.256 103.404 16.584Q103.31599999999999 16.912 103.01199999999999 17.648L101.03599999999999 22.496L100.85999999999999 22.264Q101.1 22.32 101.48399999999998 22.195999999999998Q101.86799999999998 22.072 102.41599999999998 21.683999999999997Q102.96399999999998 21.296 103.67599999999999 20.56L103.74799999999999 20.616Q103.05199999999999 21.599999999999998 102.448 22.204Q101.844 22.808 101.33999999999999 23.084Q100.83599999999998 23.36 100.42799999999998 23.36Q99.91599999999998 23.36 99.72399999999999 23.156Q99.53199999999998 22.951999999999998 99.73199999999999 22.464L101.70799999999998 17.663999999999998Q101.93199999999999 17.119999999999997 102.01599999999999 16.884Q102.1 16.648 102.1 16.503999999999998Q102.1 16.247999999999998 101.91999999999999 16.112Q101.73999999999998 15.975999999999999 101.356 15.975999999999999Q100.85999999999999 15.975999999999999 100.35199999999999 16.308Q99.844 16.64 99.39599999999999 17.14Q98.948 17.64 98.63199999999999 18.148Q98.31599999999999 18.656 98.19599999999998 19.008L96.78799999999998 23.2H95.48399999999998L97.80399999999999 16.304Q97.85199999999999 16.168 97.82399999999998 16.055999999999997Q97.79599999999999 15.943999999999999 97.65999999999998 15.943999999999999Q97.49199999999999 15.943999999999999 97.19199999999998 16.14Q96.89199999999998 16.336 96.47199999999998 16.851999999999997Q96.05199999999999 17.368 95.50799999999998 18.328Z" fill="#7FE3E8"/></svg>
+    <p class="tagline">Every drop, <em>pinned.</em></p>
+  </section>
+
+  <section class="slide" id="thanks" data-chapter="9">
+    <div class="thanks">
+      <img class="r" data-b="0" src="kit/logo/hydropin-lockup.svg" alt="HydroPin" style="width:440px">
+      <h2 class="r" data-b="0" data-d="400">Thank you. <em>Questions?</em></h2>
+      <p class="r" data-b="0" data-d="800">Eya · Houda · Israa · Talel — TSYP 14</p>
+    </div>
+  </section>
+
+  <!-- ============ BACKUP ============ -->
+  <section class="slide backup" id="b-how" data-chapter="10">
+    <p class="lbl r" data-b="0">Backup · How it works</p>
+    <h2 class="ttl r" data-b="0" data-d="120">How HydroPin finds a <em>leak.</em></h2>
+    <dl class="rows r" data-b="0" data-d="300">
+      <dt>Detect</dt><dd>Pressure sensors on the pipes and a flow meter at the pump, compared all day with a digital twin of the network.</dd>
+      <dt>Locate</dt><dd>A graph neural network reads the farm as connected pipes; a second model learns the healthy pressure pattern. Both are fused into one decision.</dd>
+      <dt>Pinpoint</dt><dd>A short pressure pulse: the timing of its echo narrows the leak to a few metres. A drone confirms where regulations allow.</dd>
+      <dt>Learn</dt><dd>Every alert the farmer confirms or rejects retrains the models on that farm.</dd>
+    </dl>
+  </section>
+
+  <section class="slide backup" id="b-price" data-chapter="10">
+    <p class="lbl r" data-b="0">Backup · Pricing</p>
+    <h2 class="ttl r" data-b="0" data-d="120">How we <em>price.</em></h2>
+    <dl class="rows r" data-b="0" data-d="300">
+      <dt>Activation + season</dt><dd>Half at the start of the season, half after the harvest. The hardware stays ours.</dd>
+      <dt>Two tiers for farms</dt><dd>Monitor: <span class="todo">[__ DT / season]</span> · Pinpoint: <span class="todo">[__ DT / season]</span></dd>
+      <dt>Priced from cost</dt><dd>Components landed in Tunisia, plus a 40% margin and a 5% reserve for unpaid bills.</dd>
+      <dt>48 DT per member farm</dt><dd>Assumes about 100 members on a 300-ha GDA. Fewer members, a higher share.</dd>
+    </dl>
+    <p class="foot r" data-b="0" data-d="500">Market Playbook, sections V and VI</p>
+  </section>
+
+  <section class="slide backup" id="b-market" data-chapter="10">
+    <p class="lbl r" data-b="0">Backup · Market</p>
+    <h2 class="ttl r" data-b="0" data-d="120">Why GDAs come <em>first.</em></h2>
+    <div class="row3 r" data-b="0" data-d="300">
+      <div><p class="n">1,415</p><p class="d">GDAs manage irrigation water in Tunisia.</p></div>
+      <div><p class="n">Up to 45%</p><p class="d">of a GDA’s spending goes to pumping.</p></div>
+      <div><p class="n">About 30%</p><p class="d">of the water in irrigation pipes is lost.</p></div>
+    </div>
+    <p class="foot r" data-b="0" data-d="500">Sraieb (2025), citing MARHP 2023 · Observatoire tunisien de l’eau (2026)</p>
+  </section>
+
+  <section class="slide backup" id="b-fund" data-chapter="10">
+    <p class="lbl r" data-b="0">Backup · Funding</p>
+    <h2 class="ttl r" data-b="0" data-d="120">Funding the <em>launch.</em></h2>
+    <div class="row3 r" data-b="0" data-d="300">
+      <div><p class="n">384,000 DT</p><p class="d">funding need for the three-year plan.</p></div>
+      <div><p class="n">60%</p><p class="d">subsidy under the water-saving programme. APIA said HydroPin could be eligible.</p></div>
+      <div><p class="n">14,295 DT</p><p class="d">year-one budget after the 50% cut.</p></div>
+    </div>
+    <p class="foot r" data-b="0" data-d="500">Market Playbook, sections V and VI · HydroPin Stress Test</p>
+  </section>
+
+  <section class="slide backup" id="b-test" data-chapter="10">
+    <p class="lbl r" data-b="0">Backup · Testing</p>
+    <h2 class="ttl r" data-b="0" data-d="120">How we <em>tested</em> it.</h2>
+    <dl class="rows r" data-b="0" data-d="300">
+      <dt>Digital twin <span class="tagS">S</span></dt><dd>A 50-ha farm network, 2,070 simulated leaks: every leak above 1% of the flow caught, 0.3% false alerts.</dd>
+      <dt>Bench prototype <span class="tagM">M</span></dt><dd>2 pressure sensors, a flow meter and a pump: the leaking branch is found live, and the app shows it.</dd>
+      <dt>Echo test <span class="tagS">S</span></dt><dd>Works in simulation. Next to build in hardware.</dd>
+      <dt>Still to come</dt><dd>A pilot farm.</dd>
+    </dl>
+    <p class="foot r" data-b="0" data-d="500"><span class="tagS">S</span> simulated · <span class="tagM">M</span> measured on the lab bench</p>
+  </section>
+
+  <div id="blackout" aria-hidden="true"></div>
+  <div id="toast" role="status"></div>
+  <div id="help" role="dialog" aria-label="Keyboard shortcuts" hidden>
+    <p class="h">Presenting</p>
+    <dl>
+      <dt>→ · Space · Page Down · click</dt><dd>Next</dd>
+      <dt>← · Page Up</dt><dd>Back</dd>
+      <dt>P</dt><dd>Presenter view with script and timer</dd>
+      <dt>F</dt><dd>Full screen</dd>
+      <dt>B</dt><dd>Black screen</dd>
+      <dt>[ · ]</dt><dd>Dimmer · brighter dots (for the projector)</dd>
+      <dt>G then a number, Enter</dt><dd>Go to slide</dd>
+      <dt>Home · End</dt><dd>First slide · backup slides</dd>
+      <dt>?</dt><dd>This help</dd>
+    </dl>
+  </div>
+</div>
+
+
+<script src="vendor/three.min.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/formations.js"></script>
+<script src="js/script.js"></script>
+<script src="js/botanical.js"></script>
+<script src="js/myplanet.js"></script>
+<script src="js/deck.js"></script>
+</body>
+</html>

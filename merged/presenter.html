@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HydroPin · Presenter</title>
+<link rel="icon" href="kit/logo/hydropin-mark.svg">
+<style>
+  @font-face { font-family: "Newsreader"; src: url(kit/fonts/Newsreader-VF.ttf) format("truetype"); font-weight: 200 800; font-style: normal; }
+  @font-face { font-family: "Newsreader"; src: url(kit/fonts/Newsreader-Italic-VF.ttf) format("truetype"); font-weight: 200 800; font-style: italic; }
+  @font-face { font-family: "Hanken Grotesk"; src: url(kit/fonts/HankenGrotesk-VF.ttf) format("truetype"); font-weight: 100 900; }
+  :root { --cosmos:#070A1F; --flow:#7FE3E8; --dawn:#F2B8A2; --aurora:#B7A8FF; --text:#EEF0FF; --text-2:rgba(238,240,255,.72); --text-3:rgba(238,240,255,.52); --hair:rgba(238,240,255,.1); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--cosmos); color: var(--text); font-family: "Hanken Grotesk", system-ui, sans-serif; }
+  ::selection { background: rgba(127,227,232,.3); }
+  body { display: grid; grid-template-rows: auto 1fr auto; gap: 0; padding: 28px 36px; }
+  header { display: flex; align-items: baseline; gap: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--hair); }
+  .clock { font-family: "Newsreader", serif; font-weight: 300; font-variation-settings: "opsz" 72; font-size: 64px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .pace { font-size: 18px; color: var(--text-2); }
+  .pace b { font-weight: 500; }
+  .pace.late b { color: var(--dawn); }
+  .pace.ok b { color: var(--flow); }
+  .where { margin-left: auto; text-align: right; color: var(--text-3); font-size: 16px; line-height: 1.5; }
+  .where b { display: block; color: var(--text-2); font-weight: 500; font-size: 18px; }
+  main { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; padding: 28px 0; min-height: 0; }
+  .now, .next { overflow: auto; }
+  .lbl { font-size: 14px; font-weight: 500; letter-spacing: .02em; color: var(--text-3); margin: 0 0 14px; }
+  .line { display: grid; grid-template-columns: 64px 1fr; gap: 12px; margin: 0 0 18px; }
+  .who { font-weight: 600; font-size: 15px; padding-top: 6px; color: var(--flow); }
+  .who.h { color: var(--aurora); }
+  .now .txt { font-size: 30px; line-height: 1.4; color: var(--text); }
+  .next .txt { font-size: 19px; line-height: 1.45; color: var(--text-2); }
+  .next .who { font-size: 13px; padding-top: 2px; }
+  footer { display: flex; gap: 12px; align-items: center; padding-top: 16px; border-top: 1px solid var(--hair); color: var(--text-3); font-size: 15px; }
+  button { font: inherit; font-size: 16px; color: var(--text); background: rgba(42,45,122,.35); border: 1px solid rgba(238,240,255,.12); border-radius: 12px; padding: 12px 22px; cursor: pointer; }
+  button:hover { background: rgba(42,45,122,.6); }
+  button:focus-visible { outline: 2px solid var(--flow); outline-offset: 2px; }
+  .prog { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .waiting { color: var(--text-3); font-size: 20px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="clock" id="clock">0:00</div>
+    <div class="pace" id="pace">Timer starts when you leave the cover.</div>
+    <div class="where" id="where"><b>Waiting for the deck…</b>Keep the deck window open and press P there.</div>
+  </header>
+  <main>
+    <section class="now"><p class="lbl">Now</p><div id="now"><p class="waiting">Not connected.</p></div></section>
+    <section class="next"><p class="lbl">Next click</p><div id="next"></div></section>
+  </main>
+  <footer>
+    <button id="prev" type="button">Back</button>
+    <button id="nextBtn" type="button">Next</button>
+    <button id="reset" type="button">Restart timer</button>
+    <span>Arrow keys work here too.</span>
+    <span class="prog" id="prog"></span>
+  </footer>
+<script>
+(function () {
+  'use strict';
+  const deck = window.opener;
+  let st = null;
+  const send = (cmd) => { if (deck && !deck.closed) deck.postMessage({ type: 'hp-cmd', cmd }, '*'); };
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  function lines(arr) {
+    if (!arr || !arr.length) return '<p class="waiting">No line on this click.</p>';
+    return arr.map(([w, t]) => `<div class="line"><span class="who ${w === 'H' ? 'h' : ''}">${esc(w)}</span><span class="txt">${esc(t)}</span></div>`).join('');
+  }
+  const mmss = (s) => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  function render() {
+    if (!st) return;
+    document.getElementById('now').innerHTML = lines(st.lines);
+    document.getElementById('next').innerHTML = lines(st.nextLines);
+    const sec = st.section;
+    document.getElementById('where').innerHTML = sec ? `<b>${sec.n}. ${esc(sec.name)}</b>Target ${mmss(sec.start)}–${sec.end > 999 ? 'Q&A' : mmss(sec.end)}` : '<b>Cover</b>';
+    document.getElementById('prog').textContent = `Slide ${st.si + 1} of ${st.total} · click ${st.beat + 1} of ${st.beats}`;
+    tick();
+  }
+  function tick() {
+    if (!st) return;
+    const el = document.getElementById('clock'), pace = document.getElementById('pace');
+    if (!st.timerStart) { el.textContent = '0:00'; return; }
+    const s = (Date.now() - st.timerStart) / 1000;
+    el.textContent = mmss(s);
+    const sec = st.section;
+    if (!sec || sec.end > 999) { pace.className = 'pace'; pace.innerHTML = s > 420 ? '<b>Over 7:00</b>' : ''; return; }
+    if (s > sec.end + 3) { pace.className = 'pace late'; pace.innerHTML = `<b>${Math.round(s - sec.end)} s behind</b> · this part should end at ${mmss(sec.end)}`; }
+    else if (s < sec.start - 3) { pace.className = 'pace ok'; pace.innerHTML = `<b>${Math.round(sec.start - s)} s ahead</b>`; }
+    else { pace.className = 'pace ok'; pace.innerHTML = `<b>On time</b> · ${mmss(sec.end - s)} left in this part`; }
+  }
+  window.addEventListener('message', (e) => { if (e.data && e.data.type === 'hp-state') { st = e.data; render(); } });
+  setInterval(tick, 250);
+  document.getElementById('prev').onclick = () => send('prev');
+  document.getElementById('nextBtn').onclick = () => send('next');
+  document.getElementById('reset').onclick = () => send('reset-timer');
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'ArrowDown', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); send('next'); }
+    if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); send('prev'); }
+  });
+  send('hello');
+})();
+</script>
+</body>
+</html>
