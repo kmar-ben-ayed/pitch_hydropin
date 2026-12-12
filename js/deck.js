@@ -63,7 +63,7 @@
     { id: 'listened', bg: 'bg-01', beats: [QUIET, {}] },
     { id: 'sim', bg: 'bg-02', beats: [QUIET] },
     { id: 'proto', bg: 'bg-02', beats: [QUIET] },
-    { id: 'sdgs', bg: 'bg-06', beats: [QUIET, {}, {}] },
+    { id: 'sdgs', bg: 'bg-06', beats: [QUIET, {}, {}, {}, {}] }, // title, then one SDG card per press, then the closing line
     { id: 'back', bg: 'bg-04', beats: [QUIET] },
     {
       id: 'phone', safe: [[100, 120, 1180, 1000, 0.8]], bg: 'bg-01', p0: Object.assign({}, FIELD0, { rot: 0.3, pipe: 0.3 }), beats: [

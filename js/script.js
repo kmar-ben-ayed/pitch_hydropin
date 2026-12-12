@@ -85,9 +85,9 @@
     ],
     plan: [
       [['H', 'So we asked one question: what does a GDA need first? Proof. Year one now starts with a water-balance diagnostic on the flow meters GDAs already own, a 1,179-dinar kit. It proves there is a leak and how much it costs, and then the GDA wants to know where.']],
-      [['E', 'Customers pay before we buy their hardware, and we install in the order they pay, so each site funds the next. We cut our fixed costs by 34%, and farms move to year two.']],
+      [['E', 'Customers pay before we buy their hardware, and we install in the order they pay, so each site funds the next.']],
       [['H', 'What we never cut: our prices and our maintenance. A dead sensor loses a customer.']],
-      [['E', 'The result: three GDAs in year one instead of one, and cash left at the end of the year. Half the budget, three times the GDAs.']]
+      [['E', 'The result: half the budget, same target.']]
     ],
     listened: [
       [['E', 'Here is what three months of work already prove.']],
@@ -103,8 +103,10 @@
       [['E', 'For a GDA, the water saved at a leak flows on to the farms at the end of the line, the ones that run dry first.']]
     ],
     sdgs: [
-      [['H', 'And this is bigger than one farm. By 2030, Tunisia and every UN member promised to substantially increase water-use efficiency and address water scarcity: Goal 6, target 6.4.'], ['E', 'For a country below the scarcity line, with about 390 cubic metres per person per year, 2030 is not far. It’s a deadline, four years from now.']],
-      [['H', 'Every cubic metre we find can reach a plant, a farmer, a family. That’s Goal 2: food.'], ['E', 'Water lost after pumping is electricity lost too. In a changing climate, neither can be wasted. That’s Goal 13.']],
+      [['H', 'And this is bigger than one farm.']],
+      [['H', 'By 2030, Tunisia and every UN member promised to substantially increase water-use efficiency and address water scarcity: Goal 6, target 6.4.'], ['E', 'For a country below the scarcity line, with about 390 cubic metres per person per year, 2030 is not far. It’s a deadline, four years from now.']],
+      [['H', 'Every cubic metre we find can reach a plant, a farmer, a family. That’s Goal 2: food.']],
+      [['E', 'Water lost after pumping is electricity lost too. In a changing climate, neither can be wasted. That’s Goal 13.']],
       [['H', 'We won’t claim to solve them.'], ['E', 'We will measure our part, in cubic metres and kilowatt-hours, on every site we equip.']]
     ],
     back: [[['E', 'So let’s go back to Ahmad.']]],
