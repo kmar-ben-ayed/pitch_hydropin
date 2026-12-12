@@ -48,17 +48,14 @@
     { id: 'model', safe: [[100, 150, 1300, 380, 0.6], [100, 760, 1820, 1000, 0.8]], bg: 'bg-02', p0: Object.assign({}, FIELD0, { pipe: 0.25, fix: 0.5, growAuto: 1 }), beats: [{ f: 'field', cam: { p: [7.5, 4.4, 6.5], l: [-1, 0, -12], fov: 40, sx: 0.1, sy: 0.05, ap: 0 } }] },
     {
       id: 'afford', safe: [[100, 120, 1000, 1000, 0.85]], bg: 'bg-02', p0: { one: 0, toBars: 1, fillA: 0, fillB: 0, dust: 1 }, beats: [
-        { f: 'bars', p: { fillA: { to: 1, dur: 2, delay: 0.6, lin: true }, fillB: { to: 1, dur: 2.4, delay: 2.2, lin: true } }, cam: { p: [3.4, 1.9, 10], l: [0, 2.1, 0], fov: 36, sx: 0.5, sy: -0.05 } },
-        {}
+        { f: 'bars', p: { fillA: { to: 1, dur: 2, delay: 0.6, lin: true }, fillB: { to: 1, dur: 2.4, delay: 2.2, lin: true } }, cam: { p: [3.4, 1.9, 10], l: [0, 2.1, 0], fov: 36, sx: 0.5, sy: -0.05 } }
       ]
     },
-    { id: 'payback', bg: 'bg-01', beats: [QUIET, {}] },
+    { id: 'payback', bg: 'bg-01', beats: [QUIET] },
     { id: 'returns', bg: 'bg-02', beats: [QUIET, {}] },
     { id: 'grow', bg: 'bg-01', beats: [QUIET, {}] },
-    { id: 'cut', safe: [[100, 120, 1000, 900, 0.85], [100, 900, 1820, 1040, 0.85]], bg: 'bg-05', p0: { split: 0, dust: 1 }, beats: [{ f: 'split', cam: { p: [4.3, 3.1, 6.7], l: [0, 1.1, 0], fov: 36, sx: 0.3, sy: 0.04, orbit: 1 } }, { p: { split: { to: 1, dur: 2.4 } } }] },
-    { id: 'plan', safe: [[100, 140, 1000, 300, 0.5], [100, 380, 900, 1000, 0.8]], bg: 'bg-02', beats: [{ f: 'meter', cam: { p: [2.2, 2.2, 8.6], l: [0.9, -0.3, 0], fov: 36, sx: 0.42, sy: -0.3 } }] },
-    { id: 'rebuilt', safe: [[100, 140, 1000, 300, 0.5], [100, 380, 900, 1000, 0.8]], bg: 'bg-02', beats: [QUIET, {}] },
-    { id: 'target', bg: 'bg-02', beats: [QUIET] },
+    { id: 'cut', bg: 'bg-05', beats: [QUIET, {}] },
+    { id: 'plan', bg: 'bg-02', beats: [QUIET, {}, {}, {}] },
     { id: 'listened', bg: 'bg-01', beats: [QUIET, {}] },
     { id: 'sim', bg: 'bg-02', beats: [QUIET] },
     { id: 'proto', bg: 'bg-02', beats: [QUIET] },
@@ -102,7 +99,7 @@
   clip.addEventListener('loadeddata', () => { hasVideo = true; document.body.classList.add('has-video'); });
   clip.addEventListener('error', () => { hasVideo = false; document.body.classList.remove('has-video'); });
   // When the real clip exists it replaces the bench schematic. The app follows this timeline (seconds into the beat).
-  HP.APP_TIMELINE = { watch: 3.7, leak: 5.0, healthy: 9.6, loop: 12.5 };
+  HP.APP_TIMELINE = { watch: 1.0, leak: 2.4, healthy: 9.4, loop: 10 };
 
   /* ---------------- state ---------------- */
   let si = 0, beat = 0;

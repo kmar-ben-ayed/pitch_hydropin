@@ -69,14 +69,8 @@
       [['H', 'Tunisia has 1,415 GDAs. They come first.']]
     ],
     model: [[['E', 'Nobody buys hardware. HydroPin is sold as a service: we install, own and maintain the equipment. Customers pay a one-time activation fee and a seasonal subscription: 50% at the start of the season, 50% after harvest.']]],
-    afford: [
-      [['H', 'A 50-hectare farm pays 2,650 dinars a season. A 300-hectare GDA pays 4,850,']],
-      [['H', 'about 48 dinars per member farmer.']]
-    ],
-    payback: [
-      [['E', 'Every price is built from a component-level bill of materials, landed in Tunisia, plus a 40% target margin and a 5% bad-debt reserve.']],
-      [['E', 'Going from prototype to product already cut a sensor node from 328 to 217 dinars.']]
-    ],
+    afford: [[['H', 'A 50-hectare farm pays 2,650 dinars a season. A 300-hectare GDA pays 4,850, about 48 dinars per member farmer.']]],
+    payback: [[['E', 'Every price is built from a component-level bill of materials, landed in Tunisia, plus a 40% target margin and a 5% bad-debt reserve. Going from prototype to product already cut a sensor node from 328 to 217 dinars.']]],
     returns: [
       [['H', 'The equipment on each site, 3,521 to 6,620 dinars, is paid back in about two seasons and lasts five years.']],
       [['H', 'In our three-year plan, that gives 15 GDAs in year three and an operating profit of 51,317 dinars.']]
@@ -89,12 +83,12 @@
       [['E', 'Now the twist: our first-year launch budget is cut in half, from 28,589 to 14,295 dinars.']],
       [['E', 'Unchanged, our plan could not equip a single site.']]
     ],
-    plan: [[['H', 'So we asked one question: what does a GDA need first? Proof. Year one now starts with a water-balance diagnostic on the flow meters GDAs already own, a 1,179-dinar kit. It proves there is a leak and how much it costs, and then the GDA wants to know where.']]],
-    rebuilt: [
+    plan: [
+      [['H', 'So we asked one question: what does a GDA need first? Proof. Year one now starts with a water-balance diagnostic on the flow meters GDAs already own, a 1,179-dinar kit. It proves there is a leak and how much it costs, and then the GDA wants to know where.']],
       [['E', 'Customers pay before we buy their hardware, and we install in the order they pay, so each site funds the next. We cut our fixed costs by 34%, and farms move to year two.']],
-      [['H', 'What we never cut: our prices and our maintenance. A dead sensor loses a customer.']]
+      [['H', 'What we never cut: our prices and our maintenance. A dead sensor loses a customer.']],
+      [['E', 'The result: three GDAs in year one instead of one, and cash left at the end of the year. Half the budget, three times the GDAs.']]
     ],
-    target: [[['E', 'The result: three GDAs in year one instead of one, and cash left at the end of the year. Half the budget, three times the GDAs.']]],
     listened: [
       [['E', 'Here is what three months of work already prove.']],
       [['H', 'We interviewed researchers at INAT, INRGREF, INRAT and ENIT, farmers in three regions, and the team of GDA Laouina.']]
