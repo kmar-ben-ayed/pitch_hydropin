@@ -184,3 +184,32 @@
 #sim .ttl { font-size: 96px; }
 #sim .stack { top: 410px; gap: 22px; }
 #sim .stack .n { font-size: 130px; }
+
+/* ── Our noosphere field behind the whole deck ── */
+#bgfield { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; opacity: .75; pointer-events: none; }
+
+/* ── Where did the water go? (ours): one giant line slides in, echoes drift ── */
+.q-line { position: absolute; left: 0; right: 0; top: 440px; margin: 0; text-align: center; white-space: nowrap;
+  font-family: var(--font-display); font-weight: 300; font-variation-settings: "opsz" 72; font-size: 176px; line-height: 1; letter-spacing: -.035em; opacity: 0; }
+.q-ghost { position: absolute; left: 0; white-space: nowrap; transform: translateX(-12%);
+  font-family: var(--font-display); font-weight: 300; font-variation-settings: "opsz" 72; font-size: 176px; line-height: 1; letter-spacing: -.035em;
+  color: transparent; -webkit-text-stroke: 1px rgba(183,168,255,.18); }
+.q-top { top: 120px; }
+.q-bot { top: 760px; -webkit-text-stroke-color: rgba(127,227,232,.18); }
+#question.active .q-line { animation: qslide 1.6s cubic-bezier(.16,.9,.2,1) .15s both; }
+#question.active .q-top { animation: qleft 2.6s cubic-bezier(.2,.8,.2,1) both; }
+#question.active .q-bot { animation: qright 2.6s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes qslide { from { opacity: 0; transform: translateX(55%); filter: blur(24px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes qleft { from { transform: translateX(0); } to { transform: translateX(-12%); } }
+@keyframes qright { from { transform: translateX(-24%); } to { transform: translateX(-12%); } }
+body.capture #question.active .q-line, body.capture #question.active .q-top, body.capture #question.active .q-bot { animation-duration: .01s; animation-delay: 0s; }
+
+/* ── Our botanical plate (hook) ── */
+.glow { position: absolute; filter: blur(20px); }
+.bigword { position: absolute; white-space: nowrap; text-align: center; font-family: var(--font-display); font-weight: 300; letter-spacing: -.045em; line-height: .8; }
+.bigword .i { font-style: italic; }
+#plants .botanical { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+.plate-punch { position: absolute; left: 0; right: 0; bottom: 48px; text-align: center; font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: 72px; color: var(--text); }
+.botanical .ripple { animation: ripple 4.2s ease-out infinite; opacity: 0; }
+@keyframes ripple { from { transform: scale(.3); opacity: .7; } to { transform: scale(1.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .botanical .ripple { animation: none; opacity: .3; } }

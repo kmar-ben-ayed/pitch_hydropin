@@ -21,14 +21,16 @@
     { id: 'cover', bg: 'bg-03', p0: { drops: 0, dust: 1 }, beats: [{ f: 'water', cam: WATERCAM }] },
     {
       id: 'field', safe: [[400, 860, 1520, 1010, 0.6]], bg: 'bg-01', p0: FIELD0, beats: [
-        { f: 'field', fdur: 3.0, cam: { p: [0, 2.3, 9.5], l: [0, 0.1, -18], fov: 40 }, camDur: 3.2 },
-        { p: { thirst: 1 }, cam: { p: [1.8, 2.5, -15.5], l: [0, 0, -33], fov: 40 }, camDur: 3 },
-        { p: { rot: 1 }, cam: { p: [-2.8, 2.7, -5], l: [0, 0, -14], fov: 40 } },
-        { p: { pipe: 1 }, cam: { p: [6.5, 8.5, 1], l: [0, 0, -21], fov: 46 }, camDur: 3 },
-        { p: { walk: 1, crack: 1, pipe: 0.35 }, cam: { p: [3.4, 3.1, 8], l: [-1.2, 0, -10], fov: 40 } }
+        { f: 'field', fdur: 3.0, cam: { p: [0, 2.3, 9.5], l: [0, 0.1, -18], fov: 40 }, camDur: 3.2 }
       ]
     },
-    { id: 'question', safe: [[200, 420, 1720, 660, 0.5]], bg: 'bg-04', p0: { drops: 1, dust: 1 }, beats: [{ f: 'water', cam: WATERCAM }] },
+    { id: 'plants', bg: 'bg-04', beats: [QUIET, {}, {}] },
+    {
+      id: 'crack', safe: [[400, 860, 1520, 1010, 0.6]], bg: 'bg-01', p0: Object.assign({}, FIELD0, { pipe: 0.35, walk: 1, crack: 1 }), beats: [
+        { f: 'field', cam: { p: [3.4, 3.1, 8], l: [-1.2, 0, -10], fov: 40 } }
+      ]
+    },
+    { id: 'question', bg: 'bg-04', beats: [QUIET] },
     {
       id: 'damage', safe: [[100, 120, 1500, 420, 0.7]], bg: 'bg-05', p0: { bury: 0, wet: 0.15, dmg: 0, walk: 0, dust: 1 }, beats: [
         { f: 'section', cam: { p: [-1.5, 0.75, 12.5], l: [0.8, -0.45, 0], fov: 34 } },

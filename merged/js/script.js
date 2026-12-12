@@ -17,10 +17,14 @@
   HP.SCRIPT = {
     cover: [[['—', 'Cover, while the jury settles. The timer starts on the first click.']]],
     field: [
-      [['E', 'Meet Ahmad. He grows seedlings. The water his GDA gives him is limited, and some of his plants can’t take the minerals in it. So… he pays for the water, and then he pays AGAIN to fix it.'], ['H', 'For Ahmad, every drop is accounted for.']],
+      [['E', 'Meet Ahmad. He grows seedlings. The water his GDA gives him is limited, and some of his plants can’t take the minerals in it. So… he pays for the water, and then he pays AGAIN to fix it.'], ['H', 'For Ahmad, every drop is accounted for.']]
+    ],
+    plants: [
       [['E', 'Three weeks into the season, at the far end of the field, the leaves turn yellow. Thirst.']],
       [['H', 'In the middle, the soil never dries. The roots rot in the mud.']],
-      [['E', 'Dying of thirst…'], ['H', '…and drowning.'], ['E', 'In the same field,'], ['H', 'from the same pipe.']],
+      [['E', 'Dying of thirst…'], ['H', '…and drowning.'], ['E', 'In the same field,'], ['H', 'from the same pipe.']]
+    ],
+    crack: [
       [['E', 'Somewhere under the mulch, a joint had cracked. But Ahmad walked his rows for TWO days to find it.']]
     ],
     question: [
